@@ -22,7 +22,7 @@ Below is hardly exhaustive, but it does show off some of the pieces I'm more pro
 <div class="three-column masonry-grid">
     {% assign entries = type.entries | sort: 'completed' | reverse %}
     {% for project in entries %}
-        {% include masonry-card.html 
+        {% include masonry-card.html
             title=project.name
             date=project.completed
             description=project.description
@@ -31,4 +31,4 @@ Below is hardly exhaustive, but it does show off some of the pieces I'm more pro
             link_text='View Project' %}
     {% endfor %}
 </div>
-{% endfor %}    
+{% endfor %}
