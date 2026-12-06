@@ -7,4 +7,4 @@ navigation_include: true
 published: false
 ---
 
-Something something overdone RED / USE metrics.
+I've spent a long time struggling to even convey to my peers what observability _is_, lest why we need to give it more attention.
