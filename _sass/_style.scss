@@ -1,3 +1,5 @@
+@use "sass:color";
+
 $color-primary: hsl(210, 22%, 58%);
 $color-primary-complement: hsl(306, 22%, 58%);
 $color-secondary: hsl(210, 40%, 90%);
@@ -5,7 +7,7 @@ $color-secondary-complement: hsl(306, 40%, 90%);
 $color-text: hsl(0, 0%, 20%);
 $color-subtext: hsl(0, 0%, 30%);
 $color-border: hsl(0, 0%, 85%);
-$color-box-background: mix($color-primary, white, 4%);
+$color-box-background: color.mix($color-primary, white, 4%);
 $color-pop-bg: hsl(210, 0%, 70%);
 
 $border-radius: 4px;
@@ -37,7 +39,7 @@ time {
 footer {
   margin: 2em 0;
   font-size: 0.8em;
-  color: mix($color-text, white, 80%);
+  color: color.mix($color-text, white, 80%);
   padding-top: 1em;
 }
 
