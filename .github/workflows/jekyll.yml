@@ -53,7 +53,7 @@ jobs:
           restore-keys: photos-
 
       - name: Build photo derivatives
-        run: bash _scripts/images
+        run: bash _scripts/images.sh
 
       - name: Verify photo dimensions are current
         shell: bash
@@ -72,7 +72,7 @@ jobs:
           fi
 
           changed="$(git diff -U0 -- "$FILE" | grep -c '^[+-][^+-]' || true)"
-          msg="$FILE no longer matches the photo sources ($changed changed lines). Run 'bash _scripts/images' and commit the result."
+          msg="$FILE no longer matches the photo sources ($changed changed lines). Run 'bash _scripts/images.sh' and commit the result."
 
           echo "::error file=$FILE,line=1,title=Stale photo dimensions::$msg"
 
@@ -89,7 +89,7 @@ jobs:
             echo "### Fix"
             echo
             echo '```bash'
-            echo "bash _scripts/images"
+            echo "bash _scripts/images.sh"
             echo "git add $FILE"
             echo "git commit -m 'Regenerate photo dimensions'"
             echo '```'

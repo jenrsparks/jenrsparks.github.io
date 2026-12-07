@@ -5,7 +5,7 @@
   },
   "scripts": {
     "images": "bash _scripts/images.sh",
-    "serve": "bash _scripts/images && bundle exec jekyll serve",
-    "build": "bash _scripts/images && bundle exec jekyll build"
+    "serve": "bash _scripts/images.sh && bundle exec jekyll serve",
+    "build": "bash _scripts/images.sh && bundle exec jekyll build"
   }
 }
