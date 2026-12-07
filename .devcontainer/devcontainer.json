@@ -1,6 +1,6 @@
 {
     "name": "digital-garden",
-    "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+    "build": {"dockerfile":"Dockerfile"},
     "features": {
         "ghcr.io/devcontainers/features/ruby:2": {
             "version": "3.4"

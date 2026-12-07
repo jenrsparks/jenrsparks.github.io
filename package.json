@@ -2,5 +2,10 @@
   "dependencies": {
     "@observablehq/plot": "^0.6.17",
     "fslightbox": "^3.7.5"
+  },
+  "scripts": {
+    "images": "bash _scripts/images.sh",
+    "serve": "bash _scripts/images && bundle exec jekyll serve",
+    "build": "bash _scripts/images && bundle exec jekyll build"
   }
 }

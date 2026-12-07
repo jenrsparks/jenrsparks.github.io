@@ -3,41 +3,35 @@
 # separate terms of service, privacy policy, and support
 # documentation.
 
-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
 name: Deploy Jekyll site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Build job
   build:
-    runs-on: ubuntu-latest
+    # ubuntu-latest is 24.04 today; pinning keeps ImageMagick 6 (`convert`)
+    # stable. The script also detects IM7 (`magick`), so this is insurance.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1.348.0
         with:
-          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-          cache-version: 0 # Increment this number if you need to re-download cached gems
+          bundler-cache: true
+          cache-version: 0
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6.0.0
@@ -47,21 +41,82 @@ jobs:
           node-version: '24'
       - name: Install dependencies
         run: npm ci
+
+      - name: Install ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
+      - name: Restore photo derivatives
+        uses: actions/cache@v6
+        with:
+          path: assets/images/derived-photography
+          key: photos-${{ hashFiles('assets/images/photography/**') }}
+          restore-keys: photos-
+
+      - name: Build photo derivatives
+        run: bash _scripts/images
+
+      - name: Verify photo dimensions are current
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILE=_data/photo_dimensions.json
+
+          if ! git ls-files --error-unmatch "$FILE" >/dev/null 2>&1; then
+            echo "::error file=$FILE,line=1,title=Photo dimensions are not tracked::$FILE is not committed. Run 'git add $FILE'."
+            exit 1
+          fi
+
+          if git diff --quiet -- "$FILE"; then
+            echo "$FILE is up to date."
+            exit 0
+          fi
+
+          changed="$(git diff -U0 -- "$FILE" | grep -c '^[+-][^+-]' || true)"
+          msg="$FILE no longer matches the photo sources ($changed changed lines). Run 'bash _scripts/images' and commit the result."
+
+          echo "::error file=$FILE,line=1,title=Stale photo dimensions::$msg"
+
+          echo "::group::Diff ($FILE)"
+          git diff --stat -- "$FILE"
+          git diff -- "$FILE" | head -n 200
+          echo "::endgroup::"
+
+          {
+            echo "## Stale \`$FILE\`"
+            echo
+            echo "$msg"
+            echo
+            echo "### Fix"
+            echo
+            echo '```bash'
+            echo "bash _scripts/images"
+            echo "git add $FILE"
+            echo "git commit -m 'Regenerate photo dimensions'"
+            echo '```'
+            echo
+            echo "<details><summary>Diff</summary>"
+            echo
+            echo '```diff'
+            git diff -- "$FILE" | head -c 200000
+            echo '```'
+            echo
+            echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          exit 1
+
       - name: Build with Jekyll
-        # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
       - name: Upload artifact
-        # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v5.0.0
 
-  # Deployment job
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     steps:
       - name: Deploy to GitHub Pages

@@ -15,7 +15,7 @@ navigation_include: true
 
 Growing up, my grandfather was a beloved figure, far away in the Pacific Northwest for as long as I knew, and a great photographer. One summer, I had a two-week trip to stay with him, where I discovered my love for the camera, and that love has never left me. Over the years it comes and goes in frequency, sometimes with the intent to share, and others, to keep for the family.
 
-Not all of them are particularly good, but that's why we take a lot. Below, you'll find those that I feel are worth your time.
+Not all of them are particularly good, but that's why we take a lot. Below, you'll find those that I feel are worth your (or at least my) time.
 
 {% assign photo_types = 'digital,film' | split: ','%}
 {% for type in photo_types %}
@@ -44,9 +44,25 @@ Not all of them are particularly good, but that's why we take a lot. Below, you'
   {% endcapture %}
   {% assign title = title | strip | split: ' ' | join: ' ' %}
 
+  {%- assign key_stem = photo.basename | replace: ' ', '-' | replace: '(', '' | replace: ')', '' | replace: '#', '' | replace: '?', '' | replace: '&', '' | replace: '%', '' -%}
+  {%- assign key = type | append: '--' | append: key_stem -%}
+  {%- assign d = site.data.photo_dimensions[key] -%}
+  {%- assign derived = '/assets/images/derived-photography/' | relative_url -%}
+  {%- assign base = derived | append: key -%}
+
   <div class="masonry-item">
-    <a class="internal-link" data-fslightbox href="{{ site.baseurl }}{{ photo.path }}" data-alt="{{ date }}: {{ title }}" data-type="image" >
-      <img src="{{ site.baseurl }}{{ photo.path }}" alt="{{ date }}: {{ title }}" />
+    <a class="internal-link" data-fslightbox href="{% if d and d.widths.size > 0 %}{{ base }}-{{ d.widths | last }}.webp{% else %}{{ photo.path | relative_url }}{% endif %}" data-alt="{{ date }}: {{ title }}" data-type="image" >
+      {% if d and d.widths.size > 0 %}
+      {% capture srcset %}{% for w in d.widths %}{{ base }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+      <img src="{{ base }}-{{ d.widths | first }}.webp"
+           srcset="{{ srcset }}"
+           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+           width="{{ d.w }}" height="{{ d.h }}"
+           loading="lazy" decoding="async"
+           alt="{{ date }}: {{ title }}" />
+      {% else %}
+      <img src="{{ photo.path | relative_url }}" alt="{{ date }}: {{ title }}"{% if d %} width="{{ d.w }}" height="{{ d.h }}"{% endif %} />
+      {% endif %}
       <div class="masonry-label">
           <span class="image-title">{{ date }}: {{ title }}</span>
       </div>
