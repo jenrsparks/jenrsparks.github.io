@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-  {% include head.html %}
-  <body>
-    <nav id="title-container">{% include nav.html %}</nav>
-    <div class="wrapper">
-      <main>{{ content }}</main>
-      <footer>{% include footer.html %}</footer>
-    </div>
+{% include head.html %}
 
-  </body>
+<body>
+  {% include nav.html %}
+  {{ content }}
+</body>
+
 </html>

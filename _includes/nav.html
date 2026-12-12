@@ -1,13 +1,19 @@
-<div class="site-header">
-    <a class="internal-link site-title" href="{{ site.baseurl }}/"><b>{{ site.title }}</b><span class="gauge-icon"></span></a>
-    {% for static_file in site.static_files %}
-        {% if static_file.path == page.category %}
-            {% assign categoryFound = true %}
+<header class="site-header">
+    <a class="internal-link site-title" href="{{ site.baseurl }}/">
+        <b>{{ site.title }}</b>
+        <span class="gauge-icon" aria-hidden="true"></span>
+    </a>
+
+    <nav class="tg-nav-bar" aria-label="Primary Navigation">
+        {% assign nav_pages = site.pages | sort: "title" %}
+        {% for p in nav_pages %}
+        {% if p.navigation_include == true %}
+        <a class="internal-link tg-nav-link{% if page.url == p.permalink or page.url == p.url %} is-active{% endif %}"
+            href="{{ site.baseurl }}{{ p.permalink }}">{{ p.title }}</a>
         {% endif %}
-    {% endfor %}
-    {% if page.category and (page.id != page.category) %}
-       <span style="font-style:oblique; font-weight: lighter; display: block; color: gray;">
-        Where am I? Oh yeah, this is a page under <a class="internal-link" href="{{ site.baseurl }}/{{ page.category }}">{{ page.category | downcase }}</a>.
-        </span>
-    {% endif %}
-</div>
+        {% endfor %}
+    </nav>
+
+    <button type="button" class="tg-theme-toggle" id="tg-theme-toggle"
+        aria-label="Toggle Light and Dark Mode">Theme</button>
+</header>

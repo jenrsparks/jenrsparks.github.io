@@ -1,28 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-  {% include head.html %}
-  <body>
-    <nav id="title-container">{% include nav.html %}</nav>
-    <div class="wrapper">
-      <main id="home-container">
-        <content>
-          {{ content }}
-        </content>
-        <side>
-          <h3 style="margin-bottom: 1em">Projects</h3>
-          <ul>
-            {% assign pages = site.pages | uniq | sort:"title" %}
-            {% for i in pages %}
-              {% if i.navigation_include == true %}
-                <li><a class="internal-link" href="{{ site.baseurl }}{{ i.permalink }}">{{ i.title }}</a></li>
-              {% endif %}
-            {% endfor %}
-          </ul>
+---
+layout: default
+---
 
-        </side>
-      </main>
-      <footer>{% include footer.html %}</footer>
-    </div>
+<div class="tg-main-container">
+  <main id="home-container">
+    <section class="tg-content-col tg-panel">
+      {{ content }}
+    </section>
 
-  </body>
-</html>
+    <aside class="tg-side-col">
+      <div class="tg-panel">
+        <h3>Projects</h3>
+        <ul style="margin: 0; padding-left: 1.15rem;">
+          {% assign pages = site.pages | uniq | sort:"title" %}
+          {% for i in pages %}
+          {% if i.navigation_include == true %}
+          <li><a class="internal-link" href="{{ site.baseurl }}{{ i.permalink }}">{{ i.title }}</a></li>
+          {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  {% include footer.html %}
+</div>
