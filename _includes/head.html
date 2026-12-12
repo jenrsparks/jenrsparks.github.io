@@ -44,11 +44,17 @@
           return;
         }
 
-        button.setAttribute("aria-pressed", String(theme === "dark"));
+        function updateButtonState() {
+          var isDark = theme === "dark";
+          button.setAttribute("aria-pressed", String(isDark));
+          button.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        }
+
+        updateButtonState();
         button.addEventListener("click", function () {
           theme = theme === "dark" ? "light" : "dark";
           applyTheme();
-          button.setAttribute("aria-pressed", String(theme === "dark"));
+          updateButtonState();
 
           try {
             localStorage.setItem(themeKey, theme);

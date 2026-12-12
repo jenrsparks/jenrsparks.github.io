@@ -250,18 +250,41 @@ a {
 }
 
 .tg-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
   background: var(--tg-bg-subtle);
   color: var(--tg-text-primary);
   border: 1px solid var(--tg-border);
   border-radius: $radius-pill;
-  padding: 6px 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  padding: 0;
   cursor: pointer;
 
   &:hover {
     border-color: var(--tg-accent-teal);
   }
+}
+
+.theme-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-icon--moon,
+[data-theme="dark"] .theme-icon--sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon--moon {
+  display: block;
 }
 
 /* 2. Centered main container with left/right breathing room */
