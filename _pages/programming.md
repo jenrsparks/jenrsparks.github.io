@@ -3,7 +3,7 @@ title: Programming
 id: Programming
 permalink: /programming
 category: Programming
-layout: default
+layout: single_column
 navigation_include: true
 ---
 

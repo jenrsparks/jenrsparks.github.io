@@ -3,7 +3,7 @@ title: Crafts
 id: Crafts
 permalink: /crafts
 category: Crafts
-layout: default
+layout: single_column
 navigation_include: true
 ---
 
