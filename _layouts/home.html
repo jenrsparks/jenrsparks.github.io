@@ -1,28 +1,89 @@
-<!DOCTYPE html>
-<html lang="en">
-  {% include head.html %}
-  <body>
-    <nav id="title-container">{% include nav.html %}</nav>
-    <div class="wrapper">
-      <main id="home-container">
-        <content>
-          {{ content }}
-        </content>
-        <side>
-          <h3 style="margin-bottom: 1em">Projects</h3>
-          <ul>
-            {% assign pages = site.pages | uniq | sort:"title" %}
-            {% for i in pages %}
-              {% if i.navigation_include == true %}
-                <li><a class="internal-link" href="{{ site.baseurl }}{{ i.permalink }}">{{ i.title }}</a></li>
-              {% endif %}
-            {% endfor %}
-          </ul>
+---
+layout: default
+---
 
-        </side>
-      </main>
-      <footer>{% include footer.html %}</footer>
-    </div>
+<div class="tg-main-container">
+  <main id="home-container">
+    <section class="tg-content-col tg-panel">
+      {{ content }}
+    </section>
 
-  </body>
-</html>
+    <aside class="tg-side-col">
+      <div class="tg-panel">
+        <h3 style="margin-bottom: 14px;">Projects</h3>
+        <div class="two-column masonry-grid">
+          {% assign pages = site.pages | uniq | sort: "nav_order" %}
+          {% for i in pages %}
+          {% if i.navigation_include == true %}
+          {% assign section_slug = i.card_folder | default: i.title | downcase | replace: " ", "-" %}
+          {% if section_slug == "photography" %}
+          {% assign img_prefix = "/assets/images/derived-photography/" %}
+          {% else %}
+          {% assign img_prefix = "/assets/images/" | append: section_slug | append: "/" %}
+          {% endif %}
+
+          {% capture candidates_json %}[{% assign first_item = true %}{% for f in site.static_files %}{% if f.path
+          contains img_prefix %}{% assign ext = f.extname | downcase %}{% if ext == ".webp" or ext == ".jpg" or ext ==
+          ".jpeg" or ext == ".png" %}{% unless first_item %},{% endunless %}"{{ f.path | relative_url }}"{% assign
+          first_item = false %}{% endif %}{% endif %}{% endfor %}]{% endcapture %}
+
+          <div class="masonry-item">
+            <a class="internal-link custom-card custom-card--media" href="{{ site.baseurl }}{{ i.permalink }}"
+              data-card-key="{{ section_slug }}" data-candidates='{{ candidates_json }}'>
+              <div class="custom-card__media">
+                {% if i.card_image %}
+                <img src="{{ i.card_image | relative_url }}" alt="{{ i.title }}" decoding="async" />
+                {% else %}
+                <img src="" alt="{{ i.title }}" decoding="async" />
+                {% endif %}
+              </div>
+              <div class="custom-card__body">
+                <h4 class="custom-card__title">{{ i.card_title | default: i.title }}</h4>
+                {% if i.description %}
+                <p class="custom-card__description">{{ i.description }}</p>
+                {% endif %}
+                {% if i.card_meta %}
+                <div class="custom-card__meta">{{ i.card_meta }}</div>
+                {% endif %}
+              </div>
+            </a>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  {% include footer.html %}
+</div>
+
+<script>
+  (function () {
+    const cards = document.querySelectorAll(".custom-card--media[data-candidates]");
+    cards.forEach((card) => {
+      const img = card.querySelector(".custom-card__media img");
+      if (!img) return;
+
+      let pool = [];
+      try {
+        pool = JSON.parse(card.getAttribute("data-candidates") || "[]");
+      } catch (_) {
+        pool = [];
+      }
+      if (!pool.length) {
+        const media = card.querySelector(".custom-card__media");
+        if (media) media.hidden = true;
+        return;
+      }
+
+      const key = "tg_last_card_" + (card.getAttribute("data-card-key") || "default");
+      const lastPicked = sessionStorage.getItem(key);
+      const candidates = pool.length > 1 ? pool.filter((src) => src !== lastPicked) : pool;
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+
+      sessionStorage.setItem(key, chosen);
+      img.src = chosen;
+    });
+  })();
+</script>

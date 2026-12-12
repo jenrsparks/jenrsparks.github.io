@@ -1,46 +1,94 @@
 @use "sass:color";
 
-$color-primary: hsl(210, 22%, 58%);
-$color-primary-complement: hsl(306, 22%, 58%);
-$color-secondary: hsl(210, 40%, 90%);
-$color-secondary-complement: hsl(306, 40%, 90%);
-$color-text: hsl(0, 0%, 20%);
-$color-subtext: hsl(0, 0%, 30%);
-$color-border: hsl(0, 0%, 85%);
-$color-box-background: color.mix($color-primary, white, 4%);
-$color-pop-bg: hsl(210, 0%, 70%);
+/* Cool neutral & restrained teal / amber / rust tokens */
+$bg-canvas: #f8fafc;
+$bg-surface: #ffffff;
+$bg-subtle: #f1f5f9;
+$text-primary: #0f172a;
+$text-secondary: #475569;
+$text-muted: #64748b;
+$border-hairline: #e2e8f0;
 
-$border-radius: 4px;
-$font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial,
-  sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;
+$accent-teal: #0e7490;
+$accent-amber: #d97706;
+$accent-rust: #c2410c;
+
+$dark-bg-canvas: #0c1117;
+$dark-bg-surface: #111821;
+$dark-bg-subtle: #18222f;
+$dark-text-primary: #f1f5f9;
+$dark-text-secondary: #cbd5e1;
+$dark-text-muted: #94a3b8;
+$dark-border-hairline: #243040;
+
+$dark-accent-teal: #22d3ee;
+$dark-accent-amber: #f59e0b;
+$dark-accent-rust: #ea580c;
+
+$border-radius: 8px;
+$radius-pill: 6px;
+$font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+  sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+:root {
+  --tg-bg-canvas: #{$bg-canvas};
+  --tg-bg-surface: #{$bg-surface};
+  --tg-bg-subtle: #{$bg-subtle};
+  --tg-text-primary: #{$text-primary};
+  --tg-text-secondary: #{$text-secondary};
+  --tg-text-muted: #{$text-muted};
+  --tg-border: #{$border-hairline};
+  --tg-accent-teal: #{$accent-teal};
+  --tg-accent-amber: #{$accent-amber};
+  --tg-accent-rust: #{$accent-rust};
+  --tg-code-bg: #eef2f6;
+}
+
+[data-theme="dark"] {
+  --tg-bg-canvas: #{$dark-bg-canvas};
+  --tg-bg-surface: #{$dark-bg-surface};
+  --tg-bg-subtle: #{$dark-bg-subtle};
+  --tg-text-primary: #{$dark-text-primary};
+  --tg-text-secondary: #{$dark-text-secondary};
+  --tg-text-muted: #{$dark-text-muted};
+  --tg-border: #{$dark-border-hairline};
+  --tg-accent-teal: #{$dark-accent-teal};
+  --tg-accent-amber: #{$dark-accent-amber};
+  --tg-accent-rust: #{$dark-accent-rust};
+  --tg-code-bg: #18222f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
-  box-sizing: content-box;
   font-family: $font-family;
-  margin: 0 auto;
-  line-height: 1.7;
-  padding: 4vh 6vw;
+  margin: 0;
+  padding: 0;
+  line-height: 1.65;
   overflow-x: hidden;
-  color: $color-text;
+  background-color: var(--tg-bg-canvas);
+  color: var(--tg-text-primary);
   font-size: 1rem;
-  max-width: 63em;
-
-  @media (min-width: 820px) {
-    font-size: 1rem;
-  }
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 time {
   display: block;
-  color: $color-subtext;
-  margin: 0.5em 0 1em;
+  color: var(--tg-text-muted);
+  font-size: 0.85rem;
+  margin: 0.4rem 0 1.25rem;
 }
 
 footer {
-  margin: 2em 0;
-  font-size: 0.8em;
-  color: color.mix($color-text, white, 80%);
-  padding-top: 1em;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--tg-border);
+  font-size: 0.82rem;
+  color: var(--tg-text-muted);
 }
 
 a:has(img) {
@@ -48,6 +96,7 @@ a:has(img) {
   text-decoration: none;
   border-bottom: none;
 }
+
 a:has(img)::after {
   content: none !important;
   display: none;
@@ -57,15 +106,15 @@ img {
   max-width: 100%;
   display: block;
   margin: 0 auto;
-  // max-height: 75vh;
   border-radius: $border-radius;
 }
 
 blockquote {
-  padding: 1.5em;
-  margin: 0;
-  font-size: 0.88em;
-  background: $color-box-background;
+  padding: 1.25rem 1.5rem;
+  margin: 1.25rem 0;
+  font-size: 0.92rem;
+  background: var(--tg-bg-subtle);
+  border-left: 3px solid var(--tg-accent-teal);
   border-radius: $border-radius;
 
   p {
@@ -77,8 +126,8 @@ hr {
   width: 100%;
   border: 0;
   height: 1px;
-  margin: 1.5em 0;
-  background: $color-border;
+  margin: 1.5rem 0;
+  background: var(--tg-border);
 }
 
 h1,
@@ -88,116 +137,322 @@ h4,
 h5,
 h6 {
   line-height: 1.3;
-  margin-bottom: 0;
-  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: var(--tg-text-primary);
 }
 
 a {
-  transition: background 300ms;
-  padding: 0 0.1em;
+  transition: color 180ms ease, border-color 180ms ease;
+  padding: 0 0.08em;
   text-decoration: none;
-  border-bottom: 1px solid $color-border;
-  color: $color-primary;
+  border-bottom: 1px solid var(--tg-border);
+  color: var(--tg-accent-teal);
+
   &:hover {
-    color: $color-primary-complement !important;
+    color: var(--tg-accent-amber);
+    border-bottom-color: var(--tg-accent-amber);
   }
+
   &:after {
     position: relative;
-    top: -0.5em;
-    font-size: 0.7em;
+    top: -0.45em;
+    font-size: 0.72em;
     content: " ↗";
-    color: #aaaaaa;
+    color: var(--tg-text-muted);
   }
+
   &.internal-link:after,
   &.footnote:after,
-  &.reversefootnote:after {
+  &.reversefootnote:after,
+  &.site-title:after {
     content: "";
   }
 }
 
-*:focus {
-  color: $color-secondary-complement !important;
+*:focus-visible {
+  outline: 2px solid var(--tg-accent-teal);
+  outline-offset: 2px;
 }
 
-nav {
-  margin: 2em 0 1em;
+/* 1. Full-width top header with zero top margin */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 24px;
+  background: var(--tg-bg-surface);
+  border-bottom: 1px solid var(--tg-border);
 }
 
-#notes-entry-container {
-  display: grid;
-  grid-gap: 2em;
-  grid-template-areas:
-    "content"
-    "side";
+.tg-nav-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
 
-  @media (min-width: 700px) {
-    grid-template-columns: 3fr 1fr;
-    grid-template-areas: "content side";
+.tg-nav-link {
+  position: relative;
+  border-bottom: none;
+  color: var(--tg-text-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 4px 2px;
+
+  &:hover,
+  &.is-active {
+    color: var(--tg-text-primary);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    height: 2px;
+    background: var(--tg-accent-amber);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  &.is-active::after {
+    background: var(--tg-accent-teal);
+    transform: scaleX(1);
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .tg-nav-link::after {
+    transition: none;
+  }
+}
+
+.tg-breadcrumb {
+  width: 100%;
+  font-style: oblique;
+  font-weight: 400;
+  font-size: 0.82rem;
+  color: var(--tg-text-muted);
+  padding-top: 2px;
+}
+
+.tg-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--tg-bg-subtle);
+  color: var(--tg-text-primary);
+  border: 1px solid var(--tg-border);
+  border-radius: $radius-pill;
+  padding: 0;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--tg-accent-teal);
+  }
+}
+
+.theme-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-icon--moon,
+[data-theme="dark"] .theme-icon--sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon--moon {
+  display: block;
+}
+
+/* 2. Centered main container with left/right breathing room */
+.tg-main-container {
+  max-width: 1180px;
+  margin: 24px auto 0;
+  padding: 0 24px 44px;
+
+  @media (max-width: 640px) {
+    margin-top: 16px;
+    padding: 0 14px 32px;
+  }
+}
+
+/* 3. Full-width page/specimen header card above the columns */
+.tg-page-header-card {
+  width: 100%;
+  margin-bottom: 20px;
+  background: var(--tg-bg-surface);
+  border: 1px solid var(--tg-border);
+  border-radius: $border-radius;
+  padding: 20px 24px;
+}
+
+/* Two-Column Workspace (62% / 38% feel via 1.63fr : 1fr) */
+#notes-entry-container,
 #home-container {
   display: grid;
-  grid-gap: 2em;
+  grid-gap: 20px;
   grid-template-areas:
     "content"
     "side";
 
-  @media (min-width: 700px) {
-    grid-template-columns: 3fr 1fr;
+  @media (min-width: 820px) {
+    grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr);
     grid-template-areas: "content side";
+    align-items: start;
   }
+}
+
+.tg-content-col {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tg-side-col {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 0.9rem;
+}
+
+.tg-panel {
+  background: var(--tg-bg-surface);
+  border: 1px solid var(--tg-border);
+  border-radius: $border-radius;
+  padding: 20px 22px;
+}
+
+/* Specimen Telemetry Strip */
+.tg-telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--tg-border);
+}
+
+.tg-telemetry-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tg-text-muted);
+  margin-bottom: 4px;
+}
+
+.tg-telemetry-val {
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--tg-text-primary);
+}
+
+.tg-ratio-bar {
+  display: flex;
+  height: 5px;
+  gap: 2px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+  background: var(--tg-bg-subtle);
+
+  .seg-teal {
+    background: var(--tg-accent-teal);
+  }
+
+  .seg-amber {
+    background: var(--tg-accent-amber);
+  }
+
+  .seg-rust {
+    background: var(--tg-accent-rust);
+  }
+}
+
+.tg-part-badge {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: $radius-pill;
+  background: var(--tg-bg-subtle);
+  color: var(--tg-text-secondary);
+  border: 1px solid var(--tg-border);
+  white-space: nowrap;
 }
 
 .backlink-box {
-  background: $color-box-background;
-  padding: 1em;
-  border-radius: $border-radius;
+  background: var(--tg-bg-subtle);
+  border: 1px solid var(--tg-border);
+  padding: 0.9rem 1rem;
+  border-radius: $radius-pill;
 }
 
 code {
-  background: #f5f5f5;
-  padding: 0.1em 0.2em;
+  background: var(--tg-code-bg);
+  padding: 0.12em 0.3em;
   border-radius: 4px;
 }
 
 .invalid-link {
-  color: #444444;
+  color: var(--tg-text-muted);
   cursor: help;
-  background: #fafafa;
-  padding: 0 0.1em;
+  background: var(--tg-bg-subtle);
+  padding: 0 0.15em;
+  border-radius: 3px;
 }
 
 .invalid-link-brackets {
-  color: #ccc;
+  color: var(--tg-border);
   cursor: help;
 }
 
 .callout {
-  padding: 2rem 2rem;
-  margin: 1rem 2rem;
-  background: $color-secondary;
-  border-radius: 1.5rem;
-  filter: drop-shadow(1rem 1rem $color-primary);
+  padding: 1.5rem;
+  margin: 1rem 0;
+  background: var(--tg-bg-subtle);
+  border-left: 3px solid var(--tg-accent-rust);
+  border-radius: $border-radius;
 }
 
-/* addition for cards */
 .custom-card {
-  background-color: $color-box-background;
-  border: 1px solid hsl(0, 0%, 85%);
-  border-radius: 8px;
-  padding: 1.5rem;
+  background-color: var(--tg-bg-surface);
+  border: 1px solid var(--tg-border);
+  border-radius: $border-radius;
+  padding: 1.25rem 1.5rem;
   margin: 0;
-  /* max-width: 500px; */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s ease, border-color 0.2s ease;
-  display: flow-root; /* Ensures it behaves as a block container */
-  overflow: hidden; /* Contains internal margins for accurate height */
-  box-sizing: border-box; /* Crucial for height calculations with padding */
-  height: max-content; /* Tells the grid not to stretch the card naturally */
+  display: flow-root;
+  overflow: hidden;
+  height: auto;
 
   &:hover {
-    border-color: $color-primary;
+    border-color: var(--tg-accent-teal);
     transform: translateY(-2px);
   }
 
@@ -205,63 +460,58 @@ code {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 0.75rem;
-  }
-
-  &__header h3 {
-    margin-top: 0;
+    margin-bottom: 0.6rem;
   }
 
   &__title {
-    color: $color-primary;
-    font-size: 1.25rem;
+    color: var(--tg-accent-teal);
+    font-size: 1.15rem;
     font-weight: 600;
     margin: 0;
   }
 
   &__date {
-    color: $color-subtext;
-    font-size: 0.85rem;
+    color: var(--tg-text-muted);
+    font-size: 0.82rem;
     font-style: italic;
   }
 
   &__description {
-    color: $color-text;
-    font-size: 1rem;
+    color: var(--tg-text-secondary);
+    font-size: 0.95rem;
     line-height: 1.5;
-    margin-bottom: 1rem;
+    margin-bottom: 0.85rem;
   }
 
   &__link {
-    color: $color-primary-complement;
+    color: var(--tg-accent-rust);
     text-decoration: none;
     font-weight: 500;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     border-bottom: 1px solid transparent;
-    transition: border-color 0.2s;
 
     &:hover {
-      border-bottom-color: $color-primary-complement;
+      border-bottom-color: var(--tg-accent-rust);
     }
   }
 }
 
-/* Title */
 .site-title {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-family: sans-serif;
-  /* Use your site's font */
+  gap: 10px;
+  font-family: $font-family;
   font-weight: 800;
-  font-size: 2rem;
-  color: $color-primary;
+  font-size: 1.35rem;
+  color: var(--tg-text-primary);
   text-decoration: none;
-  line-height: 0.8;
+  border-bottom: none;
+  line-height: 1;
 
   &:hover {
+    color: var(--tg-text-primary);
+
     .gauge-icon::after {
-      /* Swings the needle to the 'max' position on the right */
       transform: rotate(65deg);
     }
   }
@@ -270,46 +520,33 @@ code {
 .gauge-icon {
   position: relative;
   display: inline-block;
-  width: 40px;
-  /* Width of the gauge */
-  height: 20px;
-  /* Half height for the semi-circle */
-  border: 2px solid $color-border;
+  width: 34px;
+  height: 17px;
+  border: 2px solid var(--tg-border);
   border-bottom: none;
-  border-radius: 40px 40px 0 0;
-  margin-top: 4px;
-  /* Manual nudge to align with text baseline */
+  border-radius: 34px 34px 0 0;
 
-  /* The Needle */
   &::after {
-    content: '';
+    content: "";
     position: absolute;
-    /* Centers needle: (Gauge Width 40px / 2) - (Needle Width 2px / 2) = 19px */
-    left: 19px;
+    left: 16px;
     bottom: 0;
     width: 2px;
-    height: 19px;
-    background-color: $color-primary-complement;
-
-    /* Pivot from the bottom center of the needle */
+    height: 15px;
+    background-color: var(--tg-accent-rust);
     transform-origin: bottom center;
-
-    /* Starting position away from the title (pointing left) */
     transform: rotate(-30deg);
-
-    /* The "Mechanical" feel transition */
-    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 
-  /* Optional: The Center Pin Dot */
   &::before {
-    content: '';
+    content: "";
     position: absolute;
-    left: 17px;
-    bottom: -3px;
+    left: 14px;
+    bottom: -2px;
     width: 6px;
     height: 6px;
-    background-color: $color-primary;
+    background-color: var(--tg-accent-teal);
     border-radius: 50%;
     z-index: 3;
   }

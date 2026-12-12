@@ -1,13 +1,33 @@
-<div class="site-header">
-    <a class="internal-link site-title" href="{{ site.baseurl }}/"><b>{{ site.title }}</b><span class="gauge-icon"></span></a>
-    {% for static_file in site.static_files %}
-        {% if static_file.path == page.category %}
-            {% assign categoryFound = true %}
+<header class="site-header">
+    <a class="internal-link site-title" href="{{ site.baseurl }}/">
+        <b>{{ site.title }}</b>
+        <span class="gauge-icon" aria-hidden="true"></span>
+    </a>
+
+    <nav class="tg-nav-bar" aria-label="Primary Navigation">
+        {% assign nav_pages = site.pages | sort: "title" %}
+        {% for p in nav_pages %}
+        {% if p.navigation_include == true %}
+        {% assign is_current_section = false %}
+        {% if page.url == p.permalink or page.url == p.url or page.category == p.title %}
+        {% assign is_current_section = true %}
         {% endif %}
-    {% endfor %}
-    {% if page.category and (page.id != page.category) %}
-       <span style="font-style:oblique; font-weight: lighter; display: block; color: gray;">
-        Where am I? Oh yeah, this is a page under <a class="internal-link" href="{{ site.baseurl }}/{{ page.category }}">{{ page.category | downcase }}</a>.
-        </span>
-    {% endif %}
-</div>
+        <a class="internal-link tg-nav-link{% if is_current_section %} is-active{% endif %}"
+            {% if page.url == p.permalink or page.url == p.url %}aria-current="page"{% elsif page.category == p.title
+            %}aria-current="location"{% endif %}
+            href="{{ site.baseurl }}{{ p.permalink }}">{{ p.title }}</a>
+        {% endif %}
+        {% endfor %}
+    </nav>
+
+    <button type="button" class="tg-theme-toggle" id="tg-theme-toggle" aria-label="Switch to dark mode"
+        aria-pressed="false">
+        <svg class="theme-icon theme-icon--sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+        <svg class="theme-icon theme-icon--moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path>
+        </svg>
+    </button>
+</header>

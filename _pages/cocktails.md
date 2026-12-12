@@ -3,11 +3,9 @@ title: Cocktails
 id: Cocktails
 permalink: /cocktails
 category: Cocktails
-layout: default
+layout: single_column
 navigation_include: true
 ---
-
-# {{ page.title }}
 
 [Death & Co: Modern Classic Cocktails](https://app.thestorygraph.com/books/cc495afc-eaa6-46f4-a182-24551b3434e4) was my first cocktail book, and I've poured over it a dozen times to try to internalize the core concepts. Where I struggled, though, was that it felt as if I needed the right brand of a given liquor, which meant getting 20-30 different bottles to be able to make the drinks I was after. Instead, I wanted to be able to take what was in my cabinet, riff something together, and understand what I was doing.
 
@@ -64,7 +62,11 @@ The below graph will take you to any of the recipes directly, as well as show yo
 <ul>
 {% for note in notes %}
 {% if note.placeholder == true %}
-<li><a class="internal-link" href="{{ site.baseurl }}{{ note.url }}{%- if site.use_html_extension -%}.html{%- endif -%}">{{ note.title }}</a></li>
+<li>
+<!-- <a class="internal-link" href="{{ site.baseurl }}{{ note.url }}{%- if site.use_html_extension -%}.html{%- endif -%}"> -->
+{{ note.title }}
+<!-- </a> -->
+</li>
 {% endif %}
 {% endfor %}
 </ul>

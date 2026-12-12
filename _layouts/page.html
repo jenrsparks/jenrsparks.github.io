@@ -2,38 +2,90 @@
 layout: default
 ---
 
-<article>
-  <div id="notes-entry-container">
-    <content>
-      <div>
-        <h1>{{ page.title }}</h1>
-      </div>
-      {{ content }}
-    </content>
+<div class="tg-main-container">
+  <section class="tg-page-header-card">
+    <h1 style="font-size: 1.75rem; letter-spacing: -0.015em;">{{ page.title }}</h1>
+    {% if page.subtitle %}
+    <p style="margin: 0.25rem 0 0; color: var(--tg-text-muted); font-size: 0.88rem;">{{ page.subtitle }}</p>
+    {% endif %}
 
-    <side style="font-size: 0.9em">
-      <h3 style="margin-bottom: 1em">Graph View</h3>
-      {% capture category_value %}{{ page.category }}{% endcapture %}
-      {% capture center_note_value %}{{ page.title }}{% endcapture %}
-      {% include notes_graph.html category=category_value center_note=center_note_value height_modifier=0.5 %}
-      <h3 style="margin-bottom: 1em">Related Pages</h3>
-      {% if page.backlinks.size > 0 %}
-      <div style="display: grid; grid-gap: 1em; grid-template-columns: repeat(1fr);">
+    {% if page.ratio or page.volume or page.glass or page.method or page.difficulty %}
+    <div class="tg-telemetry-strip">
+      {% if page.ratio %}
+      <div>
+        <div class="tg-telemetry-label">Ratio</div>
+        <div class="tg-telemetry-val">{{ page.ratio }}</div>
+        <div class="tg-ratio-bar" aria-hidden="true">
+          <span class="seg-teal" style="flex: {{ page.ratio_teal | default: 8 }};"></span>
+          <span class="seg-amber" style="flex: {{ page.ratio_amber | default: 4 }};"></span>
+          <span class="seg-rust" style="flex: {{ page.ratio_rust | default: 3 }};"></span>
+        </div>
+      </div>
+      {% endif %}
+      {% if page.volume %}
+      <div>
+        <div class="tg-telemetry-label">Volume</div>
+        <div class="tg-telemetry-val">{{ page.volume }}</div>
+      </div>
+      {% endif %}
+      {% if page.glass %}
+      <div>
+        <div class="tg-telemetry-label">Glass</div>
+        <div class="tg-telemetry-val">{{ page.glass }}</div>
+      </div>
+      {% endif %}
+      {% if page.method %}
+      <div>
+        <div class="tg-telemetry-label">Method</div>
+        <div class="tg-telemetry-val">{{ page.method }}</div>
+      </div>
+      {% endif %}
+      {% if page.difficulty %}
+      <div>
+        <div class="tg-telemetry-label">Difficulty</div>
+        <div class="tg-telemetry-val">{{ page.difficulty }}</div>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+
+  <article id="notes-entry-container">
+    <div class="tg-content-col">
+      <section class="tg-panel">
+        {{ content }}
+      </section>
+    </div>
+
+    <aside class="tg-side-col">
+      <div class="tg-panel">
+        <h3>Graph View</h3>
+        {% capture category_value %}{{ page.category }}{% endcapture %}
+        {% capture center_note_value %}{{ page.title }}{% endcapture %}
+        {% include notes_graph.html category=category_value center_note=center_note_value height_modifier=0.35 %}
+      </div>
+
+      <div class="tg-panel">
+        <h3>Related Pages</h3>
+        {% if page.backlinks.size > 0 %}
         <div class="backlink-box">
-          <ul>
+          <ul style="margin: 0; padding-left: 1.1rem;">
             {% for backlink in page.backlinks %}
-            <li><a class="internal-link"
+            <li>
+              <a class="internal-link"
                 href="{{ site.baseurl }}{{ backlink.url }}{%- if site.use_html_extension -%}.html{%- endif -%}">
-                {{ backlink.title }}</a></li>
+                {{ backlink.title }}
+              </a>
+            </li>
             {% endfor %}
           </ul>
         </div>
+        {% else %}
+        <p style="margin: 0; font-style: italic; color: var(--tg-text-muted);">none</p>
+        {% endif %}
       </div>
-      {% else %}
-      <div style="font-size: 0.9em; font-style: italic;">
-        <p>none</p>
-      </div>
-      {% endif %}
-    </side>
-  </div>
-</article>
+    </aside>
+  </article>
+
+  {% include footer.html %}
+</div>
