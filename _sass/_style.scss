@@ -209,14 +209,34 @@ a {
     color: var(--tg-text-primary);
   }
 
-  &.is-active::after {
+  &::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -13px;
+    top: auto;
+    bottom: 0;
     height: 2px;
+    background: var(--tg-accent-amber);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  &.is-active::after {
     background: var(--tg-accent-teal);
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-nav-link::after {
+    transition: none;
   }
 }
 

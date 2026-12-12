@@ -8,7 +8,13 @@
         {% assign nav_pages = site.pages | sort: "title" %}
         {% for p in nav_pages %}
         {% if p.navigation_include == true %}
-        <a class="internal-link tg-nav-link{% if page.url == p.permalink or page.url == p.url %} is-active{% endif %}"
+        {% assign is_current_section = false %}
+        {% if page.url == p.permalink or page.url == p.url or page.category == p.title %}
+        {% assign is_current_section = true %}
+        {% endif %}
+        <a class="internal-link tg-nav-link{% if is_current_section %} is-active{% endif %}"
+            {% if page.url == p.permalink or page.url == p.url %}aria-current="page"{% elsif page.category == p.title
+            %}aria-current="location"{% endif %}
             href="{{ site.baseurl }}{{ p.permalink }}">{{ p.title }}</a>
         {% endif %}
         {% endfor %}
