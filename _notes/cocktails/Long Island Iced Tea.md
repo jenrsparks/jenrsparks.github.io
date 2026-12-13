@@ -1,6 +1,29 @@
 ---
 title: Long Island Iced Tea
 source: Original
+volume: 8 oz
+method: stirred
+difficulty: easy
+glass: highball
+ratio_components:
+  - name: Vodka
+    parts: 1
+  - name: Gin
+    parts: 1
+  - name: Rum
+    parts: 1
+  - name: Tequila
+    parts: 1
+  - name: Triple sec
+    parts: 1
+  - name: Lemon juice
+    parts: 1
+  - name: Lime juice
+    parts: 1
+  - name: Simple syrup
+    parts: 1
+  - name: Cola
+    parts: 8
 ---
 
 - **Parent:** [[Sidecar]]

@@ -1,6 +1,24 @@
 ---
 title: Daiquiri
 source: Death & Co
+ratio_components:
+  - name: White rum
+    volume: 2
+    parts: 8
+  - name: Lime juice
+    volume: 1
+    parts: 4
+  - name: Simple syrup
+    volume: 0.75
+    parts: 3
+volume: 3.75
+glass: coupe
+equipment:
+  - shaker
+  - muddler
+  - muddling cup
+method: shaken
+difficulty: easy
 ---
 
 - **Parent:** [[Core Template]]
@@ -22,5 +40,5 @@ _Makes ~4 oz drink_
 
 ## Variants
 
-- Replace line juice with 1/2 lemon, 1/2 lime, for a more mellowed flavor.
+- Replace lime juice with 1/2 lemon, 1/2 lime, for a more mellowed flavor.
 - Add 1/2 oz (2 parts) orange juice for more citrus zing

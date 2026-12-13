@@ -3,52 +3,7 @@ layout: default
 ---
 
 <div class="tg-main-container">
-  <section class="tg-page-header-card">
-    <h1 style="font-size: 1.75rem; letter-spacing: -0.015em;">{{ page.title }}</h1>
-    {% if page.subtitle %}
-    <p style="margin: 0.25rem 0 0; color: var(--tg-text-muted); font-size: 0.88rem;">{{ page.subtitle }}</p>
-    {% endif %}
-
-    {% if page.ratio or page.volume or page.glass or page.method or page.difficulty %}
-    <div class="tg-telemetry-strip">
-      {% if page.ratio %}
-      <div>
-        <div class="tg-telemetry-label">Ratio</div>
-        <div class="tg-telemetry-val">{{ page.ratio }}</div>
-        <div class="tg-ratio-bar" aria-hidden="true">
-          <span class="seg-teal" style="flex: {{ page.ratio_teal | default: 8 }};"></span>
-          <span class="seg-amber" style="flex: {{ page.ratio_amber | default: 4 }};"></span>
-          <span class="seg-rust" style="flex: {{ page.ratio_rust | default: 3 }};"></span>
-        </div>
-      </div>
-      {% endif %}
-      {% if page.volume %}
-      <div>
-        <div class="tg-telemetry-label">Volume</div>
-        <div class="tg-telemetry-val">{{ page.volume }}</div>
-      </div>
-      {% endif %}
-      {% if page.glass %}
-      <div>
-        <div class="tg-telemetry-label">Glass</div>
-        <div class="tg-telemetry-val">{{ page.glass }}</div>
-      </div>
-      {% endif %}
-      {% if page.method %}
-      <div>
-        <div class="tg-telemetry-label">Method</div>
-        <div class="tg-telemetry-val">{{ page.method }}</div>
-      </div>
-      {% endif %}
-      {% if page.difficulty %}
-      <div>
-        <div class="tg-telemetry-label">Difficulty</div>
-        <div class="tg-telemetry-val">{{ page.difficulty }}</div>
-      </div>
-      {% endif %}
-    </div>
-    {% endif %}
-  </section>
+  {% include page-header.html %}
 
   <article id="notes-entry-container">
     <div class="tg-content-col">

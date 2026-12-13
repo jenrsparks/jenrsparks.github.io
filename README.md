@@ -29,6 +29,12 @@ To run the build locally:
 bundle exec jekyll serve --host 0.0.0.0 --port 4000
 ```
 
+To validate enumerated front matter values and text-to-icon pairs:
+
+```sh
+npm test
+```
+
 To validate the production Jekyll build locally:
 
 ```sh

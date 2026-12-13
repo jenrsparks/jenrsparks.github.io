@@ -3,12 +3,7 @@ layout: default
 ---
 
 <div class="tg-main-container">
-    <section class="tg-page-header-card">
-        <h1 style="font-size: 1.75rem; letter-spacing: -0.015em;">{{ page.title }}</h1>
-        {% if page.subtitle %}
-        <p style="margin: 0.25rem 0 0; color: var(--tg-text-muted); font-size: 0.88rem;">{{ page.subtitle }}</p>
-        {% endif %}
-    </section>
+    {% include page-header.html %}
 
     <main class="tg-single-col">
         <section class="tg-panel">

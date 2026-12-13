@@ -1,0 +1,22 @@
+<section class="tg-page-header-card">
+  <div class="tg-page-header-layout">
+    <div class="tg-page-header-copy">
+      <h1 style="font-size: 1.75rem; letter-spacing: -0.015em;">{{ page.title }}</h1>
+      {% if page.subtitle %}
+      <p style="margin: 0.25rem 0 0; color: var(--tg-text-muted); font-size: 0.88rem;">{{ page.subtitle }}</p>
+      {% endif %}
+    </div>
+
+    {% if page.context_include %}
+    {% capture page_context %}
+    {% include {{ page.context_include }} %}
+    {% endcapture %}
+    {% assign page_context = page_context | strip %}
+    {% if page_context != "" %}
+    <aside class="tg-page-header-context" aria-label="Page-specific context">
+      {{ page_context }}
+    </aside>
+    {% endif %}
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,152 @@
+require "date"
+require "minitest/autorun"
+require "yaml"
+
+class MetadataValidationTest < Minitest::Test
+  ROOT = File.expand_path("..", __dir__)
+  CONTENT_DIRECTORIES = %w[_notes _pages].freeze
+  DIFFICULTY_VALUES = %w[easy intermediate advanced expert].freeze
+  GLASS_ICON_DIRECTORY = File.join(ROOT, "assets/images/cocktails/glasses")
+  GLASS_ICON_NAMES = Dir.glob(File.join(GLASS_ICON_DIRECTORY, "*.png"))
+    .map { |path| File.basename(path, ".png") }
+    .sort
+    .freeze
+  LIGHT_GLASS_VALUES = GLASS_ICON_NAMES.reject { |name| name.end_with?("-dark") }.freeze
+  DARK_GLASS_VALUES = GLASS_ICON_NAMES
+    .filter_map { |name| name.delete_suffix("-dark") if name.end_with?("-dark") }
+    .freeze
+  GLASS_VALUES = (LIGHT_GLASS_VALUES & DARK_GLASS_VALUES).sort.freeze
+  GLASS_ICON_MISMATCHES =
+    (LIGHT_GLASS_VALUES - DARK_GLASS_VALUES).map { |name| "#{name}.png is missing #{name}-dark.png" } +
+    (DARK_GLASS_VALUES - LIGHT_GLASS_VALUES).map { |name| "#{name}-dark.png is missing #{name}.png" }
+  EQUIPMENT_ICON_DIRECTORY = File.join(ROOT, "assets/images/cocktails/equipment")
+  EQUIPMENT_ICON_NAMES = Dir.glob(File.join(EQUIPMENT_ICON_DIRECTORY, "*.png"))
+    .map { |path| File.basename(path, ".png") }
+    .sort
+    .freeze
+  LIGHT_EQUIPMENT_VALUES = EQUIPMENT_ICON_NAMES.reject { |name| name.end_with?("-dark") }.freeze
+  DARK_EQUIPMENT_VALUES = EQUIPMENT_ICON_NAMES
+    .filter_map { |name| name.delete_suffix("-dark") if name.end_with?("-dark") }
+    .freeze
+  EQUIPMENT_VALUES = (LIGHT_EQUIPMENT_VALUES & DARK_EQUIPMENT_VALUES).sort.freeze
+  EQUIPMENT_ICON_MISMATCHES =
+    (LIGHT_EQUIPMENT_VALUES - DARK_EQUIPMENT_VALUES).map { |name| "#{name}.png is missing #{name}-dark.png" } +
+    (DARK_EQUIPMENT_VALUES - LIGHT_EQUIPMENT_VALUES).map { |name| "#{name}-dark.png is missing #{name}.png" }
+  ACCEPTED_VALUES = {
+    "difficulty" => DIFFICULTY_VALUES,
+    "glass" => GLASS_VALUES
+  }.freeze
+  FRONT_MATTER_PATTERN = /\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\z)/m
+
+  def test_accepts_each_declared_enum_value
+    ACCEPTED_VALUES.each do |attribute, values|
+      refute_empty values, "No accepted values configured for #{attribute}"
+
+      values.each do |value|
+        assert_empty validate_metadata(attribute => value), "#{attribute}=#{value}"
+      end
+    end
+  end
+
+  def test_rejects_unsupported_enum_values
+    assert_match(/difficulty/, validate_metadata("difficulty" => "novice").first)
+    assert_match(/glass/, validate_metadata("glass" => "tumbler").first)
+    assert_match(/glass/, validate_metadata("glass" => "Nora and Nick").first)
+  end
+
+  def test_human_readable_glass_name_resolves_to_icon_slug
+    assert_empty validate_metadata("glass" => "Nick and Nora")
+  end
+
+  def test_each_glass_icon_has_a_light_and_dark_pair
+    assert_empty GLASS_ICON_MISMATCHES, "Glass icon mismatches:\n#{GLASS_ICON_MISMATCHES.join("\n")}"
+  end
+
+  def test_each_equipment_icon_has_a_light_and_dark_pair
+    assert_empty EQUIPMENT_ICON_MISMATCHES, "Equipment icon mismatches:\n#{EQUIPMENT_ICON_MISMATCHES.join("\n")}"
+  end
+
+  def test_equipment_metadata_is_a_list_of_paired_icon_names
+    assert_empty validate_metadata("equipment" => [])
+    assert_match(/equipment must be a list/, validate_metadata("equipment" => "Shaker").first)
+    assert_match(/paired icon/, validate_metadata("equipment" => ["unlisted tool"]).first)
+    EQUIPMENT_VALUES.each do |value|
+      assert_empty validate_metadata("equipment" => [value]), value
+    end
+  end
+
+  def test_repository_front_matter_uses_supported_enum_values
+    content_files = CONTENT_DIRECTORIES.flat_map do |directory|
+      Dir.glob(File.join(ROOT, directory, "**", "*.{md,markdown,html}"))
+    end
+    refute_empty content_files, "No content files found to validate"
+
+    errors = content_files.flat_map do |path|
+      metadata = load_metadata(path)
+      validate_metadata(metadata).map do |error|
+        "#{path.delete_prefix("#{ROOT}/")}: #{error}"
+      end
+    rescue StandardError => e
+      ["#{path.delete_prefix("#{ROOT}/")}: #{e.message}"]
+    end
+
+    assert_empty errors, "Invalid front matter:\n#{errors.join("\n")}"
+  end
+
+  private
+
+  def validate_metadata(metadata)
+    errors = ACCEPTED_VALUES.flat_map do |attribute, accepted_values|
+      next [] unless metadata.key?(attribute)
+
+      value = metadata[attribute]
+      normalized_value = normalize_value(attribute, value)
+      next [] if accepted_values.include?(normalized_value)
+
+      if attribute == "glass"
+        ["glass must slugify to a paired icon name (#{accepted_values.join(', ')}); got #{value.inspect}"]
+      else
+        ["#{attribute} must be one of #{accepted_values.join(', ')}; got #{value.inspect}"]
+      end
+    end
+
+    return errors unless metadata.key?("equipment")
+
+    equipment = metadata["equipment"]
+    return errors + ["equipment must be a list of tool names; got #{equipment.inspect}"] unless equipment.is_a?(Array)
+
+    errors + equipment.flat_map do |name|
+      slug = normalize_value("equipment", name)
+      next [] if EQUIPMENT_VALUES.include?(slug)
+
+      ["equipment item must slugify to a paired icon name (#{EQUIPMENT_VALUES.join(', ')}); got #{name.inspect}"]
+    end
+  end
+
+  def normalize_value(attribute, value)
+    return value unless value.is_a?(String)
+
+    case attribute
+    when "difficulty"
+      value.strip.downcase
+    when "glass", "equipment"
+      value.strip.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-+|-+\z/, "")
+    else
+      value
+    end
+  end
+
+  def load_metadata(path)
+    contents = File.read(path, encoding: "UTF-8")
+    match = FRONT_MATTER_PATTERN.match(contents)
+    return {} unless match
+
+    metadata = YAML.safe_load(match[1], permitted_classes: [Date, Time], aliases: true)
+    return {} if metadata.nil?
+    raise "front matter must be a mapping" unless metadata.is_a?(Hash)
+
+    metadata
+  rescue Psych::Exception => e
+    raise "invalid front matter YAML: #{e.message}"
+  end
+end

@@ -1,0 +1,82 @@
+{% assign equipment_count = page.equipment | size %}
+{% if page.ratio_components or page.volume or page.glass or page.method or page.difficulty or equipment_count > 0 %}
+<div class="tg-telemetry-strip tg-telemetry-strip--compact">
+  {% if page.ratio_components %}
+  <div>
+    <div class="tg-telemetry-label">Ratio</div>
+    {% capture ratio_description -%}
+    {%- for component in page.ratio_components -%}
+    {{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}{% unless forloop.last %}; {% endunless %}
+    {%- endfor -%}
+    {%- endcapture %}
+    <div class="tg-ratio-grid" role="img" aria-label="Ratio components: {{ ratio_description | strip | escape }}">
+      {% for component in page.ratio_components %}
+      {% assign component_color = forloop.index0 | modulo: 3 %}
+      {% for unit in (1..component.parts) %}
+      <span class="tg-ratio-unit tg-ratio-unit--{{ component_color }}{% if forloop.first %} tg-ratio-unit--start{% endif %}{% if forloop.last %} tg-ratio-unit--end{% endif %}" title="{{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}" aria-hidden="true"></span>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% if page.volume %}
+  <div>
+    <div class="tg-telemetry-label">Volume</div>
+    <div class="tg-telemetry-val">{{ page.volume }}</div>
+  </div>
+  {% endif %}
+  {% if page.glass %}
+  {% assign glass_slug = page.glass | slugify %}
+  <div>
+    <div class="tg-telemetry-label">Glass</div>
+    <div class="tg-telemetry-val tg-glass-value">
+      <span>{{ page.glass }}</span>
+      <img class="tg-context-icon tg-context-icon--light" src="{{ '/assets/images/cocktails/glasses/' | append: glass_slug | append: '.png' | relative_url }}" alt="" title="{{ page.glass | escape }}">
+      <img class="tg-context-icon tg-context-icon--dark" src="{{ '/assets/images/cocktails/glasses/' | append: glass_slug | append: '-dark.png' | relative_url }}" alt="" title="{{ page.glass | escape }}">
+    </div>
+  </div>
+  {% endif %}
+  {% if equipment_count > 0 %}
+  {% assign equipment_names = page.equipment | sort_natural %}
+  <div>
+    <div class="tg-telemetry-label">Equipment</div>
+    <div class="tg-equipment-icons">
+      {% for equipment_name in equipment_names %}
+      {% assign equipment_slug = equipment_name | slugify %}
+      <img class="tg-context-icon tg-context-icon--light tg-equipment-icon" src="{{ '/assets/images/cocktails/equipment/' | append: equipment_slug | append: '.png' | relative_url }}" alt="{{ equipment_name | escape }}" title="{{ equipment_name | escape }}">
+      <img class="tg-context-icon tg-context-icon--dark tg-equipment-icon" src="{{ '/assets/images/cocktails/equipment/' | append: equipment_slug | append: '-dark.png' | relative_url }}" alt="{{ equipment_name | escape }}" title="{{ equipment_name | escape }}">
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% if page.method %}
+  <div>
+    <div class="tg-telemetry-label">Method</div>
+    <div class="tg-telemetry-val">{{ page.method }}</div>
+  </div>
+  {% endif %}
+  {% if page.difficulty %}
+  {% assign difficulty_level = page.difficulty | downcase | strip %}
+  {% assign difficulty_rank = 0 %}
+  {% case difficulty_level %}
+  {% when 'easy' %}{% assign difficulty_rank = 1 %}
+  {% when 'intermediate' %}{% assign difficulty_rank = 2 %}
+  {% when 'advanced' %}{% assign difficulty_rank = 3 %}
+  {% when 'expert' %}{% assign difficulty_rank = 4 %}
+  {% endcase %}
+  <div>
+    <div class="tg-telemetry-label">Difficulty</div>
+    <div class="tg-telemetry-val">{{ difficulty_level | capitalize }}</div>
+    {% if difficulty_rank > 0 %}
+    <div class="tg-difficulty-scale" role="meter" aria-label="Difficulty" aria-valuemin="1" aria-valuemax="4" aria-valuenow="{{ difficulty_rank }}" aria-valuetext="{{ difficulty_level | capitalize }}">
+      {% for step in (1..4) %}
+      <span class="tg-difficulty-step{% if step <= difficulty_rank %} tg-difficulty-step--{{ step }}{% endif %}" aria-hidden="true"></span>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="tg-difficulty-warning" role="status">Unknown difficulty: {{ page.difficulty }}. Use easy, intermediate, advanced, or expert.</div>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}

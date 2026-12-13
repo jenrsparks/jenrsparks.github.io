@@ -5,6 +5,7 @@
   },
   "scripts": {
     "images": "bash _scripts/images.sh",
+    "test": "ruby test/metadata_validation_test.rb",
     "serve": "bash _scripts/images.sh && bundle exec jekyll serve",
     "build": "bash _scripts/images.sh && bundle exec jekyll build"
   }

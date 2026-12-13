@@ -1,6 +1,6 @@
 @use "sass:color";
 
-/* Cool neutral & restrained teal / amber / rust tokens */
+/* Cool neutrals with restrained teal, amber, rust, and rose accents */
 $bg-canvas: #f8fafc;
 $bg-surface: #ffffff;
 $bg-subtle: #f1f5f9;
@@ -12,6 +12,7 @@ $border-hairline: #e2e8f0;
 $accent-teal: #0e7490;
 $accent-amber: #d97706;
 $accent-rust: #c2410c;
+$accent-rose: #9f1239;
 
 $dark-bg-canvas: #0c1117;
 $dark-bg-surface: #111821;
@@ -24,6 +25,7 @@ $dark-border-hairline: #243040;
 $dark-accent-teal: #4A9A9F;
 $dark-accent-amber: #f59e0b;
 $dark-accent-rust: #ea580c;
+$dark-accent-rose: #fb7185;
 
 $border-radius: 8px;
 $radius-pill: 6px;
@@ -41,6 +43,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
   --tg-accent-teal: #{$accent-teal};
   --tg-accent-amber: #{$accent-amber};
   --tg-accent-rust: #{$accent-rust};
+  --tg-accent-rose: #{$accent-rose};
   --tg-code-bg: #eef2f6;
 }
 
@@ -55,6 +58,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
   --tg-accent-teal: #{$dark-accent-teal};
   --tg-accent-amber: #{$dark-accent-amber};
   --tg-accent-rust: #{$dark-accent-rust};
+  --tg-accent-rose: #{$dark-accent-rose};
   --tg-code-bg: #18222f;
 }
 
@@ -309,6 +313,28 @@ a {
   padding: 20px 24px;
 }
 
+.tg-page-header-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.tg-page-header-context {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .tg-page-header-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tg-page-header-context {
+    justify-self: stretch;
+  }
+}
+
 /* Two-Column Workspace (62% / 38% feel via 1.63fr : 1fr) */
 #notes-entry-container,
 #home-container {
@@ -485,26 +511,137 @@ a {
   color: var(--tg-text-primary);
 }
 
-.tg-ratio-bar {
+.tg-glass-value {
   display: flex;
-  height: 5px;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tg-difficulty-scale {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2px;
+  width: 4.5rem;
+  margin-top: 0.25rem;
+}
+
+.tg-difficulty-step {
+  height: 0.35rem;
   border-radius: 999px;
-  overflow: hidden;
-  margin-top: 6px;
   background: var(--tg-bg-subtle);
 
-  .seg-teal {
+  &--1 {
     background: var(--tg-accent-teal);
   }
 
-  .seg-amber {
+  &--2 {
     background: var(--tg-accent-amber);
   }
 
-  .seg-rust {
+  &--3 {
     background: var(--tg-accent-rust);
   }
+
+  &--4 {
+    background: var(--tg-accent-rose);
+  }
+}
+
+.tg-difficulty-warning {
+  color: var(--tg-accent-rust);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.tg-equipment-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tg-context-icon {
+  width: auto;
+  height: 1.25em;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+
+  &--dark {
+    display: none;
+  }
+}
+
+.tg-equipment-icon {
+  height: 1.5rem;
+}
+
+[data-theme="dark"] {
+  .tg-context-icon--light {
+    display: none;
+  }
+
+  .tg-context-icon--dark {
+    display: block;
+  }
+}
+
+.tg-ratio-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 0;
+  row-gap: 0.2rem;
+  margin-top: 0.5rem;
+}
+
+.tg-ratio-unit {
+  display: block;
+  min-width: 0;
+  min-height: 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--ratio-accent) 24%, var(--tg-bg-surface));
+}
+
+.tg-ratio-unit--start {
+  border-left: 3px solid var(--tg-bg-surface);
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.tg-ratio-unit--end {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.tg-ratio-unit:nth-child(5n + 1) {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.tg-ratio-unit:nth-child(5n) {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.tg-ratio-unit--0 {
+  --ratio-accent: var(--tg-accent-teal);
+}
+
+.tg-ratio-unit--1 {
+  --ratio-accent: var(--tg-accent-amber);
+}
+
+.tg-ratio-unit--2 {
+  --ratio-accent: var(--tg-accent-rust);
+}
+
+.tg-telemetry-strip--compact {
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 12px;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .tg-part-badge {
