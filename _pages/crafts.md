@@ -1,5 +1,5 @@
 ---
-title: Crafts
+title: Crafts & Hobbies
 id: Crafts
 permalink: /crafts
 category: Crafts

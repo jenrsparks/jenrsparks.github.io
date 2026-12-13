@@ -10,33 +10,46 @@ layout: default
 
     <aside class="tg-side-col">
       <div class="tg-panel">
-        <h3 style="margin-bottom: 14px;">Projects</h3>
-        <div class="two-column masonry-grid">
+        <h3 style="margin-bottom: 14px;">Collections</h3>
+        <div class="three-column masonry-grid">
           {% assign pages = site.pages | uniq | sort: "nav_order" %}
           {% for i in pages %}
           {% if i.navigation_include == true %}
-          {% assign section_slug = i.card_folder | default: i.title | downcase | replace: " ", "-" %}
-          {% if section_slug == "photography" %}
-          {% assign img_prefix = "/assets/images/derived-photography/" %}
-          {% else %}
-          {% assign img_prefix = "/assets/images/" | append: section_slug | append: "/" %}
+          {% assign preview_slug = i.id | slugify %}
+          {% assign preview_dark_slug = preview_slug | append: "-dark" %}
+          {% assign preview_image = "" %}
+          {% assign preview_dark_image = "" %}
+          {% for f in site.static_files %}
+          {% assign filename = f.path | split: "/" | last %}
+          {% assign filename_stem = filename | split: "." | first %}
+          {% assign extension = f.extname | downcase %}
+          {% if f.path contains "/assets/images/category-previews/" %}
+          {% if extension == ".webp" or extension == ".jpg" or extension == ".jpeg" or extension == ".png" %}
+          {% if filename_stem == preview_slug %}
+          {% assign preview_image = f.path %}
+          {% elsif filename_stem == preview_dark_slug %}
+          {% assign preview_dark_image = f.path %}
           {% endif %}
-
-          {% capture candidates_json %}[{% assign first_item = true %}{% for f in site.static_files %}{% if f.path
-          contains img_prefix %}{% assign ext = f.extname | downcase %}{% if ext == ".webp" or ext == ".jpg" or ext ==
-          ".jpeg" or ext == ".png" %}{% unless first_item %},{% endunless %}"{{ f.path | relative_url }}"{% assign
-          first_item = false %}{% endif %}{% endif %}{% endfor %}]{% endcapture %}
+          {% endif %}
+          {% endif %}
+          {% endfor %}
 
           <div class="masonry-item">
-            <a class="internal-link custom-card custom-card--media" href="{{ site.baseurl }}{{ i.permalink }}"
-              data-card-key="{{ section_slug }}" data-candidates='{{ candidates_json }}'>
+            <a class="internal-link custom-card custom-card--media" href="{{ site.baseurl }}{{ i.permalink }}">
+              {% if preview_image != "" or preview_dark_image != "" %}
               <div class="custom-card__media">
-                {% if i.card_image %}
-                <img src="{{ i.card_image | relative_url }}" alt="{{ i.title }}" decoding="async" />
+                {% if preview_image != "" and preview_dark_image != "" %}
+                <img class="category-preview--light" src="{{ preview_image | relative_url }}" alt="" loading="lazy"
+                  decoding="async" />
+                <img class="category-preview--dark" src="{{ preview_dark_image | relative_url }}" alt="" loading="lazy"
+                  decoding="async" />
+                {% elsif preview_image != "" %}
+                <img src="{{ preview_image | relative_url }}" alt="" loading="lazy" decoding="async" />
                 {% else %}
-                <img src="" alt="{{ i.title }}" decoding="async" />
+                <img src="{{ preview_dark_image | relative_url }}" alt="" loading="lazy" decoding="async" />
                 {% endif %}
               </div>
+              {% endif %}
               <div class="custom-card__body">
                 <h4 class="custom-card__title">{{ i.card_title | default: i.title }}</h4>
                 {% if i.description %}
@@ -57,33 +70,3 @@ layout: default
 
   {% include footer.html %}
 </div>
-
-<script>
-  (function () {
-    const cards = document.querySelectorAll(".custom-card--media[data-candidates]");
-    cards.forEach((card) => {
-      const img = card.querySelector(".custom-card__media img");
-      if (!img) return;
-
-      let pool = [];
-      try {
-        pool = JSON.parse(card.getAttribute("data-candidates") || "[]");
-      } catch (_) {
-        pool = [];
-      }
-      if (!pool.length) {
-        const media = card.querySelector(".custom-card__media");
-        if (media) media.hidden = true;
-        return;
-      }
-
-      const key = "tg_last_card_" + (card.getAttribute("data-card-key") || "default");
-      const lastPicked = sessionStorage.getItem(key);
-      const candidates = pool.length > 1 ? pool.filter((src) => src !== lastPicked) : pool;
-      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-
-      sessionStorage.setItem(key, chosen);
-      img.src = chosen;
-    });
-  })();
-</script>
