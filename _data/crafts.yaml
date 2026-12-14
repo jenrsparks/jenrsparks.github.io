@@ -4,6 +4,7 @@
 #       completed: 
 #       description: 
 #       image: 
+#       preview_image: # Optional 4:3 preview; image remains the full-size lightbox target.
 #       link: https://printables.com/3d-models/characters/lego-batman-figures-1
 - category: Crochet
   icon: crochet-hook

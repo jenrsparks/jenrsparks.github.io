@@ -1,8 +1,49 @@
-{% include masonry-card.html
-    title=include.project.name
-    icon=include.icon
-    date=include.project.completed
-    description=include.project.description
-    image=include.project.image
-    url=include.project.link
-    link_text='View Project' %}
+{% assign image_url = append: include.project.image | relative_url %}
+{% assign preview_url = include.project.preview_image | default: include.project.image | relative_url %}
+<div class="masonry-item">
+    <article class="custom-card custom-card--photo">
+        {% if include.project.image %}
+            <a class="custom-card__photo-media custom-card__craft-image"
+                data-fslightbox="craft-projects"
+                data-type="image"
+                data-alt="{{ include.project.name | default: '' | escape }}"
+                href="{{ image_url }}">
+                <span class="custom-card__craft-image-frame">
+                    <img class="custom-card__photo-image"
+                        src="{{ preview_url }}"
+                        alt="{{ include.project.name | default: '' | escape }}"
+                        loading="lazy"
+                        decoding="async">
+                </span>
+            </a>
+        {% endif %}
+        <div class="custom-card__photo-caption">
+            {% if include.project.completed %}
+                <span class="custom-card__photo-date">{{ include.project.completed }}</span>
+            {% endif %}
+            <h3 class="custom-card__photo-title custom-card__title--with-icon">
+                {% if include.icon %}
+                    <img class="custom-card__title-icon custom-card__title-icon--light"
+                        src="{{ '/assets/images/crafts/icons/' | append: include.icon | append: '.png' | relative_url }}"
+                        alt=""
+                        aria-hidden="true">
+                    <img class="custom-card__title-icon custom-card__title-icon--dark"
+                        src="{{ '/assets/images/crafts/icons/' | append: include.icon | append: '-dark.png' | relative_url }}"
+                        alt=""
+                        aria-hidden="true">
+                {% endif %}
+                <span>{{ include.project.name | default: "Untitled" }}</span>
+            </h3>
+            {% if include.project.description %}
+                <div class="custom-card__photo-description">{{ include.project.description | markdownify }}</div>
+            {% endif %}
+            {% if include.project.link %}
+                {% if include.project.link contains "http" %}
+                    <a href="{{ include.project.link }}" class="custom-card__craft-link">View Project</a>
+                {% else %}
+                    <a href="{{ include.project.link | relative_url }}" class="custom-card__craft-link">View Project</a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </article>
+</div>

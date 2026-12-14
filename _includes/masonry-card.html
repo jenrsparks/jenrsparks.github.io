@@ -25,19 +25,7 @@
         </div>
         {% if include.image %}
             {% assign image_url = include.image | relative_url %}
-            <a class="internal-link custom-card__image-link"
-                data-fslightbox="craft-projects"
-                data-type="image"
-                data-alt="{{ include.title | default: '' | escape }}"
-                href="{{ image_url }}">
-                <span class="custom-card__image-frame">
-                    <img src="{{ image_url }}"
-                        alt="{{ include.title | default: '' | escape }}"
-                        class="custom-card__image"
-                        loading="lazy"
-                        decoding="async">
-                </span>
-            </a>
+            <img src="{{ image_url }}" alt="{{ include.title | default: '' | escape }}" class="custom-card__image">
         {% endif %}
         {% if include.description %}
             <div class="custom-card__description">{{ include.description | markdownify }}</div>
