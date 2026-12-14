@@ -9,7 +9,6 @@ navigation_include: true
 
 &nbsp;
 
-<link rel="stylesheet" href="{{ 'assets/styles/masonry.css' | relative_url }}"/>
 <script type="text/javascript" src="{{ 'assets/scripts/masonry.js' | relative_url }}" defer></script>
 
 <div class="two-column masonry-grid">

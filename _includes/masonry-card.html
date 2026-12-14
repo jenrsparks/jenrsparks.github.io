@@ -2,6 +2,7 @@
   * This is a template for a single masonry card. It displays the name, date, description, and a link.
   * Parameters:
   * - title
+  * - icon (optional basename from assets/images/crafts/icons)
   * - date (as a string)
   * - description (supports markdown)
   * - image
@@ -11,16 +12,35 @@
 <div class="masonry-item">
     <div class="custom-card">
         <div class="custom-card__header">
-            <h3 class="custom-card__title">{{ include.title | default: "Untitled" }}</h3>
+            <h3 class="custom-card__title{% if include.icon %} custom-card__title--with-icon{% endif %}">
+                {% if include.icon %}
+                    <img class="custom-card__title-icon custom-card__title-icon--light" src="{{ '/assets/images/crafts/icons/' | append: include.icon | append: '.png' | relative_url }}" alt="" aria-hidden="true">
+                    <img class="custom-card__title-icon custom-card__title-icon--dark" src="{{ '/assets/images/crafts/icons/' | append: include.icon | append: '-dark.png' | relative_url }}" alt="" aria-hidden="true">
+                {% endif %}
+                <span>{{ include.title | default: "Untitled" }}</span>
+            </h3>
             {% if include.date %}
                 <span class="custom-card__date">{{ include.date }}</span>
             {% endif %}
         </div>
-        {% if include.description %}
-            <p class="custom-card__description">{{ include.description | markdownify }}</p>
-        {% endif %}
         {% if include.image %}
-            <img src="{{ include.image }}" alt="{{ include.title | default: '' }}" class="custom-card__image">
+            {% assign image_url = include.image | relative_url %}
+            <a class="internal-link custom-card__image-link"
+                data-fslightbox="craft-projects"
+                data-type="image"
+                data-alt="{{ include.title | default: '' | escape }}"
+                href="{{ image_url }}">
+                <span class="custom-card__image-frame">
+                    <img src="{{ image_url }}"
+                        alt="{{ include.title | default: '' | escape }}"
+                        class="custom-card__image"
+                        loading="lazy"
+                        decoding="async">
+                </span>
+            </a>
+        {% endif %}
+        {% if include.description %}
+            <div class="custom-card__description">{{ include.description | markdownify }}</div>
         {% endif %}
         {% if include.url %}
             {% if include.url contains "http" %}

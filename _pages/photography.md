@@ -7,7 +7,6 @@ layout: single_column
 navigation_include: true
 ---
 
-<link rel="stylesheet" href="{{ 'assets/styles/masonry.css' | relative_url }}"/>
 <script type="text/javascript" src="{{ 'assets/scripts/masonry.js' | relative_url }}" defer></script>
 <script src="{{ 'assets/scripts/fslightbox/index.js' | relative_url }}" defer></script>
 
@@ -49,20 +48,25 @@ Not all of them are particularly good, but that's why we take a lot. Below, you'
   {%- assign base = derived | append: key -%}
 
   <div class="masonry-item">
-    <a class="internal-link" data-fslightbox href="{% if d and d.widths.size > 0 %}{{ base }}-{{ d.widths | last }}.webp{% else %}{{ photo.path | relative_url }}{% endif %}" data-alt="{{ date }}: {{ title }}" data-type="image" >
-      {% if d and d.widths.size > 0 %}
-      {% capture srcset %}{% for w in d.widths %}{{ base }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
-      <img src="{{ base }}-{{ d.widths | first }}.webp"
-           srcset="{{ srcset }}"
-           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-           width="{{ d.w }}" height="{{ d.h }}"
-           loading="lazy" decoding="async"
-           alt="{{ date }}: {{ title }}" />
-      {% else %}
-      <img src="{{ photo.path | relative_url }}" alt="{{ date }}: {{ title }}"{% if d %} width="{{ d.w }}" height="{{ d.h }}"{% endif %} />
-      {% endif %}
-      <div class="masonry-label">
-          <span class="image-title">{{ date }}: {{ title }}</span>
+    <a class="internal-link custom-card custom-card--photo" data-fslightbox
+      href="{% if d and d.widths.size > 0 %}{{ base }}-{{ d.widths | last }}.webp{% else %}{{ photo.path | relative_url }}{% endif %}"
+      data-alt="{{ date }}: {{ title }}" data-type="image">
+      <div class="custom-card__photo-media">
+        {% if d and d.widths.size > 0 %}
+        {% capture srcset %}{% for w in d.widths %}{{ base }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+        <img class="custom-card__photo-image" src="{{ base }}-{{ d.widths | first }}.webp"
+          srcset="{{ srcset }}"
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          width="{{ d.w }}" height="{{ d.h }}"
+          loading="lazy" decoding="async"
+          alt="" />
+        {% else %}
+        <img class="custom-card__photo-image" src="{{ photo.path | relative_url }}" alt=""{% if d %} width="{{ d.w }}" height="{{ d.h }}"{% endif %} />
+        {% endif %}
+      </div>
+      <div class="custom-card__photo-caption">
+        <span class="custom-card__photo-date">{{ date }}</span>
+        <span class="custom-card__photo-title">{{ title }}</span>
       </div>
     </a>
   </div>

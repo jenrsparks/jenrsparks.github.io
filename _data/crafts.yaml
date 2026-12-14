@@ -6,6 +6,7 @@
 #       image: 
 #       link: https://printables.com/3d-models/characters/lego-batman-figures-1
 - category: Crochet
+  icon: crochet-hook
   entries:
     - name: Mosaics (Pillow)
       completed: 2024/10/26
@@ -19,7 +20,7 @@
       link: https://www.ravelry.com/projects/jrsparks/hubble-the-squid
     - name: Big Cable Baby Blanket
       completed: 2024/10/26
-      description: A blanket made for little Bennett, my neice.
+      description: A blanket made for little Bennett, my neice's first daughter.
       image: assets/images/crafts/crochet/big-cable-baby-blanket.jpg
       link: https://www.ravelry.com/projects/jrsparks/big-cable
     - name: Harvest Hands
@@ -33,6 +34,7 @@
       image: assets/images/crafts/crochet/fetching-gloves.jpg
       link: https://www.ravelry.com/projects/jrsparks/fetching
 - category: Cross Stitch
+  icon: needle-and-thread
   entries:
     - name: Kuzko's Poison
       completed: 2026/01/05
@@ -59,6 +61,7 @@
       description: A cross stitch of the Hylean Crest from The Legend of Zelda. Shown on the right is in progress with the various floss spread out, better conveying the range of colors used.
       image: assets/images/crafts/cross-stitch/hylean-crest.jpg
 - category: Knitting
+  icon: knitting-needles
   entries:
     - name: Ziyal
       completed: 2014/11/23

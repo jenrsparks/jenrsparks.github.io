@@ -32,6 +32,19 @@ class MetadataValidationTest < Minitest::Test
   EQUIPMENT_ICON_MISMATCHES =
     (LIGHT_EQUIPMENT_VALUES - DARK_EQUIPMENT_VALUES).map { |name| "#{name}.png is missing #{name}-dark.png" } +
     (DARK_EQUIPMENT_VALUES - LIGHT_EQUIPMENT_VALUES).map { |name| "#{name}-dark.png is missing #{name}.png" }
+  CRAFT_ICON_DIRECTORY = File.join(ROOT, "assets/images/crafts/icons")
+  CRAFT_ICON_NAMES = Dir.glob(File.join(CRAFT_ICON_DIRECTORY, "*.png"))
+    .map { |path| File.basename(path, ".png") }
+    .sort
+    .freeze
+  LIGHT_CRAFT_VALUES = CRAFT_ICON_NAMES.reject { |name| name.end_with?("-dark") }.freeze
+  DARK_CRAFT_VALUES = CRAFT_ICON_NAMES
+    .filter_map { |name| name.delete_suffix("-dark") if name.end_with?("-dark") }
+    .freeze
+  CRAFT_VALUES = (LIGHT_CRAFT_VALUES & DARK_CRAFT_VALUES).sort.freeze
+  CRAFT_ICON_MISMATCHES =
+    (LIGHT_CRAFT_VALUES - DARK_CRAFT_VALUES).map { |name| "#{name}.png is missing #{name}-dark.png" } +
+    (DARK_CRAFT_VALUES - LIGHT_CRAFT_VALUES).map { |name| "#{name}-dark.png is missing #{name}.png" }
   ACCEPTED_VALUES = {
     "difficulty" => DIFFICULTY_VALUES,
     "glass" => GLASS_VALUES
@@ -64,6 +77,26 @@ class MetadataValidationTest < Minitest::Test
 
   def test_each_equipment_icon_has_a_light_and_dark_pair
     assert_empty EQUIPMENT_ICON_MISMATCHES, "Equipment icon mismatches:\n#{EQUIPMENT_ICON_MISMATCHES.join("\n")}"
+  end
+
+  def test_each_craft_icon_has_a_light_and_dark_pair
+    assert_empty CRAFT_ICON_MISMATCHES, "Craft icon mismatches:\n#{CRAFT_ICON_MISMATCHES.join("\n")}"
+  end
+
+  def test_craft_categories_resolve_to_paired_icons
+    groups = YAML.safe_load(
+      File.read(File.join(ROOT, "_data/crafts.yaml"), encoding: "UTF-8"),
+      permitted_classes: [Date, Time],
+      aliases: true
+    )
+    errors = groups.filter_map do |group|
+      icon = group["icon"] || normalize_value("craft_icon", group["category"])
+      next if CRAFT_VALUES.include?(icon)
+
+      "#{group["category"].inspect} must resolve to a paired craft icon; got #{icon.inspect}"
+    end
+
+    assert_empty errors, "Craft icon mismatches:\n#{errors.join("\n")}"
   end
 
   def test_equipment_metadata_is_a_list_of_paired_icon_names
@@ -129,7 +162,7 @@ class MetadataValidationTest < Minitest::Test
     case attribute
     when "difficulty"
       value.strip.downcase
-    when "glass", "equipment"
+    when "glass", "equipment", "craft_icon"
       value.strip.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-+|-+\z/, "")
     else
       value
