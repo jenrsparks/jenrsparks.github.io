@@ -12,7 +12,7 @@ navigation_include: true
 
 I do a _lot_ of projects in my down-time. They don't move quickly, and some of them never see the light of day (though even Ziyal was something to _someone_ I'm sure), but I love all the things I make whether they're functional, asthetic, or somewhere in between. 
 
-Below is hardly exhaustive, but it does show off some of the pieces I'm more proud of. 
+Below is hardly exhaustive, but it does show off some of the pieces I'm more proud of. Click into the image preview for the full size.
 
 {% assign crafts = site.data.crafts | sort: 'category' %}
 <div class="three-column masonry-grid">

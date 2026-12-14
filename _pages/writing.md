@@ -4,9 +4,12 @@ id: Writing
 permalink: /writing
 category: Writing
 layout: single_column
-navigation_include: true
+navigation_include: false
+published: false
 subtitle: Notes on technology, people, and the things we make.
 ---
+
+// Reminder: This is a placeholder; content shown is hard-coded.
 
 <div class="writing-index">
   <p class="writing-index__intro">
