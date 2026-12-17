@@ -1,0 +1,101 @@
+characteristics:
+
+  # Bases
+
+  - name: clear
+    type: base
+    description: transparent; colorless; typically glossy
+
+  - name: creme
+    type: base
+    description: opaque; colored; typically glossy
+
+  - name: crelly
+    type: base
+    description: between creme & jelly; a semi-sheer that's buildable towards a creme, resulting in a "soft" or "squishy" look; colored; typically somewhat glossy
+
+  - name: jelly
+    type: base
+    description: translucent, sheer, or tinted; colored; typically glossy
+
+  # Finish
+
+  - name: glossy
+    type: finish
+    description: light-reflective, shiny
+    reference:
+
+  - name: matte
+    type: finish
+    description: flat, non-reflective; can 'mute' colors or textures underneath; sometimes appears to have a chalky texture
+    reference:
+
+  - name: satin
+    type: finish
+    description: a softer, more subtle shine, between matte & glosse
+    reference:
+
+  # Appearance
+
+  - name: iridescent
+    type: appearance
+    description: color-shifting based on viewing angle, typically with two or three colors
+    mechanism: "light waves reflecting off ultra-thin layers interfere with each other, canceling some colors and amplifying others, and the result shifts as the angle shifts."
+    reference: https://lightslacqueros.com/blog/holographic-vs-shimmer-nail-polish-key-differences-explained
+
+  - name: pearlescent
+    type: appearance
+    description: a softly 'glowing' appearance; single color
+    mechanism: "scatter light softly in every direction, producing that lit-from-within sheen of an actual pearl"
+    reference: https://polishindex.app/guides/iridescent-nail-polish
+
+  - name: opalescent
+    type: appearance
+    description: 
+    mechanism: 
+    reference: https://polishindex.app/guides/iridescent-nail-polish
+
+  # Component
+
+  - name: flake
+    type: appearance
+    description:
+    mechanism:
+    reference:
+
+  - name: glitter
+    type: appearance
+    description: larger than a shimmer particle, but smaller than flakes, 
+    mechanism:
+    reference:
+
+  - name: holographic
+    type: appearance
+    description: rainbow prism effect
+    mechanism: micro-fine particles that bend light into a rainbow spectrum
+    reference: https://lightslacqueros.com/blog/holographic-vs-shimmer-nail-polish-key-differences-explained
+
+  - name: magnetic
+    type: behavior
+    description:
+    mechanism:
+    reference:
+
+  - name: multichrome
+    type: appearance
+    description:
+    mechanism:
+    reference:
+
+  - name: shimmer
+    type: appearance
+    description: a subtle sparkle
+    mechanism: tiny metallic or iridescent flakes that reflect light in a single color or soft glow, giving a more uniform sparkle.
+    reference: https://lightslacqueros.com/blog/holographic-vs-shimmer-nail-polish-key-differences-explained
+
+inventory:
+  - name:
+    brand:
+    id_no:
+    characteristics: []
+    color_families: []

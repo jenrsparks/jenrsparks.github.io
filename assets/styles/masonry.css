@@ -17,11 +17,19 @@
     .four-column.masonry-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+    .five-column.masonry-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .six-column.masonry-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
 }
 
 .masonry-item .custom-card {
     width: 100%;
 }
+
+/* Homepage specific styling for collections cards */
 
 .tg-side-col .three-column.masonry-grid {
     display: grid;

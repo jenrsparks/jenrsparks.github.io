@@ -4,70 +4,61 @@ id: Writing
 permalink: /writing
 category: Writing
 layout: single_column
-navigation_include: false
-published: false
+navigation_include: true
+published: true
 subtitle: Notes on technology, people, and the things we make.
 ---
 
-// Reminder: This is a placeholder; content shown is hard-coded.
-
+{% assign writing_notes = site.notes
+  | where: "category", "Writing"
+  | where_exp: "note", "note.published != false and note.title and note.content and note.content != ''"
+  | sort: "date"
+  | reverse %}
 <div class="writing-index">
   <p class="writing-index__intro">
     Essays, field notes, and experiments across the systems we build and the worlds we live in.
   </p>
-  <p class="writing-index__note">Layout study · Sample titles, summaries, and status are placeholders.</p>
 
-  <section class="writing-list" aria-label="Sample writing">
-    <article class="writing-item">
-      <p class="writing-item__kind">Essay</p>
-      <div class="writing-item__content">
-        <div class="writing-item__heading">
-          <h2 class="writing-item__title">AI needs a better interface than the chat box</h2>
-          <span class="writing-status writing-status--draft">Draft</span>
-        </div>
-        <p class="writing-item__summary">A look at how the shape of an AI tool changes the way people trust and use it.</p>
-        <ul class="writing-tags" aria-label="Categories">
-          <li class="writing-tag">AI</li>
-          <li class="writing-tag">Culture</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="writing-item">
-      <p class="writing-item__kind">Field notes</p>
-      <div class="writing-item__content">
-        <h2 class="writing-item__title">The telemetry trap: when more signals mean less clarity</h2>
-        <p class="writing-item__summary">Why useful observability starts with context and customer impact, not another dashboard.</p>
-        <ul class="writing-tags" aria-label="Categories">
-          <li class="writing-tag">Observability</li>
-          <li class="writing-tag">Culture</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="writing-item">
-      <p class="writing-item__kind">Reflection</p>
-      <div class="writing-item__content">
-        <h2 class="writing-item__title">The internet used to feel like a place</h2>
-        <p class="writing-item__summary">On personal websites, small communities, and making room for the web to feel human again.</p>
-        <ul class="writing-tags" aria-label="Categories">
-          <li class="writing-tag">Internet</li>
-          <li class="writing-tag">Culture</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="writing-item">
-      <p class="writing-item__kind">Process note</p>
-      <div class="writing-item__content">
-        <h2 class="writing-item__title">Learning to think with fiber</h2>
-        <p class="writing-item__summary">What slow, hands-on making can teach us about attention, iteration, and accepting mistakes.</p>
-        <ul class="writing-tags" aria-label="Categories">
-          <li class="writing-tag">Fiberworks</li>
-          <li class="writing-tag">Culture</li>
-        </ul>
-      </div>
-    </article>
-  </section>
+  {% if writing_notes.size > 0 %}
+    <section class="writing-list" aria-label="Writing notes">
+      {% for note in writing_notes %}
+        {% assign summary_source = note.summary | default: note.description | default: note.content %}
+        {% assign summary = summary_source
+          | remove_first: "// Generated Draft //"
+          | markdownify
+          | strip_html
+          | normalize_whitespace
+          | truncatewords: 32 %}
+        <article class="writing-item">
+          {% if note.kind %}
+            <p class="writing-item__kind">{{ note.kind }}</p>
+          {% elsif note.date %}
+            <time class="writing-item__kind" datetime="{{ note.date | date_to_xmlschema }}">
+              {{ note.date | date: "%b %-d, %Y" }}
+            </time>
+          {% endif %}
+          <div class="writing-item__content">
+            <div class="writing-item__heading">
+              <h2 class="writing-item__title">
+                <a class="internal-link" href="{{ note.url | relative_url }}">{{ note.title }}</a>
+              </h2>
+            </div>
+            {% if summary != "" %}
+              <p class="writing-item__summary">{{ summary }}</p>
+            {% endif %}
+            {% if note.tags and note.tags.size > 0 %}
+              <ul class="writing-tags" aria-label="Categories">
+                {% for tag in note.tags %}
+                  <li class="writing-tag">{{ tag }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% else %}
+    <p class="writing-index__note">No writing notes have been published yet.</p>
+  {% endif %}
 </div>
 
