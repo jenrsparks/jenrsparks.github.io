@@ -7,6 +7,16 @@ category: Writing
 context_include: false
 # color definitions for card displays below
 light-colors:
+  - name: Borders
+    hex: "#e2e8f0"
+  - name: Teal
+    hex: " #0e7490"
+  - name: Amber
+    hex: "#d97706"
+  - name: Rust
+    hex: "#c2410c"
+  - name: Rose
+    hex: "#9f1239"
   - name: Background
     hex: "#f8fafc"
     rgb: RGB f8, fa, fc
@@ -18,17 +28,9 @@ light-colors:
     hex: "#475569"
   - name: Muted Text
     hex: "#64748b"
-  - name: Borders
-    hex: "#e2e8f0"
-  - name: Teal
-    hex: " #0e7490"
-  - name: Amber
-    hex: "#d97706"
-  - name: Rust
-    hex: "#c2410c"
-  - name: Rose
-    hex: "#9f1239"
 dark-colors:
+  - name: Borders
+    hex: "#243040"
   - name: Teal
     hex: " #4A9A9F"
   - name: Amber
@@ -37,20 +39,18 @@ dark-colors:
     hex: "#ea580c"
   - name: Rose
     hex: "#fb7185"
+  - name: Background
+    hex: "#0c1117"
+  - name: Surface
+    hex: "#111821"
+  - name: Primary Text
+    hex: "#f1f5f9"
+  - name: Secondary Text
+    hex: "#cbd5e1"
+  - name: Muted Text
+    hex: "#94a3b8"
 
 
-$dark-bg-canvas: #0c1117;
-$dark-bg-surface: #111821;
-$dark-bg-subtle: #18222f;
-$dark-text-primary: #f1f5f9;
-$dark-text-secondary: #cbd5e1;
-$dark-text-muted: #94a3b8;
-$dark-border-hairline: #243040;
-
-$dark-accent-teal: #4A9A9F;
-$dark-accent-amber: #f59e0b;
-$dark-accent-rust: #ea580c;
-$dark-accent-rose: #fb7185;
 
 ---
 
@@ -83,7 +83,10 @@ Gemini was where I started - in part because I've been happy with its graphics, 
     {% endfor %}
     </div>
 {% endcapture %}
-{% include tabpanel.html id="palette" tabs="Light Palette | Dark Palette" %}
+{% include tabpanel.html 
+   id="palette" 
+   tabs="Light Palette | Dark Palette"
+%}
 
 Eventually, I started leaning on Copilot to make me prompts to push over to 
 

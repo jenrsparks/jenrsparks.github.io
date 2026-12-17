@@ -1,10 +1,10 @@
 /* Paint cards. Definitely not a heavily copywrited brand name style. */
 .paint-card {
     --swatch: #222222;
-    --chip-bg: #ffffff;
-    --chip-border: rgba(15, 23, 42, 0.14);
-    --chip-ink: #111827;
-    --chip-muted: #4b5563;
+    --chip-bg: var(--tg-bg-subtle);
+    --chip-border: var(--tg-border);
+    --chip-ink: var(--tg-text-secondary);
+    --chip-muted: var(--tg-text-muted);
 
     display: flex;
     flex-direction: column;
@@ -13,8 +13,6 @@
     border: 1px solid var(--chip-border);
     border-radius: 4px;
     overflow: hidden;
-    /* box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); */
-    /* transition: transform 160ms ease, box-shadow 160ms ease; */
 }
 
 /* .paint-card:hover {
@@ -23,7 +21,7 @@
 } */
 
 .paint-swatch {
-    height: 165px;
+    aspect-ratio: 5 / 4;
     width: 100%;
     background-color: var(--swatch);
     /* Subtle paper/card tooth without obscuring the color */
@@ -59,7 +57,7 @@
     gap: 0.25rem 0.5rem;
     padding-top: 0.45rem;
     border-top: 1px solid rgba(15, 23, 42, 0.08);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-variant-numeric: tabular-nums;
     color: var(--chip-muted);
 }

@@ -1,10 +1,10 @@
 .tg-tabs {
-    --tab-border: rgba(15, 23, 42, 0.16);
-    --tab-bg-inactive: rgba(15, 23, 42, 0.04);
-    --panel-bg: #ffffff;
-    --tab-ink: #4b5563;
-    --tab-ink-active: #111827;
-    --tab-accent: #0E7490;
+    --tab-border: var(--tg-border);
+    --tab-bg-inactive: var(--tg-bg-subtle);
+    --panel-bg: var(--tg-bg-surface);
+    --tab-ink: var(--tg-text-primary);
+    --tab-ink-active: var(--tg-text-secondary);
+    --tab-accent: var(--tg-border);
 
     margin: 1.5rem 0;
 }
@@ -37,7 +37,7 @@
 
 .tg-tab:hover {
     color: var(--tab-ink-active);
-    background: rgba(15, 23, 42, 0.07);
+    background: var(--panel-bg);
 }
 
 .tg-tab[aria-selected="true"] {
