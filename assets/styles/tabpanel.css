@@ -1,0 +1,66 @@
+.tg-tabs {
+    --tab-border: rgba(15, 23, 42, 0.16);
+    --tab-bg-inactive: rgba(15, 23, 42, 0.04);
+    --panel-bg: #ffffff;
+    --tab-ink: #4b5563;
+    --tab-ink-active: #111827;
+    --tab-accent: #0E7490;
+
+    margin: 1.5rem 0;
+}
+
+.tg-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.35rem;
+    padding: 0 0.75rem;
+    border-bottom: 1px solid var(--tab-border);
+}
+
+.tg-tab {
+    position: relative;
+    appearance: none;
+    margin: 0;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--tab-border);
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    background: var(--tab-bg-inactive);
+    color: var(--tab-ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.tg-tab:hover {
+    color: var(--tab-ink-active);
+    background: rgba(15, 23, 42, 0.07);
+}
+
+.tg-tab[aria-selected="true"] {
+    margin-bottom: -1px;
+    padding-bottom: calc(0.5rem + 1px);
+    background: var(--panel-bg);
+    color: var(--tab-ink-active);
+    z-index: 1;
+}
+
+.tg-tab:focus-visible {
+    outline: 2px solid var(--tab-accent);
+    outline-offset: -2px;
+}
+
+.tg-tabpanel {
+    padding: 1.25rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--tab-border);
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+}
+
+.tg-tabpanel[hidden] {
+    display: none;
+}

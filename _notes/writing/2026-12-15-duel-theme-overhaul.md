@@ -29,7 +29,14 @@ light-colors:
   - name: Rose
     hex: "#9f1239"
 dark-colors:
-
+  - name: Teal
+    hex: " #4A9A9F"
+  - name: Amber
+    hex: "#f59e0b"
+  - name: Rust
+    hex: "#ea580c"
+  - name: Rose
+    hex: "#fb7185"
 
 
 $dark-bg-canvas: #0c1117;
@@ -49,6 +56,7 @@ $dark-accent-rose: #fb7185;
 
 <script type="text/javascript" src="{{ 'assets/scripts/masonry.js' | relative_url }}" defer></script>
 <script type="text/javascript" src="{{ 'assets/scripts/paint-card.js' | relative_url }}" defer></script>
+<script type="text/javascript" src="{{ 'assets/scripts/tabpanel.js' | relative_url }}" defer></script>
 
 I've been staring at this site, annoyed at how plain and devoid of real colorful splash it was. With starting to find some personal fuel to work on tech outside work again, I decided to roll up my sleeves and finally get to it. As part of trying to sharpen my skills with AI (and frankly, doing more with the little downtime I have), I went ahead and employed both GitHub Copilot and Google Gemini for this one.
 
@@ -56,14 +64,26 @@ Gemini was where I started - in part because I've been happy with its graphics, 
 
 <!-- Color swatches here -->
 
-<div class="five-column masonry-grid">
-{% for color in page.light-colors %}
-    {% include paint-card.html 
-        code=color.name
-        hex=color.hex
-        %}
-{% endfor %}
-</div>
+{% capture tabs_content %}
+    <div class="five-column masonry-grid">
+    {% for color in page.light-colors %}
+        {% include paint-card.html 
+            code=color.name
+            hex=color.hex
+            %}
+    {% endfor %}
+    </div>
+|||
+    <div class="five-column masonry-grid">
+    {% for color in page.dark-colors %}
+        {% include paint-card.html 
+            code=color.name
+            hex=color.hex
+            %}
+    {% endfor %}
+    </div>
+{% endcapture %}
+{% include tabpanel.html id="palette" tabs="Light Palette | Dark Palette" %}
 
 Eventually, I started leaning on Copilot to make me prompts to push over to 
 
