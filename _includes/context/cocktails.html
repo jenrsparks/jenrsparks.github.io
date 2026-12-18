@@ -11,7 +11,7 @@
     {%- endcapture %}
     <div class="tg-ratio-grid" role="img" aria-label="Ratio components: {{ ratio_description | strip | escape }}">
       {% for component in page.ratio_components %}
-      {% assign component_color = forloop.index0 | modulo: 3 %}
+      {% assign component_color = forloop.index0 | modulo: 4 %}
       {% for unit in (1..component.parts) %}
       <span class="tg-ratio-unit tg-ratio-unit--{{ component_color }}{% if forloop.first %} tg-ratio-unit--start{% endif %}{% if forloop.last %} tg-ratio-unit--end{% endif %}" title="{{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}" aria-hidden="true"></span>
       {% endfor %}

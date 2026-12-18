@@ -1,0 +1,37 @@
+<svg class="tg-gauge-icon" viewBox="0 0 64 40" width="36" height="23" aria-hidden="true">
+    <defs>
+        <!-- Single-path sweep mask (no nested <g> inside <mask>) -->
+        <mask id="tg-gauge-sweep-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="40">
+            <path class="tg-gauge-fill" d="M 10 34 A 22 22 0 0 1 54 34" fill="none" stroke="#ffffff" stroke-width="14"
+                stroke-linecap="butt" />
+        </mask>
+    </defs>
+
+    <!-- Background track arc (flat ends at y=34) -->
+    <path class="tg-gauge-track" d="M 10 34 A 22 22 0 0 1 54 34" fill="none" stroke-width="8" stroke-linecap="butt" />
+
+    <!-- Four equal 45° segments revealed by the hover sweep -->
+    <g mask="url(#tg-gauge-sweep-mask)" fill="none" stroke-width="8" stroke-linecap="butt">
+        <!-- Teal: 180° -> 135° -->
+        <path d="M 10 34 A 22 22 0 0 1 16.44 18.44" stroke="var(--gauge-teal)" />
+        <!-- Amber: 135° -> 90° -->
+        <path d="M 16.44 18.44 A 22 22 0 0 1 32 12" stroke="var(--gauge-amber)" />
+        <!-- Rust: 90° -> 45° -->
+        <path d="M 32 12 A 22 22 0 0 1 47.56 18.44" stroke="var(--gauge-rust)" />
+        <!-- Rose: 45° -> 0° -->
+        <path d="M 47.56 18.44 A 22 22 0 0 1 54 34" stroke="var(--gauge-eggplant)" />
+    </g>
+
+    <!-- Subtle radial breaks at 135°, 90°, and 45° -->
+    <g class="tg-gauge-breaks" stroke="var(--gauge-track)" stroke-width="1.5" stroke-linecap="butt">
+        <line x1="19.27" y1="21.27" x2="13.61" y2="15.61" />
+        <line x1="32" y1="16" x2="32" y2="8" />
+        <line x1="44.73" y1="21.27" x2="50.39" y2="15.61" />
+    </g>
+
+    <!-- Needle group pivoting around the center of the arc (32, 34) -->
+    <g class="tg-gauge-needle">
+        <line x1="32" y1="34" x2="32" y2="12" stroke="var(--gauge-needle)" stroke-width="4" stroke-linecap="round" />
+        <circle cx="32" cy="34" r="4.5" fill="var(--gauge-needle)" />
+    </g>
+</svg>

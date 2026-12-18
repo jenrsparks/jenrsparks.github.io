@@ -1,0 +1,68 @@
+/* Default: Light Theme */
+:root {
+    --gauge-track: var(--tg-border);
+    --gauge-teal: var(--tg-accent-teal);
+    --gauge-amber: var(--tg-accent-amber);
+    --gauge-rust: var(--tg-accent-rust);
+    --gauge-eggplant: var(--tg-accent-eggplant);
+    --gauge-needle: var(--tg-text-primary);
+}
+
+/* Brand wrapper alignment */
+.tg-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: inherit;
+}
+
+.tg-gauge-icon {
+    display: block;
+    flex-shrink: 0;
+    overflow: visible;
+    /* Matches your ~35–40px header area cleanly; tweak height if needed */
+    height: 22px;
+    width: auto;
+}
+
+.tg-gauge-track {
+    stroke: var(--gauge-track);
+}
+
+/* Resting state: ~28% filled (Teal zone) */
+.tg-gauge-fill {
+    stroke-dasharray: 70;
+    stroke-dashoffset: 53;
+    will-change: stroke-dashoffset;
+    transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Needle pivot & resting angle (-55deg points toward the teal/low side) */
+.tg-gauge-needle {
+    transform-box: view-box;
+    transform-origin: 32px 34px;
+    transform: rotate(-55deg);
+    transition: transform 0.55s cubic-bezier(0.34, 1.35, 0.64, 1);
+    /* aligns tip with the edge of the teal/amber transition */
+}
+
+/* Hover / focus state: sweep full arc & needle to the right (Rose/Spiked) */
+.tg-brand:hover .tg-gauge-fill,
+.tg-brand:focus-visible .tg-gauge-fill {
+    stroke-dashoffset: 0;
+}
+
+.tg-brand:hover .tg-gauge-needle,
+.tg-brand:focus-visible .tg-gauge-needle {
+    transform: rotate(60deg);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+    .tg-gauge-fill,
+    .tg-gauge-needle {
+        transition: none;
+    }
+}

@@ -12,7 +12,7 @@ $border-hairline: #e2e8f0;
 $accent-teal: #0e7490;
 $accent-amber: #d97706;
 $accent-rust: #c2410c;
-$accent-rose: #9f1239;
+$accent-eggplant: #85458E;
 
 $dark-bg-canvas: #0c1117;
 $dark-bg-surface: #111821;
@@ -25,7 +25,7 @@ $dark-border-hairline: #243040;
 $dark-accent-teal: #4A9A9F;
 $dark-accent-amber: #f59e0b;
 $dark-accent-rust: #ea580c;
-$dark-accent-rose: #fb7185;
+$dark-accent-eggplant: #A368AD;
 
 $border-radius: 8px;
 $radius-pill: 6px;
@@ -43,11 +43,32 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
   --tg-accent-teal: #{$accent-teal};
   --tg-accent-amber: #{$accent-amber};
   --tg-accent-rust: #{$accent-rust};
-  --tg-accent-rose: #{$accent-rose};
+  --tg-accent-eggplant: #{$accent-eggplant};
   --tg-code-bg: #eef2f6;
   // For direct theme access when using outside of toggle, like in a light & dark tab panel
-  --tg-light-bg-canvas: #{$bg-canvas};
-  --tg-dark-bg-canvas: #{$dark-bg-canvas};
+  --tg-bg-canvas-light: #{$bg-canvas};
+  --tg-bg-canvas-dark: #{$dark-bg-canvas};
+  --tg-bg-surface-light: #{$bg-surface};
+  --tg-bg-surface-dark: #{$dark-bg-surface};
+  --tg-bg-subtle-light: #{$bg-subtle};
+  --tg-bg-subtle-dark: #{$dark-bg-subtle};
+  --tg-text-primary-light: #{$text-primary};
+  --tg-text-primary-dark: #{$dark-text-primary};
+  --tg-text-secondary-light: #{$text-secondary};
+  --tg-text-secondary-dark: #{$dark-text-secondary};
+  --tg-text-muted-light: #{$text-muted};
+  --tg-text-muted-dark: #{$dark-text-muted};
+  --tg-border-light: #{$border-hairline};
+  --tg-border-light: #{$border-hairline};
+  --tg-border-dark: #{$dark-border-hairline};
+  --tg-accent-teal-light: #{$accent-teal};
+  --tg-accent-teal-dark: #{$dark-accent-teal};
+  --tg-accent-amber-light: #{$accent-amber};
+  --tg-accent-amber-dark: #{$dark-accent-amber};
+  --tg-accent-rust-light: #{$accent-rust};
+  --tg-accent-rust-dark: #{$dark-accent-rust};
+  --tg-accent-eggplant-light: #{$accent-eggplant};
+  --tg-accent-eggplant-dark: #{$dark-accent-eggplant};
 }
 
 [data-theme="dark"] {
@@ -61,7 +82,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
   --tg-accent-teal: #{$dark-accent-teal};
   --tg-accent-amber: #{$dark-accent-amber};
   --tg-accent-rust: #{$dark-accent-rust};
-  --tg-accent-rose: #{$dark-accent-rose};
+  --tg-accent-eggplant: #{$dark-accent-eggplant};
   --tg-code-bg: #18222f;
 }
 
@@ -546,7 +567,7 @@ a {
   }
 
   &--4 {
-    background: var(--tg-accent-rose);
+    background: var(--tg-accent-eggplant);
   }
 }
 
@@ -603,28 +624,28 @@ a {
   min-height: 0.5rem;
   border: 0;
   border-radius: 0;
-  background: color-mix(in srgb, var(--ratio-accent) 24%, var(--tg-bg-surface));
+  background: color-mix(in srgb, var(--ratio-accent) 100%, var(--tg-bg-surface));
 }
 
 .tg-ratio-unit--start {
   border-left: 3px solid var(--tg-bg-surface);
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
+  // border-radius: 0px;
+  // border-bottom-left-radius: 2px;
 }
 
 .tg-ratio-unit--end {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
+  // border-radius: 2px;
+  // border-bottom-right-radius: 2px;
 }
 
 .tg-ratio-unit:nth-child(5n + 1) {
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
+  // border-radius: 2px;
+  // border-bottom-left-radius: 2px;
 }
 
 .tg-ratio-unit:nth-child(5n) {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-radius: 2px;
+  // border-bottom-right-radius: 2px;
 }
 
 .tg-ratio-unit--0 {
@@ -637,6 +658,10 @@ a {
 
 .tg-ratio-unit--2 {
   --ratio-accent: var(--tg-accent-rust);
+}
+
+.tg-ratio-unit--3 {
+  --ratio-accent: var(--tg-accent-eggplant);
 }
 
 .tg-telemetry-strip--compact {
