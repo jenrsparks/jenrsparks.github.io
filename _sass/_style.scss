@@ -44,7 +44,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
   --tg-accent-amber: #{$accent-amber};
   --tg-accent-rust: #{$accent-rust};
   --tg-accent-eggplant: #{$accent-eggplant};
-  --tg-code-bg: #eef2f6;
+  --tg-code-bg: var(--tg-bg-subtle);
   // For direct theme access when using outside of toggle, like in a light & dark tab panel
   --tg-bg-canvas-light: #{$bg-canvas};
   --tg-bg-canvas-dark: #{$dark-bg-canvas};
@@ -83,7 +83,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
   --tg-accent-amber: #{$dark-accent-amber};
   --tg-accent-rust: #{$dark-accent-rust};
   --tg-accent-eggplant: #{$dark-accent-eggplant};
-  --tg-code-bg: #18222f;
+    --tg-code-bg: var(--tg-bg-subtle);
 }
 
 *,

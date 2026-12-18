@@ -10,13 +10,17 @@
 <div class="masonry-item">
     <article class="paint-card" style="--swatch: {{ swatch_fill }};" data-hex="{{ swatch_hex | escape }}"
         data-copy="{{ swatch_hex | escape }}">
-        <div class="paint-swatch" aria-hidden="true"></div>
+        <div class="paint-swatch">
+            <div class="paint-swatch-labels">
+                {% if include.code %}
+                <div class="paint-code">{{ include.code }}</div>
+                {% endif %}
+                {% if include.name %}
+                <div class="paint-name">{{ include.name }}</div>
+                {% endif %}
+            </div>
+        </div>
         <div class="paint-meta">
-            {% if include.code %}
-            <div class="paint-code">{{ include.code }}</div>
-            {% else %}
-            <h3 class="paint-name">{{ include.name | default: "Untitled Swatch" }}</h3>
-            {% endif %}
             <div class="paint-values">
                 <span class="paint-hex">{{ swatch_hex | upcase }}</span>
                 <span class="paint-rgb">{% if include.rgb %}{{ include.rgb }}{% endif %}</span>

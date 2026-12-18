@@ -6,51 +6,37 @@ date: 2026-12-14
 category: Writing
 context_include: false
 # color definitions for card displays below
-light-colors:
-  - name: Borders
-    hex: var(--tg-border-light)
+colors:
   - name: Teal
-    hex: var(--tg-accent-teal-light)
+    light-hex: var(--tg-accent-teal-light)
+    dark-hex: var(--tg-accent-teal-dark)
   - name: Amber
-    hex: var(--tg-accent-amber-light)
+    light-hex: var(--tg-accent-amber-light)
+    dark-hex: var(--tg-accent-amber-dark)
   - name: Rust
-    hex: var(--tg-accent-rust-light)
+    light-hex: var(--tg-accent-rust-light)
+    dark-hex: var(--tg-accent-rust-dark)
   - name: Eggplant
-    hex: var(--tg-accent-eggplant-light)
-  - name: Background
-    hex: "#f8fafc"
-    rgb: RGB f8, fa, fc
+    light-hex: var(--tg-accent-eggplant-light)
+    dark-hex: var(--tg-accent-eggplant-dark)
   - name: Surface
-    hex: "#ffffff"
-  - name: Primary Text
-    hex: "#0f172a"
-  - name: Secondary Text
-    hex: "#475569"
-  - name: Muted Text
-    hex: "#64748b"
-dark-colors:
+    light-hex: var(--tg-bg-surface-light)
+    dark-hex: var(--tg-bg-surface-dark)
+  - name: Background / Canvas
+    light-hex: var(--tg-bg-canvas-light)
+    dark-hex: var(--tg-canvas-dark)
   - name: Borders
-    hex: var(--tg-border-dark)
-  - name: Teal
-    hex: var(--tg-accent-teal-dark)
-  - name: Amber
-    hex: var(--tg-accent-amber-dark)
-  - name: Rust
-    hex: var(--tg-accent-rust-dark)
-  - name: Eggplant
-    hex: var(--tg-accent-eggplant-dark)
-  - name: Background
-    hex: "#0c1117"
-  - name: Surface
-    hex: "#111821"
-  - name: Primary Text
-    hex: "#f1f5f9"
-  - name: Secondary Text
-    hex: "#cbd5e1"
+    light-hex: var(--tg-border-light)
+    dark-hex: var(--tg-border-dark)
   - name: Muted Text
-    hex: "#94a3b8"
-
-
+    light-hex: var(--tg-text-muted-light)
+    dark-hex: var(--tg-text-muted-dark)
+  - name: Secondary Text
+    light-hex: var(--tg-text-secondary-light)
+    dark-hex: var(--tg-text-secondary-dark)
+  - name: Primary Text
+    light-hex: var(--tg-text-primary-light)
+    dark-hex: var(--tg-text-primary-dark)
 
 ---
 
@@ -58,37 +44,48 @@ dark-colors:
 <script type="text/javascript" src="{{ 'assets/scripts/paint-card.js' | relative_url }}" defer></script>
 <script type="text/javascript" src="{{ 'assets/scripts/tabpanel.js' | relative_url }}" defer></script>
 
-I've been staring at this site, annoyed at how plain and devoid of real colorful splash it was. With starting to find some personal fuel to work on tech outside work again, I decided to roll up my sleeves and finally get to it. As part of trying to sharpen my skills with AI (and frankly, doing more with the little downtime I have), I went ahead and employed both GitHub Copilot and Google Gemini for this one.
+For quite some time, I've been staring at this site, annoyed at how plain and and flat it felt. Now that I've begun to find the energy to play with tech outside of my job once more, I decided to roll up my sleeves and finally get to it. As part of trying to sharpen my skills with AI (and frankly, doing more with the little coding time I have), I went ahead and employed both GitHub Copilot and Google Gemini for this one.
 
-Gemini was where I started - in part because I've been happy with its graphics, and in part because I knew I had less licensing constraints with our Google One subscription in play. I hammered on it for a while with different nudges towards more or less color, but it swung too little to too much, eventually just sticking it in random places on the page mockup. Then it started repeating the same elements, making the page too dense or too sparse; I felt like goldilocks yelling into the void about graphic design, which felt genuinely silly but frustrating all at once. Fortunately, I at least got some good gems out of it; specifically, the color palette.
+I'm pleased with how it came out: strong, bold colors across both warm and cool ranges; a clear title & navigation bar with an improved interactive gauge icon; a well-structured two column layout that still looks cohesive when I switch to single column layouts for specialized pages; iconography and illustration that stays consistent and scales well. I've even started building custom UI elements like tab sections & cards with consistent design elements.
 
-<!-- Color swatches here -->
+### Colors
 
+I started with Gemini for the layout — in part because I've been happy with its graphics, and in part because our Google One subscription gave me fewer licensing constraints. Try as I might, though, I couldn't get one I was happy with, and the use of color was too stark, then too loud, and eventually became randomly applied on elements like bullets or words. It _did_ have some strong color suggestions, though, which eventually became the basis for my final palette.
+
+The colors themselves have gone through several iterations since. The full color palette can be found at <a href="https://www.colourlovers.com/palette/4991217/jenrsparksgithubio" target="_new">colourlovers.com's palette: jenrsparksgithubio</a>, but I'm quite fond of viewing them here, as well:
+
+<!-- Build each section of color cards-->
 {% capture tabs_content %}
     <div class="five-column masonry-grid">
-    {% for color in page.light-colors %}
+    {% for color in page.colors %}
         {% include paint-card.html 
-            code=color.name
-            hex=color.hex
+            code="Light Theme"
+            name=color.name
+            hex=color.light-hex
             %}
     {% endfor %}
     </div>
 |||
     <div class="five-column masonry-grid">
-    {% for color in page.dark-colors %}
+    {% for color in page.colors %}
         {% include paint-card.html 
-            code=color.name
-            hex=color.hex
+            code="Dark Theme"
+            name=color.name
+            hex=color.dark-hex
             %}
     {% endfor %}
     </div>
 {% endcapture %}
+<!-- Render captured per-tab content -->
 {% include tabpanel.html 
    id="palette" 
    tabs="Light Palette | Dark Palette"
 %}
 
-Eventually, I started leaning on Copilot to make me prompts to push over to 
+### Layout
+
+After a few sessions with Gemini that all fell flat on the layout, GitHub Copilot gave me a couple options I managed to coax into a final version I was satisfied with.
+
 
 TO DO:
 - Talk about composition of site layout (totally changes the scope of the doc)
