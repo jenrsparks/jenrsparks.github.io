@@ -1,61 +1,65 @@
 (function () {
-    function hexToRgbString(rawValue) {
-        console.log("Raw value: ${rawValue}")
-        const cleaned = String(rawValue || "").trim().replace(/^#/, "");
-        const hex6 = /^[0-9a-fA-F]{3}$/.test(cleaned)
-            ? cleaned.split("").map((ch) => ch + ch).join("")
-            : cleaned;
-
-        if (!/^[0-9a-fA-F]{6}$/.test(hex6)) {
+    function parseRgb(rawValue) {
+        const match = String(rawValue || "").trim().match(
+            /^rgba?\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)/
+        );
+        if (!match) {
             return null;
         }
 
-        const r = parseInt(hex6.slice(0, 2), 16);
-        const g = parseInt(hex6.slice(2, 4), 16);
-        const b = parseInt(hex6.slice(4, 6), 16);
-        console.log(`returned value: RGB ${r}, ${g}, ${b}`);
-        return `RGB ${r}, ${g}, ${b}`;
+        const channels = match.slice(1, 4).map((channel) =>
+            Math.max(0, Math.min(255, Math.round(Number(channel))))
+        );
+        return channels;
     }
 
-    function populatePantoneRgb() {
-        const cards = document.querySelectorAll(".paint-card");
-        if (!cards.length) {
-            console.warn("No cards found");
-            return;
-        } else {
-            console.log(`Found ${cards.length} cards.`);
-        }
+    function rgbToHex([r, g, b]) {
+        return `#${[r, g, b]
+            .map((channel) => channel.toString(16).padStart(2, "0"))
+            .join("")}`.toUpperCase();
+    }
 
-        cards.forEach((card) => {
+    function populatePaintValues() {
+        document.querySelectorAll(".paint-card").forEach((card) => {
+            const swatch = card.querySelector(".paint-swatch");
+            const hexEl = card.querySelector(".paint-hex");
             const rgbEl = card.querySelector(".paint-rgb");
-            if (!rgbEl) {
-                console.warn("bailing for not finding the element");
+            if (!swatch) {
                 return;
             }
 
-            const hexSpan = card.querySelector(".paint-hex");
-            const sourceHex =
-                card.dataset.hex ||
-                (hexSpan ? hexSpan.textContent : "") ||
-                card.style.getPropertyValue("--swatch");
-
-            const formatted = hexToRgbString(sourceHex);
-            if (!formatted) {
-                console.error("Invalid hex value on .paint-card:", sourceHex, card);
+            const computedColor = getComputedStyle(swatch).backgroundColor;
+            const rgb = parseRgb(computedColor);
+            if (!rgb) {
                 return;
             }
 
-            console.log(`Output: ${formatted}`);
-            rgbEl.textContent = formatted;
+            const hex = rgbToHex(rgb);
+            card.dataset.hex = hex;
+            card.dataset.copy = hex;
+
+            if (hexEl) {
+                hexEl.textContent = hex;
+            }
+            if (rgbEl) {
+                rgbEl.textContent = `RGB ${rgb[0]}, ${rgb[1]}, ${rgb[2]}`;
+            }
         });
     }
 
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", populatePantoneRgb);
-        console.log("not yet ready");
-    } else {
-        console.log("Ready and running");
-        populatePantoneRgb();
-        console.log("Done!");
+    function schedulePopulate() {
+        window.requestAnimationFrame(populatePaintValues);
     }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", schedulePopulate);
+    } else {
+        schedulePopulate();
+    }
+
+    const observer = new MutationObserver(schedulePopulate);
+    observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+    });
 })();

@@ -8,15 +8,15 @@ context_include: false
 # color definitions for card displays below
 light-colors:
   - name: Borders
-    hex: "#e2e8f0"
+    hex: var(--tg-border-light)
   - name: Teal
-    hex: " #0e7490"
+    hex: var(--tg-accent-teal-light)
   - name: Amber
-    hex: "#d97706"
+    hex: var(--tg-accent-amber-light)
   - name: Rust
-    hex: "#c2410c"
-  - name: Rose
-    hex: "#9f1239"
+    hex: var(--tg-accent-rust-light)
+  - name: Eggplant
+    hex: var(--tg-accent-eggplant-light)
   - name: Background
     hex: "#f8fafc"
     rgb: RGB f8, fa, fc
@@ -30,15 +30,15 @@ light-colors:
     hex: "#64748b"
 dark-colors:
   - name: Borders
-    hex: "#243040"
+    hex: var(--tg-border-dark)
   - name: Teal
-    hex: " #4A9A9F"
+    hex: var(--tg-accent-teal-dark)
   - name: Amber
-    hex: "#f59e0b"
+    hex: var(--tg-accent-amber-dark)
   - name: Rust
-    hex: "#ea580c"
-  - name: Rose
-    hex: "#fb7185"
+    hex: var(--tg-accent-rust-dark)
+  - name: Eggplant
+    hex: var(--tg-accent-eggplant-dark)
   - name: Background
     hex: "#0c1117"
   - name: Surface
