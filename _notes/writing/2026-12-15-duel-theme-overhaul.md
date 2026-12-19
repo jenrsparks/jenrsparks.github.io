@@ -1,10 +1,11 @@
 ---
 title: Dual-Themed Layout with a Cohesive Illustration System
-layout: single_column
 published: true
 date: 2026-12-14
 category: Writing
 context_include: false
+toc: true
+skip_graph: true
 # color definitions for card displays below
 colors:
   - name: Teal
@@ -52,7 +53,7 @@ I'm pleased with how it came out: strong, bold colors across both warm and cool 
 
 I started with Gemini for the layout — in part because I've been happy with its graphics, and in part because our Google One subscription gave me fewer licensing constraints. Try as I might, though, I couldn't get one I was happy with, and the use of color was too stark, then too loud, and eventually became randomly applied on elements like bullets or words. It _did_ have some strong color suggestions, though, which eventually became the basis for my final palette.
 
-The colors themselves have gone through several iterations since. The full color palette can be found at <a href="https://www.colourlovers.com/palette/4991217/jenrsparksgithubio" target="_new">colourlovers.com's palette: jenrsparksgithubio</a>, but I'm quite fond of viewing them here, as well:
+The colors themselves have gone through several iterations since. The full color palette can be found below, or at <a href="https://www.colourlovers.com/palette/4991217/jenrsparksgithubio" target="_new">colourlovers.com's palette: jenrsparksgithubio</a>.
 
 <!-- Build each section of color cards-->
 {% capture tabs_content %}

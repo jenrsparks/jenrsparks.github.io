@@ -7,18 +7,27 @@ layout: default
 
   <article id="notes-entry-container">
     <div class="tg-content-col">
-      <section class="tg-panel">
+      <section class="tg-panel"{% if page.toc %} data-toc-content{% endif %}>
         {{ content }}
       </section>
     </div>
 
     <aside class="tg-side-col">
+      {% if page.toc %}
       <div class="tg-panel">
-        <h3>Graph View</h3>
-        {% capture category_value %}{{ page.category }}{% endcapture %}
-        {% capture center_note_value %}{{ page.title }}{% endcapture %}
-        {% include notes_graph.html category=category_value center_note=center_note_value height_modifier=0.35 %}
+        <h3>On this page</h3>
+        <nav aria-label="Table of contents" data-toc></nav>
       </div>
+      {% endif %}
+
+      {% if page.skip_graph != "true" and page.skip_graph != true %}
+        <div class="tg-panel">
+          <h3>Graph View</h3>
+          {% capture category_value %}{{ page.category }}{% endcapture %}
+          {% capture center_note_value %}{{ page.title }}{% endcapture %}
+          {% include notes_graph.html category=category_value center_note=center_note_value height_modifier=0.35 %}
+        </div>
+      {% endif %}
 
       <div class="tg-panel">
         <h3>Related Pages</h3>

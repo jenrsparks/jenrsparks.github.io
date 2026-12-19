@@ -71,6 +71,9 @@
   <link rel="stylesheet" href="{{ 'assets/styles/paint-card.css' | relative_url }}">
   <link rel="stylesheet" href="{{ 'assets/styles/tabpanel.css' | relative_url }}">
   <link rel="stylesheet" href="{{ 'assets/styles/gauge-icon.css' | relative_url }}">
+  {% if page.toc %}
+  <script src="{{ 'assets/scripts/table-of-contents.js' | relative_url }}" defer></script>
+  {% endif %}
 
   {% if page.excerpt %}
   <meta property="og:description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}" />

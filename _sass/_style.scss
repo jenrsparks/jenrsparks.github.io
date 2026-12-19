@@ -397,6 +397,36 @@ a {
   padding: 20px 22px;
 }
 
+.tg-toc {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tg-toc--nested {
+  margin-top: 0.45rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--tg-border);
+}
+
+.tg-toc__link {
+  line-height: 1.4;
+}
+
+.tg-toc__link::after {
+  content: "";
+}
+
+[data-toc-content] {
+  h2,
+  h3,
+  h4 {
+    scroll-margin-top: 1rem;
+  }
+}
+
 .writing-index {
   max-width: 860px;
   margin: 0 auto;
