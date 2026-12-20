@@ -1,0 +1,68 @@
+{% assign value = include.source[include.field.key] %}
+{% assign has_value = false %}
+{% if include.field.type == "ratio" or include.field.type == "icon-list" %}
+  {% if value and value.size > 0 %}
+    {% assign has_value = true %}
+  {% endif %}
+{% elsif value and value != empty %}
+  {% assign has_value = true %}
+{% endif %}
+
+{% if has_value %}
+<div>
+  <div class="tg-telemetry-label">{{ include.field.label }}</div>
+  {% case include.field.type %}
+    {% when "ratio" %}
+      {% capture ratio_description -%}
+      {%- for component in value -%}
+      {{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}{% unless forloop.last %}; {% endunless %}
+      {%- endfor -%}
+      {%- endcapture %}
+      <div class="tg-ratio-grid" role="img" aria-label="Ratio components: {{ ratio_description | strip | escape }}">
+        {% for component in value %}
+        {% assign component_color = forloop.index0 | modulo: 4 %}
+        {% for unit in (1..component.parts) %}
+        <span class="tg-ratio-unit tg-ratio-unit--{{ component_color }}{% if forloop.first %} tg-ratio-unit--start{% endif %}{% if forloop.last %} tg-ratio-unit--end{% endif %}" title="{{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}" aria-hidden="true"></span>
+        {% endfor %}
+        {% endfor %}
+      </div>
+    {% when "icon" %}
+      {% assign icon_slug = value | slugify %}
+      <div class="tg-telemetry-val{% if include.field.value_class %} {{ include.field.value_class }}{% endif %}">
+        {% if include.field.show_value %}<span>{{ value }}</span>{% endif %}
+        <img class="tg-context-icon tg-context-icon--light{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}" src="{{ include.field.icon_directory | append: icon_slug | append: '.png' | relative_url }}" alt="{% if include.field.icon_alt %}{{ value | escape }}{% endif %}" title="{{ value | escape }}">
+        <img class="tg-context-icon tg-context-icon--dark{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}" src="{{ include.field.icon_directory | append: icon_slug | append: '-dark.png' | relative_url }}" alt="{% if include.field.icon_alt %}{{ value | escape }}{% endif %}" title="{{ value | escape }}">
+      </div>
+    {% when "icon-list" %}
+      {% assign icon_values = value %}
+      {% if include.field.sort %}{% assign icon_values = icon_values | sort_natural %}{% endif %}
+      <div class="{{ include.field.list_class | default: 'tg-equipment-icons' }}">
+        {% for icon_value in icon_values %}
+        {% assign icon_slug = icon_value | slugify %}
+        <img class="tg-context-icon tg-context-icon--light{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}" src="{{ include.field.icon_directory | append: icon_slug | append: '.png' | relative_url }}" alt="{{ icon_value | escape }}" title="{{ icon_value | escape }}">
+        <img class="tg-context-icon tg-context-icon--dark{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}" src="{{ include.field.icon_directory | append: icon_slug | append: '-dark.png' | relative_url }}" alt="{{ icon_value | escape }}" title="{{ icon_value | escape }}">
+        {% endfor %}
+      </div>
+    {% when "scale" %}
+      {% assign normalized_value = value | downcase | strip %}
+      {% assign scale_rank = 0 %}
+      {% for scale_value in include.field.values %}
+        {% if normalized_value == scale_value %}
+          {% assign scale_rank = forloop.index %}
+        {% endif %}
+      {% endfor %}
+      <div class="tg-telemetry-val">{{ normalized_value | capitalize }}</div>
+      {% if scale_rank > 0 %}
+      <div class="tg-difficulty-scale" role="meter" aria-label="{{ include.field.label | escape }}" aria-valuemin="1" aria-valuemax="{{ include.field.values | size }}" aria-valuenow="{{ scale_rank }}" aria-valuetext="{{ normalized_value | capitalize }}">
+        {% for step in (1..include.field.values.size) %}
+        <span class="tg-difficulty-step{% if step <= scale_rank %} tg-difficulty-step--{{ step }}{% endif %}" aria-hidden="true"></span>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="tg-difficulty-warning" role="status">Unknown {{ include.field.label | downcase }}: {{ value }}. Use {{ include.field.values | join: ", " }}.</div>
+      {% endif %}
+    {% else %}
+      <div class="tg-telemetry-val">{{ value }}</div>
+  {% endcase %}
+</div>
+{% endif %}

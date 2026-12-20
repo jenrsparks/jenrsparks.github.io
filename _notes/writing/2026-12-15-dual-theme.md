@@ -45,23 +45,22 @@ colors:
 <script type="text/javascript" src="{{ 'assets/scripts/paint-card.js' | relative_url }}" defer></script>
 <script type="text/javascript" src="{{ 'assets/scripts/tabpanel.js' | relative_url }}" defer></script>
 
-For quite some time, I've been staring at this site, annoyed at how plain and and flat it felt. Now that I've begun to find the energy to play with tech outside of my job once more, I decided to roll up my sleeves and finally get to it. As part of trying to sharpen my skills with AI (and frankly, doing more with the little coding time I have), I went ahead and employed both GitHub Copilot and Google Gemini for this one.
+For quite some time, I've been staring at this site, annoyed at how plain and flat it felt. Now that I've begun to find the energy to play with tech outside of my job once more, I decided to roll up my sleeves and finally get to it. As part of trying to sharpen my skills with AI (and frankly, doing more with the little coding time I have), I went ahead and employed both GitHub Copilot and Google Gemini for this one.
 
 I'm pleased with how it came out: strong, bold colors across both warm and cool ranges; a clear title & navigation bar with an improved interactive gauge icon; a well-structured two column layout that still looks cohesive when I switch to single column layouts for specialized pages; iconography and illustration that stays consistent and scales well. I've even started building custom UI elements like tab sections & cards with consistent design elements.
 
-### Colors
+### Theme Colors
 
 I started with Gemini for the layout — in part because I've been happy with its graphics, and in part because our Google One subscription gave me fewer licensing constraints. Try as I might, though, I couldn't get one I was happy with, and the use of color was too stark, then too loud, and eventually became randomly applied on elements like bullets or words. It _did_ have some strong color suggestions, though, which eventually became the basis for my final palette.
 
-The colors themselves have gone through several iterations since. The full color palette can be found below, or at <a href="https://www.colourlovers.com/palette/4991217/jenrsparksgithubio" target="_new">colourlovers.com's palette: jenrsparksgithubio</a>.
+The colors themselves have gone through several iterations since. The full color palette can be found below, or on a <a href="https://www.colourlovers.com/palette/4991217/jenrsparksgithubio" target="_new">colourlovers.com palette</a>.
 
 <!-- Build each section of color cards-->
 {% capture tabs_content %}
     <div class="five-column masonry-grid">
     {% for color in page.colors %}
         {% include paint-card.html 
-            code="Light Theme"
-            name=color.name
+            code=color.name
             hex=color.light-hex
             %}
     {% endfor %}
@@ -70,8 +69,7 @@ The colors themselves have gone through several iterations since. The full color
     <div class="five-column masonry-grid">
     {% for color in page.colors %}
         {% include paint-card.html 
-            code="Dark Theme"
-            name=color.name
+            code=color.name
             hex=color.dark-hex
             %}
     {% endfor %}
@@ -83,23 +81,74 @@ The colors themselves have gone through several iterations since. The full color
    tabs="Light Palette | Dark Palette"
 %}
 
-### Layout
+### Layouts
 
 After a few sessions with Gemini that all fell flat on the layout, GitHub Copilot gave me a couple options I managed to coax into a final version I was satisfied with.
 
+There were a few important requirements:
+- I didn't want to lose the ability to show contextual additions on a sidebar
+- I didn't want a sidebar to make the main content feel too compressed
+- I wanted to avoid big empty space where possible
+- I wanted to have some fun, contextual highlights in the page header that added interest and helped provide at-a-glance information about the page.
+
+<!-- Build each section of color cards-->
+{% capture layout_content %}
+  <img src="assets/images/writing/layout-2-column-light.svg" />
+|||
+  <img src="assets/images/writing/layout-2-column-dark.svg" />
+|||
+  <img src="assets/images/writing/layout-1-column-light.svg" />
+|||
+  <img src="assets/images/writing/layout-1-column-dark.svg" />
+{% endcapture %}
+<!-- Render captured per-tab content -->
+{% include tabpanel.html 
+   id="layouts" 
+   tabs="2-Column, Light | 2-Column, Dark | 1-Column, Light | 1-Column, Dark"
+   content=layout_content
+%}
+
+The layouts use CSS Grid's [`fr` unit](https://css-tricks.com/introduction-fr-css-unit/) to divide available space into flexible proportions. The two-column workspace uses a roughly 62% / 38% split, left and right respectively, while allowing either column to shrink to zero rather than overflow as the resolution drops. A `20px` grid gap provides a consistent gutter between the two columns, and at wider resolutions, the centered `1180px` maximum-width container also creates gutters to the sides of the layout, keeping the panels connected without stretching them across the entire viewport.
+
+The single-column layout uses an ordinary full-width block instead of splitting the content while still keeping the same maximum width and extending sides when expanded further. This layout is mostly reserved for larger blocks of content, specialized pages, or cases where there's not enough contextual additions to justify the sidebar.
 
 TO DO:
-- Talk about composition of site layout (totally changes the scope of the doc)
+
 - Cohesion across visualizations - collections, photos, crafts
 - Add collection images (check Drive for backed up multi-layer images)
 
+
+### Visual Rules & Illustrations
+
+Because the content is so thematically different from section to section, I wanted to introduce a cohesive visual language that also communicated information in interesting way. It started with illustrations for each section of the site across crafts, programming, cocktails, writing, and so on. To get more of that color in, I really wanted to bring in more color with these, as well as fitting in naturally with the light and dark themes. 
+
+<div class="tg-panel">
+  <div class="three-column masonry-grid">
+    {% assign pages = site.pages | uniq | sort: "nav_order" %}
+    {% for i in pages %}
+      {% if i.navigation_include == true %}
+        {% assign collection_img_path = "assets/images/category-previews/" %}
+        {% assign preview_slug = i.id | slugify %}
+        {% assign preview_dark_slug = preview_slug | append: "-dark" %}
+        <div class="masonry-item custom-card custom-card--media">
+          <div class="custom-card__media">
+            <img class="category-preview--light" src="{{ collection_img_path | append: preview_slug | append: '.jpeg' | relative_url }}" alt="{{ preview_slug | capitalize }}" />
+            <!-- <img class="category-preview--light" src="{{ collection_img_path | append: preview_dark_slug | append: '.jpeg' | relative_url }}" alt="{{ preview_slug | capitalize }}" /> -->
+            </div>
+            <div class="custom-card__body">
+              {{ preview_slug }}
+            </div>
+          </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+Within the cocktails section and the crafts section, I created a set of icons to represent equipment in both spaces. 
+
 // Generated Draft //
 
-A digital garden holds together better when its disparate sections share a deliberate visual rhythm instead of feeling like separate sites stitched together. On *The Tension Gauge*, one page might break down a cocktail ratio and shake method while another documents a fiber-arts project, a photo series, or an engineering experiment.
-
 To unify those surfaces without leaning on stock icons or generic clip art, I built a custom library of transparent PNG editorial illustrations designed to pair cleanly with the site's light and dark themes.
-
-### Visual Rules & Theme Pairing
 
 Every asset follows a strict set of constraints so illustrations feel intentional whether they anchor a homepage card or sit inline inside a dense metadata strip:
 

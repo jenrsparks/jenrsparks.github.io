@@ -1,0 +1,11 @@
+{% capture rendered_fields %}
+{% for field in include.fields %}
+{% include context/telemetry-field.html source=include.source field=field %}
+{% endfor %}
+{% endcapture %}
+{% assign rendered_fields = rendered_fields | strip %}
+{% if rendered_fields != "" %}
+<div class="tg-telemetry-strip{% if include.compact %} tg-telemetry-strip--compact{% endif %}">
+  {{ rendered_fields }}
+</div>
+{% endif %}

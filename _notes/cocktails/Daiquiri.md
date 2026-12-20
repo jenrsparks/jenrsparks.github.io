@@ -15,8 +15,6 @@ volume: 3.75
 glass: coupe
 equipment:
   - shaker
-  - muddler
-  - muddling cup
 method: shaken
 difficulty: easy
 ---
