@@ -32,6 +32,8 @@ $radius-pill: 6px;
 $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
   sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 
+$page-header-transition-time: 500ms;
+
 :root {
   --tg-bg-canvas: #{$bg-canvas};
   --tg-bg-surface: #{$bg-surface};
@@ -102,6 +104,10 @@ body {
   color: var(--tg-text-primary);
   font-size: 1rem;
   transition: background-color 180ms ease, color 180ms ease;
+}
+
+html {
+  scroll-padding-top: calc(var(--tg-page-header-offset, 0px) + 16px);
 }
 
 time {
@@ -328,13 +334,33 @@ a {
 }
 
 /* 3. Full-width page/specimen header card above the columns */
+.tg-page-header-sentinel {
+  height: 1px;
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+
 .tg-page-header-card {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   width: 100%;
   margin-bottom: 20px;
   background: var(--tg-bg-surface);
   border: 1px solid var(--tg-border);
   border-radius: $border-radius;
-  padding: 20px 24px;
+  padding: 14px 18px;
+  transition:
+    width $page-header-transition-time ease,
+    margin-left $page-header-transition-time ease,
+    padding $page-header-transition-time ease,
+    border-radius $page-header-transition-time ease,
+    box-shadow $page-header-transition-time ease;
+  overflow-anchor: none;
+}
+
+.tg-page-header-space {
+  overflow-anchor: none;
 }
 
 .tg-page-header-layout {
@@ -344,9 +370,121 @@ a {
   align-items: center;
 }
 
+.tg-page-header-layout--no-context {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tg-page-header-copy {
+  min-width: 0;
+}
+
+.tg-page-header-title {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  transition: font-size $page-header-transition-time ease;
+}
+
+.tg-page-header-subtitle {
+  max-height: 2rem;
+  margin: 0.25rem 0 0;
+  overflow: hidden;
+  color: var(--tg-text-muted);
+  font-size: 0.84rem;
+  transition:
+    max-height $page-header-transition-time ease,
+    margin $page-header-transition-time ease,
+    opacity $page-header-transition-time ease;
+}
+
+.tg-page-header-updated {
+  max-height: 2rem;
+  margin: 0.25rem 0 0;
+  overflow: hidden;
+  font-size: 0.78rem;
+  transition:
+    max-height $page-header-transition-time ease,
+    margin $page-header-transition-time ease,
+    opacity $page-header-transition-time ease;
+}
+
 .tg-page-header-context {
   min-width: 0;
   width: 100%;
+}
+
+.tg-page-header-card.is-compact {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  border-right: 0;
+  border-left: 0;
+  border-radius: 0 0 $border-radius $border-radius;
+  padding: 9px 14px;
+  box-shadow: 0 8px 20px rgb(15 23 42 / 0.1);
+
+  .tg-page-header-layout:not(.tg-page-header-layout--no-context) {
+    grid-template-columns: minmax(8rem, 0.65fr) minmax(0, 2.35fr);
+  }
+
+  .tg-page-header-title {
+    overflow: hidden;
+    font-size: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tg-page-header-subtitle,
+  .tg-page-header-updated {
+    max-height: 0;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .tg-telemetry-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tg-telemetry-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tg-telemetry-strip > div {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    gap: 7px;
+    min-width: max-content;
+  }
+
+  .tg-telemetry-label {
+    margin-bottom: 0;
+    font-size: 0.6rem;
+  }
+
+  .tg-telemetry-val {
+    font-size: 0.78rem;
+  }
+
+  .tg-ratio-grid {
+    width: 100%;
+    flex: 1 1 100%;
+    min-width: 5.5rem;
+    margin-top: 0;
+  }
+
+  .tg-telemetry-strip > div:has(.tg-ratio-grid) {
+    flex: 1 1 14rem;
+    min-width: 10rem;
+  }
+
+  .tg-difficulty-scale {
+    margin-top: 0;
+  }
 }
 
 @media (max-width: 760px) {
@@ -356,6 +494,27 @@ a {
 
   .tg-page-header-context {
     justify-self: stretch;
+  }
+
+  .tg-page-header-card.is-compact {
+    padding: 8px max(10px, 3vw);
+
+    .tg-page-header-layout {
+      gap: 7px;
+    }
+
+    .tg-page-header-layout:not(.tg-page-header-layout--no-context) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-page-header-card,
+  .tg-page-header-title,
+  .tg-page-header-subtitle,
+  .tg-page-header-updated {
+    transition: none;
   }
 }
 

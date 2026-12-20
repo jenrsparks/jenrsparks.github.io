@@ -1,10 +1,12 @@
 fields:
-  - key: ratio_components
-    label: Ratio
-    type: ratio
-  - key: volume
-    label: Volume
-    type: text
+  - key: difficulty
+    label: Difficulty
+    type: scale
+    values:
+      - easy
+      - intermediate
+      - advanced
+      - expert
   - key: glass
     label: Glass
     type: icon
@@ -21,11 +23,9 @@ fields:
   - key: method
     label: Method
     type: text
-  - key: difficulty
-    label: Difficulty
-    type: scale
-    values:
-      - easy
-      - intermediate
-      - advanced
-      - expert
+  - key: volume
+    label: Volume
+    type: text
+  - key: ratio_components
+    label: Ratio
+    type: ratio

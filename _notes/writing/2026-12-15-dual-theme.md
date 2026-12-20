@@ -3,7 +3,6 @@ title: Dual-Themed Layout with a Cohesive Illustration System
 published: true
 date: 2026-12-14
 category: Writing
-layout: single_column
 context_include: false
 toc: true
 skip_graph: true

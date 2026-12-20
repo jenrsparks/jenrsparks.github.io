@@ -1,22 +1,31 @@
-<section class="tg-page-header-card">
-  <div class="tg-page-header-layout">
+{% assign page_context = "" %}
+{% if page.context_include %}
+{% capture rendered_page_context %}
+{% include {{ page.context_include }} %}
+{% endcapture %}
+{% assign page_context = rendered_page_context | strip %}
+{% endif %}
+
+<div class="tg-page-header-sentinel" data-page-header-sentinel aria-hidden="true"></div>
+<section class="tg-page-header-card" data-page-header>
+  <div class="tg-page-header-layout{% if page_context == "" %} tg-page-header-layout--no-context{% endif %}">
     <div class="tg-page-header-copy">
-      <h1 style="font-size: 1.75rem; letter-spacing: -0.015em;">{{ page.title }}</h1>
+      <h1 class="tg-page-header-title">{{ page.title }}</h1>
       {% if page.subtitle %}
-      <p style="margin: 0.25rem 0 0; color: var(--tg-text-muted); font-size: 0.88rem;">{{ page.subtitle }}</p>
+      <p class="tg-page-header-subtitle">{{ page.subtitle }}</p>
+      {% endif %}
+      {% if include.show_updated and page.last_modified_at and page.type != 'pages' %}
+      <time class="tg-page-header-updated" datetime="{{ page.last_modified_at | date_to_xmlschema }}">
+        Last updated on {{ page.last_modified_at | date: "%B %-d, %Y" }}
+      </time>
       {% endif %}
     </div>
 
-    {% if page.context_include %}
-    {% capture page_context %}
-    {% include {{ page.context_include }} %}
-    {% endcapture %}
-    {% assign page_context = page_context | strip %}
     {% if page_context != "" %}
     <aside class="tg-page-header-context" aria-label="Page-specific context">
       {{ page_context }}
     </aside>
     {% endif %}
-    {% endif %}
   </div>
 </section>
+<div class="tg-page-header-space" data-page-header-space aria-hidden="true"></div>
