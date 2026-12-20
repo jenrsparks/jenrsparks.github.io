@@ -3,6 +3,7 @@ title: Dual-Themed Layout with a Cohesive Illustration System
 published: true
 date: 2026-12-14
 category: Writing
+layout: single_column
 context_include: false
 toc: true
 skip_graph: true
@@ -53,7 +54,7 @@ I'm pleased with how it came out: strong, bold colors across both warm and cool 
 
 I started with Gemini for the layout — in part because I've been happy with its graphics, and in part because our Google One subscription gave me fewer licensing constraints. Try as I might, though, I couldn't get one I was happy with, and the use of color was too stark, then too loud, and eventually became randomly applied on elements like bullets or words. It _did_ have some strong color suggestions, though, which eventually became the basis for my final palette.
 
-The colors themselves have gone through several iterations since. The full color palette can be found below, or on a <a href="https://www.colourlovers.com/palette/4991217/jenrsparksgithubio" target="_new">colourlovers.com palette</a>.
+The colors themselves have gone through several iterations since. The eggplant, for instance, was a late addition that appears seldom and hasn't made it into the illustrations. (More on those later.) The full color palette can be found below, or on a <a href="https://www.colourlovers.com/palette/4991217/jenrsparksgithubio" target="_new">colourlovers.com palette</a>.
 
 <!-- Build each section of color cards-->
 {% capture tabs_content %}
@@ -112,39 +113,49 @@ The layouts use CSS Grid's [`fr` unit](https://css-tricks.com/introduction-fr-cs
 
 The single-column layout uses an ordinary full-width block instead of splitting the content while still keeping the same maximum width and extending sides when expanded further. This layout is mostly reserved for larger blocks of content, specialized pages, or cases where there's not enough contextual additions to justify the sidebar.
 
-TO DO:
-
-- Cohesion across visualizations - collections, photos, crafts
-- Add collection images (check Drive for backed up multi-layer images)
-
-
 ### Visual Rules & Illustrations
 
-Because the content is so thematically different from section to section, I wanted to introduce a cohesive visual language that also communicated information in interesting way. It started with illustrations for each section of the site across crafts, programming, cocktails, writing, and so on. To get more of that color in, I really wanted to bring in more color with these, as well as fitting in naturally with the light and dark themes. 
+Because the content is so thematically different from section to section, I wanted to introduce a cohesive visual language that also communicated information in interesting way. Using copilot to build some consistent prompts, I came up with the following guidelines as a starting point:
+
+- Matching across themes as much as possible while keeping the color variants
+- Bold lines
+- Minimal detail
+- Cell shading
+- Icons would have:
+  - Transparent backgrounds
+  - No drop shadows
+
+It started with illustrations for each section of the site across crafts, programming, cocktails, writing, and so on. To get more of that color in, I really wanted to bring in more color with these, as well as fitting in naturally with the light and dark themes. 
 
 <div class="tg-panel">
-  <div class="three-column masonry-grid">
+  <div class="six-column masonry-grid">
+    {% assign themes = "light,dark" | split: "," %}
+    <!-- Show all light images, then all dark images -->
+    {% for theme in themes %}
     {% assign pages = site.pages | uniq | sort: "nav_order" %}
     {% for i in pages %}
-      {% if i.navigation_include == true %}
-        {% assign collection_img_path = "assets/images/category-previews/" %}
-        {% assign preview_slug = i.id | slugify %}
-        {% assign preview_dark_slug = preview_slug | append: "-dark" %}
-        <div class="masonry-item custom-card custom-card--media">
-          <div class="custom-card__media">
-            <img class="category-preview--light" src="{{ collection_img_path | append: preview_slug | append: '.jpeg' | relative_url }}" alt="{{ preview_slug | capitalize }}" />
-            <!-- <img class="category-preview--light" src="{{ collection_img_path | append: preview_dark_slug | append: '.jpeg' | relative_url }}" alt="{{ preview_slug | capitalize }}" /> -->
-            </div>
-            <div class="custom-card__body">
-              {{ preview_slug }}
-            </div>
-          </div>
-      {% endif %}
+    {% if i.navigation_include == true %}
+    {% assign preview_image = i.id | themed_image_path: "/assets/images/category-previews/", theme %}
+    <!-- Light image first -->
+    <div class="masonry-item">
+        {% if preview_image != "" %}
+        <div class="custom-card__media">
+          <img class="category-preview--light" src="{{ preview_image | relative_url }}" alt="" loading="lazy"
+            decoding="async" />
+          <img class="category-preview--dark" src="{{ preview_image | relative_url }}" alt="" loading="lazy"
+            decoding="async" />
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+    {% endfor %}
     {% endfor %}
   </div>
 </div>
 
 Within the cocktails section and the crafts section, I created a set of icons to represent equipment in both spaces. 
+
+---
 
 // Generated Draft //
 

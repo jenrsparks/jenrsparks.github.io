@@ -20,4 +20,6 @@ _includes/notes_graph.json
 # node_modules & related
 node_modules/
 
+# Local filesystem & IDE files
 .DS_Store
+.vscode/
