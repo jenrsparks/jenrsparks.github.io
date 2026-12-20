@@ -4,6 +4,20 @@
     const compactClass = "is-compact";
     let expandedHeight = null;
     let transitionEndTimer = null;
+    let layoutAnimations = [];
+
+    function getTransitionDuration(header) {
+        const value = getComputedStyle(header)
+            .getPropertyValue("--tg-page-header-transition-time")
+            .trim();
+        if (value.endsWith("ms")) {
+            return Number.parseFloat(value);
+        }
+        if (value.endsWith("s")) {
+            return Number.parseFloat(value) * 1000;
+        }
+        return 0;
+    }
 
     function updateAnchorOffset(header) {
         document.documentElement.style.setProperty(
@@ -26,9 +40,42 @@
             return;
         }
 
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const stripParts = Array.from(header.querySelectorAll(
+            ".tg-telemetry-strip > div > *"
+        ));
+        const previousPositions = stripParts.map(function (element) {
+            return [element, element.getBoundingClientRect()];
+        });
+
+        layoutAnimations.forEach(function (animation) {
+            animation.cancel();
+        });
+        layoutAnimations = [];
         header.classList.toggle(compactClass, compact);
         updateReservedSpace(header, reservedSpace);
         updateAnchorOffset(header);
+
+        const duration = getTransitionDuration(header);
+        if (!reducedMotion && duration > 0 && "animate" in Element.prototype) {
+            previousPositions.forEach(function ([element, previousPosition]) {
+                const nextPosition = element.getBoundingClientRect();
+                const deltaX = previousPosition.left - nextPosition.left;
+                const deltaY = previousPosition.top - nextPosition.top;
+                if (Math.abs(deltaX) < 0.5 && Math.abs(deltaY) < 0.5) {
+                    return;
+                }
+
+                layoutAnimations.push(element.animate([
+                    { transform: `translate(${deltaX}px, ${deltaY}px)` },
+                    { transform: "translate(0, 0)" }
+                ], {
+                    duration,
+                    easing: "ease",
+                    fill: "both"
+                }));
+            });
+        }
 
         window.clearTimeout(transitionEndTimer);
         transitionEndTimer = window.setTimeout(function () {
@@ -37,7 +84,7 @@
             }
             updateReservedSpace(header, reservedSpace);
             updateAnchorOffset(header);
-        }, 520);
+        }, duration + 20);
     }
 
     function observeHeader(header) {

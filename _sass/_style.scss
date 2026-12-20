@@ -341,6 +341,7 @@ a {
 }
 
 .tg-page-header-card {
+  --tg-page-header-transition-time: #{$page-header-transition-time};
   position: sticky;
   top: 0;
   z-index: 20;
