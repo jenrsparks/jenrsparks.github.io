@@ -14,8 +14,10 @@
         <div class="custom-card__header">
             <h3 class="custom-card__title{% if include.icon %} custom-card__title--with-icon{% endif %}">
                 {% if include.icon %}
-                    <img class="custom-card__title-icon custom-card__title-icon--light" src="{{ '/assets/images/crafts/icons/' | append: include.icon | append: '.png' | relative_url }}" alt="" aria-hidden="true">
-                    <img class="custom-card__title-icon custom-card__title-icon--dark" src="{{ '/assets/images/crafts/icons/' | append: include.icon | append: '-dark.png' | relative_url }}" alt="" aria-hidden="true">
+                    {% assign light_icon = include.icon | themed_image_path: "/assets/images/crafts/icons/", "light" %}
+                    {% assign dark_icon = include.icon | themed_image_path: "/assets/images/crafts/icons/", "dark" %}
+                    <img class="custom-card__title-icon custom-card__title-icon--light" src="{{ light_icon | relative_url }}" alt="" aria-hidden="true">
+                    <img class="custom-card__title-icon custom-card__title-icon--dark" src="{{ dark_icon | relative_url }}" alt="" aria-hidden="true">
                 {% endif %}
                 <span>{{ include.title | default: "Untitled" }}</span>
             </h3>

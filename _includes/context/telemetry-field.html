@@ -27,20 +27,22 @@
         {% endfor %}
       </div>
     {% when "icon" %}
-      {% assign icon_slug = value | slugify %}
+      {% assign light_icon = value | themed_image_path: include.field.icon_directory, "light" %}
+      {% assign dark_icon = value | themed_image_path: include.field.icon_directory, "dark" %}
       <div class="tg-telemetry-val{% if include.field.value_class %} {{ include.field.value_class }}{% endif %}">
         {% if include.field.show_value %}<span>{{ value }}</span>{% endif %}
-        <img class="tg-context-icon tg-context-icon--light{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}" src="{{ include.field.icon_directory | append: icon_slug | append: '.png' | relative_url }}" alt="{% if include.field.icon_alt %}{{ value | escape }}{% endif %}" title="{{ value | escape }}">
-        <img class="tg-context-icon tg-context-icon--dark{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}" src="{{ include.field.icon_directory | append: icon_slug | append: '-dark.png' | relative_url }}" alt="{% if include.field.icon_alt %}{{ value | escape }}{% endif %}" title="{{ value | escape }}">
+        <img class="tg-context-icon tg-context-icon--light{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}" src="{{ light_icon | relative_url }}" alt="{% if include.field.icon_alt %}{{ value | escape }}{% endif %}" title="{{ value | escape }}">
+        <img class="tg-context-icon tg-context-icon--dark{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}" src="{{ dark_icon | relative_url }}" alt="{% if include.field.icon_alt %}{{ value | escape }}{% endif %}" title="{{ value | escape }}">
       </div>
     {% when "icon-list" %}
       {% assign icon_values = value %}
       {% if include.field.sort %}{% assign icon_values = icon_values | sort_natural %}{% endif %}
       <div class="{{ include.field.list_class | default: 'tg-equipment-icons' }}">
         {% for icon_value in icon_values %}
-        {% assign icon_slug = icon_value | slugify %}
-        <img class="tg-context-icon tg-context-icon--light{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}" src="{{ include.field.icon_directory | append: icon_slug | append: '.png' | relative_url }}" alt="{{ icon_value | escape }}" title="{{ icon_value | escape }}">
-        <img class="tg-context-icon tg-context-icon--dark{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}" src="{{ include.field.icon_directory | append: icon_slug | append: '-dark.png' | relative_url }}" alt="{{ icon_value | escape }}" title="{{ icon_value | escape }}">
+        {% assign light_icon = icon_value | themed_image_path: include.field.icon_directory, "light" %}
+        {% assign dark_icon = icon_value | themed_image_path: include.field.icon_directory, "dark" %}
+        <img class="tg-context-icon tg-context-icon--light{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}" src="{{ light_icon | relative_url }}" alt="{{ icon_value | escape }}" title="{{ icon_value | escape }}">
+        <img class="tg-context-icon tg-context-icon--dark{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}" src="{{ dark_icon | relative_url }}" alt="{{ icon_value | escape }}" title="{{ icon_value | escape }}">
         {% endfor %}
       </div>
     {% when "scale" %}

@@ -5,7 +5,7 @@
   },
   "scripts": {
     "images": "bash _scripts/images.sh",
-    "test": "ruby test/metadata_validation_test.rb",
+    "test": "ruby -Itest -e 'Dir[\"test/*_test.rb\"].sort.each { |file| require File.expand_path(file) }'",
     "serve": "bash _scripts/images.sh && bundle exec jekyll serve",
     "build": "bash _scripts/images.sh && bundle exec jekyll build"
   }
