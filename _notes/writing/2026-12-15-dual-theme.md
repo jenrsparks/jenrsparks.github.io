@@ -1,6 +1,6 @@
 ---
-title: Dual-Themed Layout with a Cohesive Illustration System
-published: false
+title: Dual-Themed Layout with a Cohesive Illustration Collection
+published: true
 date: 2026-12-14
 category: Writing
 context_include: false
@@ -49,7 +49,7 @@ For quite some time, I've been staring at this site, annoyed at how plain and fl
 
 I'm pleased with how it came out: strong, bold colors across both warm and cool ranges; a clear title & navigation bar with an improved interactive gauge icon; a well-structured two column layout that still looks cohesive when I switch to single column layouts for specialized pages; iconography and illustration that stays consistent and scales well. I've even started building custom UI elements like tab sections & cards with consistent design elements.
 
-### Theme Colors
+## Theme Colors
 
 I started with Gemini for the layout — in part because I've been happy with its graphics, and in part because our Google One subscription gave me fewer licensing constraints. Try as I might, though, I couldn't get one I was happy with, and the use of color was too stark, then too loud, and eventually became randomly applied on elements like bullets or words. It _did_ have some strong color suggestions, though, which eventually became the basis for my final palette.
 
@@ -112,7 +112,7 @@ The layouts use CSS Grid's [`fr` unit](https://css-tricks.com/introduction-fr-cs
 
 The single-column layout uses an ordinary full-width block instead of splitting the content while still keeping the same maximum width and extending sides when expanded further. This layout is mostly reserved for larger blocks of content, specialized pages, or cases where there's not enough contextual additions to justify the sidebar.
 
-### Visual Rules & Illustrations
+## Visual Rules & Illustrations
 
 Because the content is so thematically different from section to section, I wanted to introduce a cohesive visual language that also communicated information in interesting way. Using copilot to build some consistent prompts, I came up with the following guidelines as a starting point:
 
@@ -126,6 +126,7 @@ Because the content is so thematically different from section to section, I want
 
 It started with illustrations for each section of the site across crafts, programming, cocktails, writing, and so on. To get more of that color in, I really wanted to bring in more color with these, as well as fitting in naturally with the light and dark themes. 
 
+{% capture collections_content %}
 <div class="tg-panel">
   <div class="six-column masonry-grid">
     {% assign themes = "light,dark" | split: "," %}
@@ -151,108 +152,93 @@ It started with illustrations for each section of the site across crafts, progra
     {% endfor %}
   </div>
 </div>
+|||
+Each collection illustration began with the same base prompt, which kept things cohesive from one to the next:
 
-Within the cocktails section and the crafts section, I created a set of icons to represent equipment in both spaces. 
+<details markdown="1">
+  <summary><i>Base prompt:</i></summary>
+  > Create a matched pair of 1:1 square (1000 x 1000 px) editorial illustrations for the \[category\] collection of a personal digital garden website. Use the attached category illustrations as style references.
+  > 
+  > First establish one clean, centered composition for this subject, then create two versions by adapting its colors for light and dark themes. Output two separate images, not a split image or contact sheet. Preserve exactly the same objects, positions, proportions, scale, crop, linework, and details in both versions. Do not add, remove, rotate, or rearrange anything between them.
+  > 
+  > LIGHT version:
+  > - Flat, cool off-white background: #F1F5F9
+  > - Dark ink outlines: #0F172A
+  > - Teal #0E7490, amber #D97706, and rust #C2410C accents
+  > 
+  > DARK version:
+  > - Flat, deep slate background: #111821, matching the site’s dark surfaces
+  > - Dark ink outlines: #0F172A
+  > - Brighter teal #22D3EE, amber #F59E0B, and rust #EA580C accents
+  > 
+  > Keep the same confident outlines, simple geometric forms, and restrained shading in both. Make the subject large and immediately recognizable at thumbnail size, with a little breathing room near the edges. No words, letters, numbers, logos, watermarks, or photorealistic effects.
+  </details>
 
----
+  Then, each collection got its own prompt, some with help from Copilot and others, after a few attempts with the generated description, were wholly mine.
 
-// Generated Draft //
+  <details markdown="1">
+  <summary>Cocktails</summary>
+  > Make a large, easy to recognize coupe glass, filling about 70% of the image with little excess empty space. Use rich golden amber for the cocktail and vivid lemon-yellow with a small rust-orange accent for the garnish. Add only a subtle teal detail in the glass reflection or base to connect it to the palette. Keep the drink transparent enough to read as a cocktail, but avoid washed-out pastel colors.
+  </details>
 
-To unify those surfaces without leaning on stock icons or generic clip art, I built a custom library of transparent PNG editorial illustrations designed to pair cleanly with the site's light and dark themes.
+  <details markdown="1">
+  <summary>Craft & Hobbies</summary>
+  > Show a yarn bowl (see attached reference image) with a yarn ball inside of it and the crochet hook sticking out. No in-progress project should be shown.
+  </details>
 
-Every asset follows a strict set of constraints so illustrations feel intentional whether they anchor a homepage card or sit inline inside a dense metadata strip:
+  <details markdown="1">
+  <summary>Photography</summary>
+  > Show a simple, recognizable camera body as the main subject, with a separate interchangeable lens placed beside it. Make both objects distinct and clearly readable at small thumbnail size. Use a subtle aperture shape in the lens glass as a visual detail, without adding a photographed scene inside it. Rotate the camera to show a 30 degree rotation, pointed to the left, with the lens on backwards and somewhat behind the camera.
+  </details>
 
-* **Bold Linework & Minimal Detail:** Confident dark outlines paired with clean geometric shapes and restrained shading, keeping silhouettes readable at small sizes and inline scales.
+  <details markdown="1">
+  <summary>Observability</summary>
+  > A dense field of raw telemetry (thousands of tiny ticks and log lines) with a clean, bright waveform line emerging; no devices; no words or recognizable icons.
+  </details>
 
+  <details markdown="1">
+  <summary>Programming</summary>
+  > A streamlined laptop at a 30 degree rotation towards the left (similar to the photography illustration); Abstract code-like blocks displayed on the screen; no external peripherals.
+  </details>
 
-* **Flat Presentation & Alpha Transparency:** No drop shadows and transparent PNG exports so artwork sits cleanly on cards and page surfaces without visual clutter.
+  <details markdown="1">
+  <summary>Writing</summary>
+  > A short squat glass ink bottle with a heavy faceted base, filled two-thirds with amber ink; the ink surface catches a thin white specular highlight and a faint horizon line, the way liquid reads in flat vector. A slate-grey screw cap sits slightly askew on the rim. One nibbed dip pen rests against the bottle at a slight isometric angle, its metal nib glossy slate and chrome, a single amber bead of ink gathering at the tip and about to fall. Two or three small amber droplets on the surface below. Soft round drop shadow directly beneath, generous negative space, centered square composition, palette limited to amber, cream, burnt orange, teal, slate navy, small white specular highlights. 
+  </details>
+{% endcapture %}
+<!-- Render captured per-tab content -->
+{% include tabpanel.html 
+   id="collections" 
+   tabs="Imagery | Prompts"
+   content=collections_content
+%}
 
+Within the cocktails section and the crafts section, I created a set of icons to represent equipment in both spaces:
 
-* **Matched Light & Dark Variants:** Each illustration is authored in paired light and dark palettes with matching geometry and proportions so theme switches stay crisp and consistent across surfaces.
+<!-- Build each section of color cards-->
+{% capture icon_content %}
+  <div><img src="assets/images/writing/cocktail-glassware-icons.png" /></div>
+  <div><sub><i>A big shout-out to <a href="https://drinksworld.com/types-of-cocktail-glasses/">drinksworld.com</a> for their incredible inventory & profiles of glassware, as well as inspiring the imagery used here.</i></sub></div>
+|||
+  <img src="assets/images/writing/cocktail-equipment-icons.png" />
+|||
+  <img src="assets/images/writing/crafts-and-hobbies-icons.png" />
+{% endcapture %}
+<!-- Render captured per-tab content -->
+{% include tabpanel.html 
+   id="icons" 
+   tabs="Glassware | Cocktail Equipment | Crafts & Hobbies"
+   content=icon_content
+%}
 
-### Where the Artwork Lives on the Site
+## UX Elements
 
-* **Homepage Collections Grid:** Square spot illustrations inside the **Collections** panel—such as the coupe glass with a citrus garnish for *Cocktails*, the wooden bowl with yarn and a crochet hook for *Crafts & Hobbies*, the camera and lens for *Photography*, and the laptop showing code blocks for *Programming*—paired with clean uppercase collection labels.
+While writing this article, I found myself in need of a few things, which ultimately resulted in several reusable components. I can now create tab panels (as above), paint chip cards (as above), dynamic context headers for the kind of section we're in, and even a reusable 'retrieve image' methods by name that don't need a file extension (for page-to-image associations).
 
-* **Cocktail Pages & Index:** Compact glass and bar-tool illustrations scaled to fit alongside structured specs—like the coupe and barware icons in the **Equipment** summary bar on `/daiquiri`—so visual cues reinforce the recipe details without overpowering them.
+It's gotten my gears turning, too. Next on my list is a context bar in the header for the writing pages. I'm also hoping to convert the cocktails pages to have a data-driven content view per page. This will be leveraging the same page metadata used on the context header, letting me focus on getting the right details documented and not worrying about the formatting.
 
-* **Crafts & Hobbies (`/crafts`):** Project cards showcase real photography of finished pieces (such as *Harvest Hands*, *Spiderweb*, *Kuzko's Poison*, *Fox in Leaves*, *Celeste Sunset*, and *Raccoons*), while small craft-type icons sit right beside project titles and dedicated tool/concept sets support craft categorizations across the section.
+## Wrap-Up
 
-### Production Workflow
+This was a wildly enjoyable exercise, and it's gotten me excited for writing content and enhancing the site again. It never ceases to amaze me how a little bit of visual interest motivates me to do the things that I already want to do, but somehow never find the energy for.
 
-Authoring related items in structured sets and splitting them into individual transparent PNGs kept stroke weights, proportions, and color balance aligned across each collection. It also made it straightforward to maintain matched light and dark versions with consistent framing as the site's layout and components evolved.
-
----
-
-_Credit to:_
-- _`https://drinksworld.com/types-of-cocktail-glasses/` for their inventory & profiles of glasses_
-- _github copilot + gemini as sources_
-- _who else?_
-
-### Prompts
-
-#### For Collections
-
-> Create a matched pair of 1:1 square (1000 x 1000 px) editorial illustrations for the programming collection of a personal digital garden website. Use the attached category illustrations as style references.
-> 
-> First establish one clean, centered composition for this subject, then create two versions by adapting its colors for light and dark themes. Output two separate images, not a split image or contact sheet. Preserve exactly the same objects, positions, proportions, scale, crop, linework, and details in both versions. Do not add, remove, rotate, or rearrange anything between them.
-> 
-> LIGHT version:
-> - Flat, cool off-white background: #F1F5F9
-> - Dark ink outlines: #0F172A
-> - Teal #0E7490, amber #D97706, and rust #C2410C accents
-> 
-> DARK version:
-> - Flat, deep slate background: #111821, matching the site’s dark surfaces
-> - Dark ink outlines: #0F172A
-> - Brighter teal #22D3EE, amber #F59E0B, and rust #EA580C accents
-> 
-> Keep the same confident outlines, simple geometric forms, and restrained shading in both. Make the subject large and immediately recognizable at thumbnail size, with a little breathing room near the edges. No words, letters, numbers, logos, watermarks, or photorealistic effects.
-
-> Photography: Show a simple, recognizable camera body as the main subject, with a separate interchangeable lens placed beside it. Make both objects distinct and clearly readable at small thumbnail size. Use a subtle aperture shape in the lens glass as a visual detail, without adding a photographed scene inside it.
-> 
-> ...
-> 
-> rotate the camera to show a 30 degree rotation. place the lens on a plane further back from the camera to create more dimension
-> 
-> ...
-> 
-> rotate the camera in the opposite direction, pointed to the left, and move the lens backwards and somewhat behind the camera
-> 
-> ...
-> 
-> move the lens to the right side, still in the same depth.
-
-> Observability: A dense field of raw telemetry (thousands of tiny ticks and log lines) with a clean, bright waveform line emerging; no devices; no words or recognizable icons.
-
-> Programming: streamlined laptop at a 30 degree rotation towards the left (similar to the photography illustration); Abstract code-like blocks displayed on the screen; no external peripherals.
-
-> Craft & Hobbies: Show a tidy maker’s work surface with two clearly separate groups of objects. In the foreground, make a skein of yarn, a crochet hook, and a small, neat crocheted swatch the main focus. In the background or to one side, include a simplified desktop 3D printer making one small geometric object. Keep the printer and fiber-craft items distinct and recognizable, with clear space between them.
-> 
-> ...
-> 
-> how about we focus on just crochet - change to a yarn bowl (see attached reference image) with a yarn ball inside of it and the crochet hook sticking out.
-
-> Cocktails: Make the coupe glass large and easy to recognize, filling about 70% of the image with little excess empty space. Use rich golden amber for the cocktail and vivid lemon-yellow with a small rust-orange accent for the garnish. Add only a subtle teal detail in the glass reflection or base to connect it to the palette. Keep the drink transparent enough to read as a cocktail, but avoid washed-out pastel colors.
-
-> Writing: A short squat glass ink bottle with a heavy faceted base, filled two-thirds with amber ink; the ink surface catches a thin white specular highlight and a faint horizon line, the way liquid reads in flat vector. A slate-grey screw cap sits slightly askew on the rim. One nibbed dip pen rests against the bottle at a slight isometric angle, its metal nib glossy slate and chrome, a single amber bead of ink gathering at the tip and about to fall. Two or three small amber droplets on the surface below. Soft round drop shadow directly beneath, generous negative space, centered square composition, palette limited to amber, cream, burnt orange, teal, slate navy, small white specular highlights. 
-
-#### For icons:
-
-> Create a matched pair of editorial illustrations for the [category] collection.
-> 
-> First establish one clean composition for this subject, then create two versions by adapting its colors for light and dark themes. Both should be created on a transparent background in PNG format. Output two separate images, not a split image or contact sheet. Preserve exactly the same objects, positions, proportions, scale, crop, linework, and details in both versions. Do not add, remove, rotate, or rearrange anything between them.
-> 
-> LIGHT version:
-> - expect them to be presented against a flat, cool off-white background: #F1F5F9
-> - Dark ink outlines: #0F172A
-> - Teal #0E7490, amber #D97706, and rust #C2410C accents
-> 
-> DARK version:
-> - expect them to be presented against a flat, deep slate background: #111821, matching the site’s dark surfaces
-> - Dark ink outlines: #0F172A
-> - Brighter teal #22D3EE, amber #F59E0B, and rust #EA580C accents
-> 
-> Keep the same confident outlines, simple geometric forms, and restrained shading in both. Make the subject large and immediately recognizable at thumbnail size, with a little breathing room near the edges. Each individual illustration should be exactly 500px tall. No words, letters, numbers, logos, watermarks, or photorealistic effects. Exclude drop shadows.
-> 
-> Craft & Hobby types: This should be a collection representative of the concepts of the crafts themselves, minimizing detail with the expectation to render clearly even when displayed at a small size.
+I'm looking forward to getting more content out here soon. There are plenty of topics bouncing around in my head, and with each little feature I add, I find it more satisfying to engage with content creation, enabling me to get it down in writing.

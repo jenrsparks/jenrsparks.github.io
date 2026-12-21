@@ -4,8 +4,8 @@ id: Writing
 permalink: /writing
 category: Writing
 layout: single_column
-navigation_include: false
-published: false
+navigation_include: true
+published: true
 subtitle: Notes on technology, people, and the things we make.
 ---
 
