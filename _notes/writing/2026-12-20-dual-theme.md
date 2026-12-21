@@ -1,7 +1,7 @@
 ---
 title: Dual-Themed Layout with a Cohesive Illustration Collection
 published: true
-date: 2026-12-14
+date: 2026-12-20
 category: Writing
 context_include: false
 toc: true
