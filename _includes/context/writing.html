@@ -1,0 +1,24 @@
+{% assign section_count = page.content | writing_section_count %}
+{% assign read_time = page.content | writing_read_time %}
+<div class="tg-telemetry-strip tg-telemetry-strip--compact">
+  {% if section_count > 0 %}
+  <div>
+    <div class="tg-telemetry-label">Sections</div>
+    <div class="tg-telemetry-val">
+      {{ section_count }} section{% unless section_count == 1 %}s{% endunless %}
+    </div>
+  </div>
+  {% endif %}
+  <div>
+    <div class="tg-telemetry-label">Read Time</div>
+    <div class="tg-telemetry-val">{{ read_time }} min</div>
+  </div>
+  {% if page.date %}
+  <div>
+    <div class="tg-telemetry-label">Updated</div>
+    <time class="tg-telemetry-val" datetime="{{ page.date | date_to_xmlschema }}">
+      {{ page.date | date: "%Y/%m/%d" }}
+    </time>
+  </div>
+  {% endif %}
+</div>

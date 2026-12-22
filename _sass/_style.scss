@@ -10,9 +10,17 @@ $text-muted: #64748b;
 $border-hairline: #e2e8f0;
 
 $accent-teal: #0e7490;
+$accent-teal-deep: #344e74;
 $accent-amber: #d97706;
 $accent-rust: #c2410c;
 $accent-eggplant: #85458E;
+$accent-eggplant-deep: #57385b;
+$accent-grass: #749008;
+$accent-grass-deep: #437538ff;
+$accent-rose: #bf325d;
+$accent-rose-deep: #911134;
+$accent-clay: #a26446;
+$accent-clay-deep: #843b2aff;
 
 $dark-bg-canvas: #0c1117;
 $dark-bg-surface: #111821;
@@ -23,9 +31,17 @@ $dark-text-muted: #94a3b8;
 $dark-border-hairline: #243040;
 
 $dark-accent-teal: #4A9A9F;
+$dark-accent-teal-deep: #2f6166;
 $dark-accent-amber: #f59e0b;
-$dark-accent-rust: #ea580c;
+$dark-accent-rust: #ea580c; 
 $dark-accent-eggplant: #A368AD;
+$dark-accent-eggplant-deep: #6e3f77;
+$dark-accent-grass: #5c9752;
+$dark-accent-grass-deep: #3f6738;
+$dark-accent-rose: #d74d73;
+$dark-accent-rose-deep: #953550;
+$dark-accent-clay: #b26e41;
+$dark-accent-clay-deep: #874a21;
 
 $border-radius: 8px;
 $radius-pill: 6px;
@@ -43,9 +59,17 @@ $page-header-transition-time: 500ms;
   --tg-text-muted: #{$text-muted};
   --tg-border: #{$border-hairline};
   --tg-accent-teal: #{$accent-teal};
+  --tg-accent-teal-deep: #{$accent-teal-deep};
   --tg-accent-amber: #{$accent-amber};
   --tg-accent-rust: #{$accent-rust};
   --tg-accent-eggplant: #{$accent-eggplant};
+  --tg-accent-eggplant-deep: #{$accent-eggplant-deep};
+  --tg-accent-grass: #{$accent-grass};
+  --tg-accent-grass-deep: #{$accent-grass-deep};
+  --tg-accent-rose: #{$accent-rose};
+  --tg-accent-rose-deep: #{$accent-rose-deep};
+  --tg-accent-clay: #{$accent-clay};
+  --tg-accent-clay-deep: #{$accent-clay-deep};
   --tg-code-bg: var(--tg-bg-subtle);
   // For direct theme access when using outside of toggle, like in a light & dark tab panel
   --tg-bg-canvas-light: #{$bg-canvas};
@@ -64,13 +88,29 @@ $page-header-transition-time: 500ms;
   --tg-border-light: #{$border-hairline};
   --tg-border-dark: #{$dark-border-hairline};
   --tg-accent-teal-light: #{$accent-teal};
+  --tg-accent-teal-deep-light: #{$accent-teal-deep};
   --tg-accent-teal-dark: #{$dark-accent-teal};
+  --tg-accent-teal-deep-dark: #{$dark-accent-teal-deep};
   --tg-accent-amber-light: #{$accent-amber};
   --tg-accent-amber-dark: #{$dark-accent-amber};
   --tg-accent-rust-light: #{$accent-rust};
   --tg-accent-rust-dark: #{$dark-accent-rust};
   --tg-accent-eggplant-light: #{$accent-eggplant};
+  --tg-accent-eggplant-deep-light: #{$accent-eggplant-deep};
   --tg-accent-eggplant-dark: #{$dark-accent-eggplant};
+  --tg-accent-eggplant-deep-dark: #{$dark-accent-eggplant-deep};
+  --tg-accent-grass-light: #{$accent-grass};
+  --tg-accent-grass-deep-light: #{$accent-grass-deep};
+  --tg-accent-grass-dark: #{$dark-accent-grass};
+  --tg-accent-grass-deep-dark: #{$dark-accent-grass-deep};
+  --tg-accent-rose-light: #{$accent-rose};
+  --tg-accent-rose-deep-light: #{$accent-rose-deep};
+  --tg-accent-rose-dark: #{$dark-accent-rose};
+  --tg-accent-rose-deep-dark: #{$dark-accent-rose-deep};
+  --tg-accent-clay-light: #{$accent-clay};
+  --tg-accent-clay-deep-light: #{$accent-clay-deep};
+  --tg-accent-clay-dark: #{$dark-accent-clay};
+  --tg-accent-clay-deep-dark: #{$dark-accent-clay-deep};
 }
 
 [data-theme="dark"] {
@@ -82,10 +122,18 @@ $page-header-transition-time: 500ms;
   --tg-text-muted: #{$dark-text-muted};
   --tg-border: #{$dark-border-hairline};
   --tg-accent-teal: #{$dark-accent-teal};
+  --tg-accent-teal-deep: #{$dark-accent-teal-deep};
   --tg-accent-amber: #{$dark-accent-amber};
   --tg-accent-rust: #{$dark-accent-rust};
   --tg-accent-eggplant: #{$dark-accent-eggplant};
-    --tg-code-bg: var(--tg-bg-subtle);
+  --tg-accent-eggplant-deep: #{$dark-accent-eggplant-deep};
+  --tg-accent-grass: #{$dark-accent-grass};
+  --tg-accent-grass-deep: #{$dark-accent-grass-deep};
+  --tg-accent-rose: #{$dark-accent-rose};
+  --tg-accent-rose-deep: #{$dark-accent-rose-deep};
+  --tg-accent-clay: #{$dark-accent-clay};
+  --tg-accent-clay-deep: #{$dark-accent-clay-deep};
+  --tg-code-bg: var(--tg-bg-subtle);
 }
 
 *,
@@ -366,7 +414,7 @@ a {
 
 .tg-page-header-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  grid-template-columns: minmax(0, 1fr) fit-content(65%);
   gap: 24px;
   align-items: center;
 }
@@ -415,6 +463,16 @@ a {
   width: 100%;
 }
 
+.tg-page-header-context .tg-telemetry-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.tg-page-header-context .tg-telemetry-strip > div:has(.tg-ratio-grid) {
+  min-width: 6rem;
+}
+
 .tg-page-header-card.is-compact {
   width: 100vw;
   margin-left: calc(50% - 50vw);
@@ -423,10 +481,6 @@ a {
   border-radius: 0 0 $border-radius $border-radius;
   padding: 9px 14px;
   box-shadow: 0 8px 20px rgb(15 23 42 / 0.1);
-
-  .tg-page-header-layout:not(.tg-page-header-layout--no-context) {
-    grid-template-columns: minmax(8rem, 0.65fr) minmax(0, 2.35fr);
-  }
 
   .tg-page-header-title {
     overflow: hidden;
@@ -444,6 +498,7 @@ a {
 
   .tg-telemetry-strip {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 16px;
     overflow-x: auto;
@@ -456,7 +511,7 @@ a {
 
   .tg-telemetry-strip > div {
     display: flex;
-    flex: 1 0 auto;
+    flex: 0 0 auto;
     align-items: center;
     gap: 7px;
     min-width: max-content;
@@ -725,6 +780,10 @@ a {
   color: var(--tg-text-primary);
 }
 
+time.tg-telemetry-val {
+  margin: 0;
+}
+
 .tg-glass-value {
   display: flex;
   align-items: center;
@@ -852,6 +911,38 @@ a {
 
 .tg-ratio-unit--3 {
   --ratio-accent: var(--tg-accent-eggplant);
+}
+
+.tg-ratio-unit--4 {
+  --ratio-accent: var(--tg-accent-grass);
+}
+
+.tg-ratio-unit--5 {
+  --ratio-accent: var(--tg-accent-rose);
+}
+
+.tg-ratio-unit--6 {
+  --ratio-accent: var(--tg-accent-clay);
+}
+
+.tg-ratio-unit--7 {
+  --ratio-accent: var(--tg-accent-teal-deep);
+}
+
+.tg-ratio-unit--8 {
+  --ratio-accent: var(--tg-accent-eggplant-deep);
+}
+
+.tg-ratio-unit--9 {
+  --ratio-accent: var(--tg-accent-grass-deep);
+}
+
+.tg-ratio-unit--10 {
+  --ratio-accent: var(--tg-accent-rose-deep);
+}
+
+.tg-ratio-unit--11 {
+  --ratio-accent: var(--tg-accent-clay-deep);
 }
 
 .tg-telemetry-strip--compact {

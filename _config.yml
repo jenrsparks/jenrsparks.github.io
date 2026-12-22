@@ -77,3 +77,4 @@ defaults:
     values:
       layout: "page"
       category: Writing
+      context_include: context/writing.html
