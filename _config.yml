@@ -61,8 +61,17 @@ defaults:
       path: "_notes/cocktails/**/*.md"
     values:
       layout: "page"
+      permalink: "/cocktails/:slug"
       category: Cocktails
       context_include: context/cocktails.html
+  - scope:
+      path: "_notes/observability/**/*.md"
+    values:
+      permalink: "/observability/:slug"
+  - scope:
+      path: "_notes/programming/**/*.md"
+    values:
+      permalink: "/programming/:slug"
   # Set up types for photos to be able to display as groups
   - scope:
       path: "assets/images/photography/digital-*"
@@ -76,5 +85,6 @@ defaults:
       path: "_notes/writing/**/*.md"
     values:
       layout: "page"
+      permalink: "/writing/:slug"
       category: Writing
       context_include: context/writing.html

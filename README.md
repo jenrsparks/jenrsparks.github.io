@@ -23,6 +23,10 @@ This is my own version of a digital garden, forked from the [digital-garden-jeky
 
 Open the repository in its devcontainer. It installs the Ruby and Node versions used by CI, then runs `bundle install` and `npm ci`.
 
+Note URLs use their folder and slug (for example, `/writing/dual-theme`). Add a
+matching permalink default in `_config.yml` when introducing a new notes folder.
+Restart Jekyll after changing `_config.yml`.
+
 To run the build locally:
 
 ```sh
