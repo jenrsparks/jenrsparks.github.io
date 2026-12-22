@@ -1,5 +1,6 @@
 ---
 title: Flip
+subtitle: A Core Template
 source:
 placeholder: true
 ---

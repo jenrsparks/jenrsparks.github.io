@@ -1,5 +1,6 @@
 ---
 title: Daiquiri
+subtitle: A Core Template
 source: Death & Co
 ratio_components:
   - name: White rum

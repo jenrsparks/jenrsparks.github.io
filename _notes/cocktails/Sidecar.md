@@ -1,5 +1,6 @@
 ---
 title: Sidecar
+subtitle: A Core Template
 source:
 ---
 

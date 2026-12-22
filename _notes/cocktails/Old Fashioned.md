@@ -1,5 +1,6 @@
 ---
 title: Old Fashioned
+subtitle: A Core Template
 source:
 placeholder: true
 ---

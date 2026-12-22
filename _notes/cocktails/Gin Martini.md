@@ -1,5 +1,6 @@
 ---
 title: Gin Martini
+subtitle: A Core Template
 source: pending
 placeholder: true
 ---

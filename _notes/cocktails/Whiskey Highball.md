@@ -1,5 +1,6 @@
 ---
 title: Whiskey Highball
+subtitle: A Core Template
 source:
 ---
 
