@@ -3,13 +3,10 @@
 title: Splunk REST Calls in Search
 categories: [splunk]
 kind: Field Note
-date: 2019-06-30 12:00:00
-excerpt_separator: <!--more-->
+date: 2019-06-30
 ---
 
 The Splunk REST API is a powerful thing. You can even call it in your searches using `| rest [path]` and get back Splunk data. But what if you want to get dynamic details back, or call several endpoints, without knowing the exact URIs? Turns out, there's a *very* awesome way to do this.
-
-<!--more-->
 
 Let's say we want to get all the alerts fired on record. `/servicesNS/alerts/fired_alerts` can provide a list of the alerts that have had events, but not the details of those events, such as times or the actions associated with the alert. So starting out with the `fired_alerts` endpoint, we'll use the following to get all alerts that belong to someone with 'sparks' in their username:
 

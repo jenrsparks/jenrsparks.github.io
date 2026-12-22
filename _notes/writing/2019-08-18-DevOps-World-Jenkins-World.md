@@ -4,12 +4,9 @@ title: DevOps World | Jenkins World 2019
 categories: [ci/cd]
 kind: Field Note
 date: 2019-08-18 13:48:00
-excerpt_separator: <!--more-->
 ---
 
 This week, I had the fortunate opportunity to attend DevOps World / Jenkins World. Cloudbees, the "headline sponsor," shaped the event with a couple of interesting announcements, and several technologies dominated the sessions Tuesday through Thursday.
-
-<!--more-->
 
 First and foremost: [Kubernetes](https://kubernetes.io/) is leading the game, and is now considered the de facto winner of the container wars (at least to date). For those folks who haven't made the move yet, this is step zero. Without it, one is not going to get so many of the gains that come from the rest of the tools, and ultimately is trailing too far behind to be considered relavent. This is one of those cases where it's time to catch up or become obsolete.
 

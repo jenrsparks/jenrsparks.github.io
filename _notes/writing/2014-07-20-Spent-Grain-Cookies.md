@@ -15,6 +15,6 @@ Success! Now to just make the cookies - this was going deceivingly easy. And did
 
 Once the cookies were all properly aligned on the sheets (and it took two rounds in the oven), I grabbed a fork to do the cross-hatch on the tops. Unfortunately, my silverware is real silver, and has tiny prongs, so I didn't get the gorgeous results like Brooklyn Brew Shop did, but that didn't make them taste any less good.
 
-![Cookies, Pre-Baked]({ % link assets/images/writing/2014-07-28-cookies-prebaked.jpg %})
+![Cookies, Pre-Baked]({% link assets/images/writing/2014-07-28-cookies-prebaked.jpg %})
 
 Unfortunately I haven't gotten any good photos of the finished product, as they came out of the oven just as it was time to head to bed, and the next few days I was knocked out by my latest case of Strep Throat. Fortunately I'm now on the up-turn, but not enough so that I want to risk infecting the batch. Once I'm a few days further past, I'll try to get a photo - assuming they aren't all gone.
