@@ -3,6 +3,7 @@ title: Dual-Themed Layout with a Cohesive Illustration Collection
 published: true
 date: 2026-12-2
 category: Writing
+kind: Project
 toc: true
 skip_graph: true
 # color definitions for card displays below
@@ -92,13 +93,13 @@ There were a few important requirements:
 
 <!-- Build each section of color cards-->
 {% capture layout_content %}
-  <img src="assets/images/writing/layout-2-column-light.svg" />
+  <img src="{% link assets/images/writing/layout-2-column-light.svg %}" />
 |||
-  <img src="assets/images/writing/layout-2-column-dark.svg" />
+  <img src="{% link assets/images/writing/layout-2-column-dark.svg %}" />
 |||
-  <img src="assets/images/writing/layout-1-column-light.svg" />
+  <img src="{% link assets/images/writing/layout-1-column-light.svg %}" />
 |||
-  <img src="assets/images/writing/layout-1-column-dark.svg" />
+  <img src="{% link assets/images/writing/layout-1-column-dark.svg %}" />
 {% endcapture %}
 <!-- Render captured per-tab content -->
 {% include tabpanel.html 
@@ -216,12 +217,12 @@ Within the cocktails section and the crafts section, I created a set of icons to
 
 <!-- Build each section of color cards-->
 {% capture icon_content %}
-  <div><img src="assets/images/writing/cocktail-glassware-icons.png" /></div>
+  <div><img src="{% link assets/images/writing/cocktail-glassware-icons.png %}" /></div>
   <div><sub><i>A big shout-out to <a href="https://drinksworld.com/types-of-cocktail-glasses/">drinksworld.com</a> for their incredible inventory & profiles of glassware, as well as inspiring the imagery used here.</i></sub></div>
 |||
-  <img src="assets/images/writing/cocktail-equipment-icons.png" />
+  <img src="{% link assets/images/writing/cocktail-equipment-icons.png %}" />
 |||
-  <img src="assets/images/writing/crafts-and-hobbies-icons.png" />
+  <img src="{% link assets/images/writing/crafts-and-hobbies-icons.png %}" />
 {% endcapture %}
 <!-- Render captured per-tab content -->
 {% include tabpanel.html 

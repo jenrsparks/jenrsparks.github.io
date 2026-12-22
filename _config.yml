@@ -72,6 +72,15 @@ defaults:
       path: "_notes/programming/**/*.md"
     values:
       permalink: "/programming/:slug"
+  - scope:
+      path: "_notes/writing/**/*.md"
+    values:
+      layout: "page"
+      permalink: "/writing/:slug"
+      category: Writing
+      toc: true
+      skip_graph: true
+      context_include: context/writing.html
   # Set up types for photos to be able to display as groups
   - scope:
       path: "assets/images/photography/digital-*"
@@ -81,10 +90,3 @@ defaults:
       path: "assets/images/photography/film-*"
     values:
       photo_type: "film"
-  - scope:
-      path: "_notes/writing/**/*.md"
-    values:
-      layout: "page"
-      permalink: "/writing/:slug"
-      category: Writing
-      context_include: context/writing.html

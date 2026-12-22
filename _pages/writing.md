@@ -6,7 +6,7 @@ category: Writing
 layout: single_column
 navigation_include: true
 published: true
-subtitle: Notes on technology, people, and the things we make.
+subtitle: Essays, field notes, and experiments across the systems we build and the worlds we live in.
 ---
 
 {% assign writing_notes = site.notes
@@ -15,27 +15,28 @@ subtitle: Notes on technology, people, and the things we make.
   | sort: "date"
   | reverse %}
 <div class="writing-index">
-  <p class="writing-index__intro">
-    Essays, field notes, and experiments across the systems we build and the worlds we live in.
-  </p>
-
   {% if writing_notes.size > 0 %}
+  <!-- <p class="writing-index__intro"> -->
+    <!-- {{ writing_notes | size }} notes -->
+  <!-- </p> -->
     <section class="writing-list" aria-label="Writing notes">
       {% for note in writing_notes %}
         {% assign summary_source = note.summary | default: note.description | default: note.content %}
         {% assign summary = summary_source
-          | remove_first: "// Generated Draft //"
           | markdownify
           | strip_html
           | normalize_whitespace
           | truncatewords: 32 %}
         <article class="writing-item">
-          {% if note.kind %}
-            <p class="writing-item__kind">{{ note.kind }}</p>
-          {% elsif note.date %}
-            <time class="writing-item__kind" datetime="{{ note.date | date_to_xmlschema }}">
-              {{ note.date | date: "%b %-d, %Y" }}
-            </time>
+          {% if note.kind or note.date %}
+            <p class="writing-item__meta">
+              {% if note.kind %}{{ note.kind }}{% else %}Uncategorized{% endif %}
+            {% if note.date %}
+              <time class="writing-item__date" datetime="{{ note.date | date_to_xmlschema }}">
+                {{ note.date | date: "%b %-d, %Y" }}
+              </time>
+            {% endif %}
+            </p>
           {% endif %}
           <div class="writing-item__content">
             <div class="writing-item__heading">

@@ -652,6 +652,7 @@ a {
   margin: 0 0 0.6rem;
   color: var(--tg-text-secondary);
   font-size: 1.02rem;
+  text-align: center;
 }
 
 .writing-index__note {
@@ -660,9 +661,9 @@ a {
   font-size: 0.78rem;
 }
 
-.writing-list {
-  border-top: 1px solid var(--tg-border);
-}
+// .writing-list {
+  // border-top: 1px solid var(--tg-border);
+// }
 
 .writing-item {
   display: grid;
@@ -672,13 +673,26 @@ a {
   border-bottom: 1px solid var(--tg-border);
 }
 
-.writing-item__kind {
+.writing-item:last-of-type {
+  border-bottom: none;
+}
+
+.writing-item__meta {
   margin: 0.2rem 0 0;
   color: var(--tg-text-muted);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.045em;
   text-transform: uppercase;
+}
+
+.writing-item__date {
+  margin: 0 0 0;
+    color: var(--tg-text-muted);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 .writing-item__heading {

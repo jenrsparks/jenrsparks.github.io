@@ -2,6 +2,7 @@
 title: Wrong Signals => Wrong Outcomes
 published: false
 date: 2026-12-01
+kind: Essay
 category: Writing
 ---
 
