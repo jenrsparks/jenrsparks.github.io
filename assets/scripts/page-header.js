@@ -41,10 +41,10 @@
         }
 
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const stripParts = Array.from(header.querySelectorAll(
-            ".tg-telemetry-strip > div > *"
+        const animatedElements = Array.from(header.querySelectorAll(
+            ".tg-telemetry-strip > div > *, .tg-page-header-subtitle--context"
         ));
-        const previousPositions = stripParts.map(function (element) {
+        const previousPositions = animatedElements.map(function (element) {
             return [element, element.getBoundingClientRect()];
         });
 

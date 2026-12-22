@@ -5,14 +5,15 @@
 {% endcapture %}
 {% assign page_context = rendered_page_context | strip %}
 {% endif %}
+{% assign header_subtitle = page.subtitle | default: "" | strip %}
 
 <div class="tg-page-header-sentinel" data-page-header-sentinel aria-hidden="true"></div>
 <section class="tg-page-header-card" data-page-header>
-  <div class="tg-page-header-layout{% if page_context == "" %} tg-page-header-layout--no-context{% endif %}">
+  <div class="tg-page-header-layout{% if page_context == "" %} tg-page-header-layout--no-context{% if header_subtitle != "" %} tg-page-header-layout--subtitle-context{% endif %}{% endif %}">
     <div class="tg-page-header-copy">
       <h1 class="tg-page-header-title">{{ page.title }}</h1>
-      {% if page.subtitle %}
-      <p class="tg-page-header-subtitle">{{ page.subtitle }}</p>
+      {% if header_subtitle != "" %}
+      <p class="tg-page-header-subtitle{% if page_context == "" %} tg-page-header-subtitle--context{% endif %}">{{ header_subtitle }}</p>
       {% endif %}
       {% if include.show_updated and page.last_modified_at and page.type != 'pages' %}
       <time class="tg-page-header-updated" datetime="{{ page.last_modified_at | date_to_xmlschema }}">

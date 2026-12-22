@@ -496,6 +496,32 @@ a {
     opacity: 0;
   }
 
+  .tg-page-header-layout--subtitle-context .tg-page-header-copy {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .tg-page-header-layout--subtitle-context .tg-page-header-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 35%;
+  }
+
+  .tg-page-header-subtitle--context {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-height: 2rem;
+    margin: 0;
+    opacity: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tg-page-header-layout--subtitle-context .tg-page-header-updated {
+    display: none;
+  }
+
   .tg-telemetry-strip {
     display: flex;
     flex-wrap: nowrap;
