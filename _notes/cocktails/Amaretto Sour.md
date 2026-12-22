@@ -25,7 +25,7 @@ If you have a group, or just want to prep to have some on hand, this will make 6
 - 12 oz Lazzaroni amaretto
 - 6 oz fresh lemon juice
 - 1 1/2 oz simple syrup (page 45) 
-- 6 dashs Angostura bitters 
+- 6 dashes Angostura bitters 
 
 ## Instructions
 1. Shake all the ingredients with ice.
