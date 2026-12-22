@@ -1,8 +1,23 @@
 {% assign value = include.source[include.field.key] %}
 {% assign has_value = false %}
-{% if include.field.type == "ratio" or include.field.type == "icon-list" %}
+{% if include.field.type == "ratio" or include.field.type == "icon-list" or include.field.type == "sum" %}
   {% if value and value.size > 0 %}
-    {% assign has_value = true %}
+    {% if include.field.type == "sum" %}
+      {% assign sum_total = 0.0 %}
+      {% assign found_sum_value = false %}
+      {% for component in value %}
+        {% assign component_value = component[include.field.sum_key] %}
+        {% if component_value %}
+          {% assign found_sum_value = true %}
+          {% assign sum_total = sum_total | plus: component_value %}
+        {% endif %}
+      {% endfor %}
+      {% if found_sum_value and sum_total > 0 %}
+        {% assign has_value = true %}
+      {% endif %}
+    {% else %}
+      {% assign has_value = true %}
+    {% endif %}
   {% endif %}
 {% elsif value and value != empty %}
   {% assign has_value = true %}
@@ -12,6 +27,8 @@
 <div>
   <div class="tg-telemetry-label">{{ include.field.label }}</div>
   {% case include.field.type %}
+    {% when "sum" %}
+      <div class="tg-telemetry-val">{{ sum_total }}{% if include.field.unit %} {{ include.field.unit }}{% endif %}</div>
     {% when "ratio" %}
       {% capture ratio_description -%}
       {%- for component in value -%}

@@ -12,7 +12,6 @@ ratio_components:
   - name: Simple syrup
     volume: 0.75
     parts: 3
-volume: 3.75
 glass: coupe
 equipment:
   - shaker

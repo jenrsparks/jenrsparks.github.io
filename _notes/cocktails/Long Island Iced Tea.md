@@ -1,7 +1,6 @@
 ---
 title: Long Island Iced Tea
 source: Original
-volume: 8 oz
 method: stirred
 difficulty: easy
 glass: highball

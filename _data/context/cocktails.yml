@@ -23,9 +23,11 @@ fields:
   - key: method
     label: Method
     type: text
-  - key: volume
+  - key: ratio_components
     label: Volume
-    type: text
+    type: sum
+    sum_key: volume
+    unit: oz
   - key: ratio_components
     label: Ratio
     type: ratio
