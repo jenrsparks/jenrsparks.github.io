@@ -18,12 +18,15 @@
       {{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}{% unless forloop.last %}; {% endunless %}
       {%- endfor -%}
       {%- endcapture %}
+      {% assign ratio_total = 0.0 %}
+      {% for component in value %}
+        {% assign ratio_total = ratio_total | plus: component.parts %}
+      {% endfor %}
       <div class="tg-ratio-grid" role="img" aria-label="Ratio components: {{ ratio_description | strip | escape }}">
         {% for component in value %}
         {% assign component_color = forloop.index0 | modulo: 12 %}
-        {% for unit in (1..component.parts) %}
-        <span class="tg-ratio-unit tg-ratio-unit--{{ component_color }}{% if forloop.first %} tg-ratio-unit--start{% endif %}{% if forloop.last %} tg-ratio-unit--end{% endif %}" title="{{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}" aria-hidden="true"></span>
-        {% endfor %}
+        {% assign component_percentage = component.parts | times: 100.0 | divided_by: ratio_total %}
+        <span class="tg-ratio-unit tg-ratio-unit--{{ component_color }}" style="flex-basis: {{ component_percentage }}%;" title="{{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}" aria-hidden="true"></span>
         {% endfor %}
       </div>
     {% when "icon" %}

@@ -860,41 +860,22 @@ time.tg-telemetry-val {
 }
 
 .tg-ratio-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  column-gap: 0;
-  row-gap: 0.2rem;
+  display: flex;
+  width: 100%;
+  flex-wrap: nowrap;
+  overflow: hidden;
   margin-top: 0.5rem;
+  border-radius: 2px;
 }
 
 .tg-ratio-unit {
   display: block;
+  flex: 0 0 auto;
   min-width: 0;
   min-height: 0.5rem;
   border: 0;
   border-radius: 0;
   background: color-mix(in srgb, var(--ratio-accent) 100%, var(--tg-bg-surface));
-}
-
-.tg-ratio-unit--start {
-  border-left: 3px solid var(--tg-bg-surface);
-  // border-radius: 0px;
-  // border-bottom-left-radius: 2px;
-}
-
-.tg-ratio-unit--end {
-  // border-radius: 2px;
-  // border-bottom-right-radius: 2px;
-}
-
-.tg-ratio-unit:nth-child(5n + 1) {
-  // border-radius: 2px;
-  // border-bottom-left-radius: 2px;
-}
-
-.tg-ratio-unit:nth-child(5n) {
-  border-radius: 2px;
-  // border-bottom-right-radius: 2px;
 }
 
 .tg-ratio-unit--0 {
