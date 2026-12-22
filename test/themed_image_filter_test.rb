@@ -99,7 +99,7 @@ class ThemedImageFilterTest < Minitest::Test
     assert status.success?, output
 
     home = File.read(File.join(destination, "index.html"))
-    daiquiri = File.read(File.join(destination, "daiquiri.html"))
+    daiquiri = File.read(File.join(destination, "cocktails/daiquiri.html"))
 
     assert_includes home, 'src="/assets/images/category-previews/cocktails-dark.jpeg"'
     assert_includes daiquiri, 'src="/assets/images/cocktails/glasses/coupe-dark.png"'
