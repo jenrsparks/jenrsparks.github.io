@@ -213,8 +213,19 @@ ratio_components:
     parts: 3
 ```
 
-This example calculates `2 + 1 + 0.75` and displays `3.75 oz`. Do not add a
+This example calculates `2 + 1 + 0.75` and displays `3¾ oz`. Do not add a
 separate front-matter `volume` field for contexts using this renderer.
+
+Calculated sums are formatted without unnecessary trailing decimals. Whole
+numbers display as whole numbers (`8` instead of `8.0`), and eighth-based
+fractions use Unicode fraction glyphs:
+
+| Calculated value | Display |
+| --- | --- |
+| `8.0` | `8` |
+| `0.5` | `½` |
+| `0.75` | `¾` |
+| `1.125` | `1⅛` |
 
 ## Adding telemetry to another context
 

@@ -28,7 +28,7 @@
   <div class="tg-telemetry-label">{{ include.field.label }}</div>
   {% case include.field.type %}
     {% when "sum" %}
-      <div class="tg-telemetry-val">{{ sum_total }}{% if include.field.unit %} {{ include.field.unit }}{% endif %}</div>
+      <div class="tg-telemetry-val">{{ sum_total | format_volume }}{% if include.field.unit %} {{ include.field.unit }}{% endif %}</div>
     {% when "ratio" %}
       {% capture ratio_description -%}
       {%- for component in value -%}
