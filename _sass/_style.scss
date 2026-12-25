@@ -965,7 +965,7 @@ time.tg-telemetry-val {
 .tg-cocktail-ingredient-amount {
  align-self: stretch;
  display: flex;
- align-items: baseline;
+ align-items: center;
  justify-content: flex-start;
  padding-right: 0;
  font-size: 0.9rem;
@@ -992,7 +992,7 @@ time.tg-telemetry-val {
 }
 
 .tg-cocktail-ingredient--garnish * {
-  color: var(--tg-text-muted);
+  color: var(--tg-text-secondary);
 }
 
 @media (max-width: 600px) {
