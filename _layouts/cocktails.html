@@ -4,6 +4,7 @@ layout: page
 
 <!-- Adds `base_recipe` for use -->
 {% include cocktails/base-recipe.html source=page %}
+
 {% assign equipment_icon_path = '/assets/images/cocktails/equipment/' %}
 
 <section class="tg-cocktail-ingredients" aria-labelledby="ingredients-heading">
@@ -20,6 +21,17 @@ layout: page
   {% endfor %}
   </dl>
 </section>
+
+{% if page.parent %}
+{% assign parent_note = site.notes | where: "title", page.parent | first %}
+<p><strong>Parent:</strong>
+  {% if parent_note %}
+  <a class="internal-link" href="{{ parent_note.url | relative_url }}">{{ parent_note.title }}</a>
+  {% else %}
+  {{ page.parent }}
+  {% endif %}
+</p>
+{% endif %}
 
 <h2>Equipment Needed</h2>
 <ul>

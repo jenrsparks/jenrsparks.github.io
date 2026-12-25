@@ -1,11 +1,10 @@
-<!-- Adds `base_recipe` for use -->
 {% include cocktails/base-recipe.html source=page %}
 
 {% capture rendered_fields %}
 {% for field in site.data.context.cocktails.fields %}
   {% assign field_source = page %}
-  {% if field.key == "ingredients" and base_recipe.ingredients %}
-    {% assign field_source = base_recipe.ingredients %}
+  {% if field.key == "ingredients" and base_recipe %}
+    {% assign field_source = base_recipe %}
   {% endif %}
   {% include context/telemetry-field.html source=field_source field=field %}
 {% endfor %}

@@ -2,7 +2,7 @@
 title: Cosmopolitan
 layout: cocktails
 source: Cocktail Codex
-parent: [[Sidecar]]
+parent: Sidecar
 difficulty: easy
 glass: coupe
 equipment:

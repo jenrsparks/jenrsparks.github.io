@@ -3,7 +3,7 @@ title: Daiquiri
 subtitle: A Core Template
 layout: cocktails
 source: Death & Co
-parent: [[Core Template]]
+parent: Core Template
 volume_units: oz
 recipes:
   - name: Base Recipe
