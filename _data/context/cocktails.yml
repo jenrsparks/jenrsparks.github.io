@@ -19,13 +19,6 @@ fields:
     icon_directory: /assets/images/cocktails/glasses/
     show_value: true
     value_class: tg-glass-value
-  - key: equipment
-    label: Equipment
-    type: icon-list
-    icon_directory: /assets/images/cocktails/equipment/
-    icon_class: tg-equipment-icon
-    list_class: tg-equipment-icons
-    sort: true
   - key: method
     label: Method
     type: text

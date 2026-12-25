@@ -7,7 +7,6 @@ layout: page
 <!-- Adds `base_recipe` for use -->
 {% include cocktails/base-recipe.html source=page %}
 
-{% assign equipment_icon_path = '/assets/images/cocktails/equipment/' %}
 {% assign labels = "" %}
 <!-- Build each section of color cards-->
 {% capture tabs_content %}
@@ -28,12 +27,16 @@ layout: page
     </div>
     <dl class="tg-cocktail-ingredient-list">
     {% for ingredient in recipe.ingredients %}
+      {% assign ingredient_color = forloop.index0 | modulo: 12 %}
       <div class="tg-cocktail-ingredient">
         <dt class="tg-cocktail-ingredient-amount">
           <span class="tg-cocktail-ingredient-volume">{{ ingredient.volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %}</span>
           <span class="tg-cocktail-ingredient-parts">{{ ingredient.parts }} pt{% unless ingredient.parts == 1 %}s{% endunless %}</span>
         </dt>
-        <dd class="tg-cocktail-ingredient-name">{{ ingredient.name }}</dd>
+        <dd class="tg-cocktail-ingredient-name">
+          <span class="tg-cocktail-ingredient-marker tg-ratio-unit--{{ ingredient_color }}" aria-hidden="true"></span>
+          <span>{{ ingredient.name }}</span>
+        </dd>
       </div>
     {% endfor %}
     {% if base_recipe.garnish %}
@@ -42,7 +45,10 @@ layout: page
           <span class="tg-cocktail-ingredient-volume">Garnish</span>
           <span class="tg-cocktail-ingredient-parts">-</span>
         </dt>
-        <dd class="tg-cocktail-ingredient-name">{{ base_recipe.garnish }}</dd>
+        <dd class="tg-cocktail-ingredient-name">
+          <span class="tg-cocktail-ingredient-marker tg-cocktail-ingredient-marker--garnish" aria-hidden="true"></span>
+          <span>{{ base_recipe.garnish }}</span>
+        </dd>
       </div>
     {% endif %}
     </dl>
@@ -51,24 +57,19 @@ layout: page
     </div>
   </section>
 
-  <section class="tg-cocktail-equipment">
-    <h2>Equipment Needed</h2>
-    <ul>
-      {% for tool in page.equipment %}
-      <li>
-        <span class="tg-equipment-item">
-          {% assign light_icon = tool | themed_image_path: equipment_icon_path, "light" %} <img
-            class="tg-context-icon tg-context-icon--light{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}"
-            src="{{ light_icon | relative_url }}" alt="{{ tool | escape }}" title="{{ tool | escape }}">
-          {% assign dark_icon = tool | themed_image_path: equipment_icon_path, "dark" %} <img
-            class="tg-context-icon tg-context-icon--dark{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}"
-            src="{{ dark_icon | relative_url }}" alt="{{ tool | escape }}" title="{{ tool | escape }}">
-          <span class="tg-equipment-name">{{ tool }}</span>
-        </span>
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
+  {% if recipe.instructions %}
+    <section class="tg-cocktail-preparation" aria-labelledby="preparation-heading-{{recipe.name}}">
+      <h2 id="preparation-heading-{{recipe.name}}">Preparation</h2>
+      <ol class="tg-cocktail-preparation-list">
+        {% for instruction in recipe.instructions %}
+          <li class="tg-cocktail-preparation-step">
+            <span class="tg-cocktail-preparation-number">{{ forloop.index }}</span>
+            <span class="tg-cocktail-preparation-text">{{ instruction }}</span>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
   {%- assign labels = labels | append: recipe.name -%}
   {% if forloop.last %}
     <!-- last item -->

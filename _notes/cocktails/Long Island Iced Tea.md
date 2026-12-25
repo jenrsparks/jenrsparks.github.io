@@ -46,10 +46,10 @@ recipes:
         parts: 8
         volume: 4
     instructions:
-      1. Fill your glass or pitcher halfway with ice.
-      2. Pour all liquors, juices, and simple syrup over the ice.
-      3. Stir.
-      4. Add the cola.
+      - Fill your glass or pitcher halfway with ice.
+      - Pour all liquors, juices, and simple syrup over the ice.
+      - Stir.
+      - Add the cola.
 ---
 
 _The premise of a long island iced tea is equal parts hard liquor, cola, sweetener, and acid to cut. I'm sure this started with a recipe somewhere, but it rapidly evolved into our family favorite that fits perfectly in our glass pitcher. We typically make this to share with a group, though I've certainly been known to make myself a single when it's calling._

@@ -36,9 +36,9 @@ recipes:
         volume: 2
         parts: 8
     instructions:
-      1. Shake all the ingredients with ice.
-      2. Double strain into a chilled coupe.
-      3. Garnish with the lime wheel.
+      - Shake all the ingredients with ice.
+      - Double strain into a chilled coupe.
+      - Garnish with the lime wheel.
   - name: Blood Orange Cosmopolitan
     servings:
       - name: single

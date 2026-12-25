@@ -957,7 +957,7 @@ time.tg-telemetry-val {
   }
 }
 
-.tg-cocktail-equipment h2,
+.tg-cocktail-preparation h2,
 .tg-cocktail-ingredients h2 {
   margin: 0 0 0.75rem;
   font-size: 0.9rem;
@@ -1014,17 +1014,81 @@ time.tg-telemetry-val {
 .tg-cocktail-ingredient-name {
  margin: 0;
  padding-left: var(--tg-ingredient-name-padding);
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
  font-size: 0.9rem;
  font-weight: 500;
  color: var(--tg-text-primary);
+}
+
+.tg-cocktail-ingredient-marker {
+  display: block;
+  flex: 0 0 auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--ratio-accent);
+}
+
+.tg-cocktail-ingredient-marker--garnish {
+  background: transparent;
+  border: 1px solid var(--tg-text-secondary);
 }
 
 .tg-cocktail-ingredient--garnish * {
   color: var(--tg-text-secondary);
 }
 
+.tg-cocktail-preparation {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.25rem;
+  --tg-ingredient-amount-width: 1rem;
+  --tg-ingredient-name-padding: 1.5rem;
+}
+
+.tg-cocktail-preparation-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tg-cocktail-preparation-step {
+  display: grid;
+  grid-template-columns: var(--tg-ingredient-amount-width, 1rem) minmax(0, 1fr);
+  align-items: start;
+  min-height: 1.5rem;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 0.1rem solid color-mix(in srgb, var(--tg-bg-subtle) 75%, transparent);
+}
+
+.tg-cocktail-preparation-number {
+  color: var(--tg-text-muted);
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.tg-cocktail-preparation-text {
+  padding-left: var(--tg-ingredient-name-padding, 1.5rem);
+  color: var(--tg-text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
 @media (max-width: 600px) {
  .tg-cocktail-ingredients {
+   padding: 1rem;
+   --tg-ingredient-amount-width: 6.5rem;
+   --tg-ingredient-name-padding: 1rem;
+ }
+
+ .tg-cocktail-preparation {
    padding: 1rem;
    --tg-ingredient-amount-width: 6.5rem;
    --tg-ingredient-name-padding: 1rem;

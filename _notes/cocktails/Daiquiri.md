@@ -22,9 +22,9 @@ recipes:
         volume: 0.75
         parts: 3
     instructions:
-      1. Shake ingredients with ice.
-      2. Strain into coup glass.
-      3. Garnish with lime wedge.
+      - Shake ingredients with ice.
+      - Strain into coup glass.
+      - Garnish with lime wedge.
 glass: coupe
 equipment:
   - shaker
