@@ -2,6 +2,7 @@
 title: Cosmopolitan
 layout: cocktails
 source: Cocktail Codex
+source_url: https://cocktailcodex.com
 parent: Sidecar
 difficulty: easy
 glass: coupe

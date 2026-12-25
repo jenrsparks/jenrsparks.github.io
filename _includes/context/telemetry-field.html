@@ -1,4 +1,5 @@
-{% assign value = include.source[include.field.key] %}
+{% assign label_key = include.field.label_key | default: include.field.key %}
+{% assign value = include.source[label_key] %}
 {% assign has_value = false %}
 {% if include.field.type == "ratio" or include.field.type == "icon-list" or include.field.type == "sum" %}
   {% if value and value.size > 0 %}
@@ -83,6 +84,24 @@
       {% else %}
       <div class="tg-difficulty-warning" role="status">Unknown {{ include.field.label | downcase }}: {{ value }}. Use {{ include.field.values | join: ", " }}.</div>
       {% endif %}
+    {% when "link" %}
+      {% assign linked_note = site.notes | where: "title", value | first %}
+      <div class="tg-telemetry-val">
+        {% if linked_note %}
+          <a class="internal-link" href="{{ linked_note.url | relative_url }}">{{ linked_note.title }}</a>
+        {% else %}
+          {{ value }}
+        {% endif %}
+      </div>
+    {% when "external-link" %}
+      {% assign external_url = include.source[include.field.url_key] %}
+      <div class="tg-telemetry-val">
+        {% if external_url %}
+          <a class="external-link" href="{{ external_url | escape }}" target="_blank" rel="noopener noreferrer">{{ value | escape }}</a>
+        {% else %}
+          {{ value | escape }}
+        {% endif %}
+      </div>
     {% else %}
       <div class="tg-telemetry-val">{{ value }}</div>
   {% endcase %}

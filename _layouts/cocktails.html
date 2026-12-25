@@ -87,15 +87,4 @@ tabs=labels
 content=tabs_content
 %}
 
-{% if page.parent %}
-{% assign parent_note = site.notes | where: "title", page.parent | first %}
-<p><strong>Parent:</strong>
-  {% if parent_note %}
-  <a class="internal-link" href="{{ parent_note.url | relative_url }}">{{ parent_note.title }}</a>
-  {% else %}
-  {{ page.parent }}
-  {% endif %}
-</p>
-{% endif %}
-
 {{ content }}

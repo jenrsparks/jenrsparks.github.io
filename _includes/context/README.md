@@ -68,6 +68,8 @@ Each field uses a common structure:
 | `key` | All types | Reads `page[key]` from the source object. |
 | `label` | All types | Label shown above the value. |
 | `type` | All types | Selects the renderer. |
+| `label_key` | `link`, `external-link` | Optional alternate field name for the link text; defaults to `key`. |
+| `url_key` | `external-link` | Field name containing the external URL. |
 | `values` | `scale` | Ordered scale values, from lowest to highest. |
 | `icon_directory` | `icon`, `icon-list` | Directory containing themed images. |
 | `show_value` | `icon` | When true, also displays the raw text value. |

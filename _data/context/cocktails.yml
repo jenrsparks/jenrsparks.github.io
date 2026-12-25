@@ -4,7 +4,8 @@ fields:
     type: link
   - key: source
     label: Source
-    type: text
+    type: external-link
+    url_key: source_url
   - key: difficulty
     label: Difficulty
     type: scale
