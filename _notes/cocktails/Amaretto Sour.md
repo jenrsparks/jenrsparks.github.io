@@ -1,10 +1,30 @@
 ---
 title: Amaretto Sour
+layout: cocktails
 source: Death & Co
+parent: Daiquiri
+volume_units: oz
+recipes:
+  - name: Base
+    garnish: brandied cherry
+    servings:
+      - name: single
+        multiplier: 1
+    ingredients:
+      - name: Amaretto
+        volume: 2
+        parts: 8
+      - name: Fresh lemon juice
+        volume: 1
+        parts: 4
+      - name: Simple syrup (1:1)
+        volume: 0.25
+        parts: 1
+    instructions:
+      - Shake all the ingredients with ice.
+      - Strain into a double old-fashioned glass over 1 large ice cube.
+      - Garnish with the cherry on a cocktail pick.
 ---
-
-- **Parent:** [[Daiquiri]]
-- **Recipe Source:** {{ page.source }}
 
 _Call me a bad parent if you want, but this was our youngest daughter's first cocktail that she learned to really enjoy. It's a keeper. Pro tip: Don't skimp on good citrus._
 

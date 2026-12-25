@@ -1,7 +1,34 @@
 ---
 title: Grand Marnier Margarita
 source: Kitchen Swagger
-source_link: https://kitchenswagger.com/honey-lemon-anejo-margarita-recipe/
+source_link: https://kitchenswagger.com/honey-lemon-anejo-margarita-recipe
+volume_units: oz
+recipes:
+  - name: Base
+    garnish: lemon wheel
+    servings:
+      - name: single
+        multiplier: 1
+    ingredients:
+      - name: "a\u00F1ejo or reposado tequila"
+        parts: 2
+        volume: 2
+      - name: "fresh lemon juice"
+        parts: 0.75
+        volume: 0.75
+      - name: "honey syrup (recipe below)"
+        parts: 0.75
+        volume: 0.75
+      - name: "grand marnier"
+        parts: 0.5
+        volume: 0.5
+    instructions:
+      - "Rub around the rim of your glass with a lemon slice. If you want only a portion of the rim salted, limit the amount of rim coated in juice, as dry parts of the rim won't pick up salt."
+      - "Overturn and twist your glass in your margarita salt to coat it."
+      - "Combine all ingredients in a cocktail shaker, then add a cup of ice and shake vigorously for 10 seconds."
+      - "Pour into the glass with ice (either from the shaker or fresh ice)."
+      - "Garnish with a lemon wheel."
+
 ---
 
 - **Parent:** [[Margarita]]

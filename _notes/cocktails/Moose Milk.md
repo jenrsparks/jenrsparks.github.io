@@ -1,7 +1,36 @@
 ---
 title: Moose Milk
+layout: cocktails
 source: Atlas Obscura
 source_link: https://www.atlasobscura.com/articles/what-is-moose-milk-canadian-holiday-cocktail
+parent: Brandy Alexander
+volume_units: oz
+recipes:
+  - name: Base
+    garnish: Nutmeg or dark chocolate shavings
+    servings:
+      - name: single
+        multiplier: 1
+    ingredients:
+      - name: Cold coffee
+        volume: 2
+        parts: 2
+      - name: Half & half
+        volume: 2
+        parts: 2
+      - name: Good vanilla ice cream
+        volume: 3
+        parts: 3
+      - name: Rum, whiskey, and vodka
+        volume: 0.5
+        parts: 0.5
+      - name: Kahlua
+        volume: 0.25
+        parts: 0.25
+    instructions:
+      - Dump all the ingredients except the garnish into a bowl and whisk maniacally.
+      - Let it sit for a minute, so the ice cream melts.
+      - Top the mixture with the nutmeg or dark chocolate shavings.
 ---
 
 - **Parent:** [[Brandy Alexander]]

@@ -1,7 +1,35 @@
 ---
 title: Painkiller
+layout: cocktails
 source: The Takeout
 source_link: https://thetakeout.com/the-painkiller-is-your-new-summer-drink-1849017405
+parent: Daiquiri
+volume_units: oz
+recipes:
+  - name: Base
+    garnish: Nutmeg
+    servings:
+      - name: single
+        multiplier: 1
+    ingredients:
+      - name: Pineapple juice
+        volume: 3
+        parts: 3
+      - name: Orange juice
+        volume: 1
+        parts: 1
+      - name: Dark rum
+        volume: 2
+        parts: 2
+      - name: Whole milk or non-dairy milk
+        volume: 1
+        parts: 1
+    instructions:
+      - In a cocktail shaker filled with ice cubes, mix the pineapple juice, orange juice, milk, and rum.
+      - Shake for about 10 seconds.
+      - Prepare a glass with crushed or pebble ice if desired.
+      - Strain the drink from the shaker into the glass.
+      - Garnish with some grated nutmeg.
 ---
 
 - **Parent:** [[Daiquiri]]
