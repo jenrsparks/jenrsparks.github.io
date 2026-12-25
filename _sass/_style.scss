@@ -897,22 +897,45 @@ time.tg-telemetry-val {
  margin-bottom: 1.25rem;
  padding: 1rem 1.25rem;
  border-radius: 0.25rem;
+ --tg-ingredient-amount-width: 10rem;
+ --tg-ingredient-name-padding: 1.5rem;
 //  background: var(--tg-bg-canvas);
 }
 
 .tg-cocktail-ingredients-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: var(--tg-ingredient-amount-width) minmax(0, 1fr);
   align-items: baseline;
-  gap: 0.75rem;
+  margin-bottom: 0.75rem;
 
   h2 {
-    flex: 0 0 auto;
-    margin-bottom: 0.75rem;
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
   }
 }
 
+.tg-cocktail-total-parts {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  color: var(--tg-text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tg-cocktail-ingredients-footer {
+  display: grid;
+  grid-template-columns: var(--tg-ingredient-amount-width) minmax(0, 1fr);
+  align-items: baseline;
+  margin-top: 0.75rem;
+}
+
 .tg-cocktail-volume {
-  flex: 0 0 auto;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
   white-space: nowrap;
   color: var(--tg-text-muted);
   font-size: 0.8rem;
@@ -920,7 +943,9 @@ time.tg-telemetry-val {
 }
 
 .tg-cocktail-ratio {
-  flex: 1 1 auto;
+  grid-column: 2;
+  grid-row: 1;
+  margin-left: var(--tg-ingredient-name-padding);
   min-width: 0;
 
   .tg-telemetry-label {
@@ -950,7 +975,7 @@ time.tg-telemetry-val {
 
 .tg-cocktail-ingredient {
   display: grid;
-  grid-template-columns: 10rem minmax(0, 1fr);
+  grid-template-columns: var(--tg-ingredient-amount-width) minmax(0, 1fr);
   align-items: center;
   min-height: 1.5rem;
   margin: 0;
@@ -974,8 +999,11 @@ time.tg-telemetry-val {
  color: var(--tg-text-primary);
  white-space: nowrap;
 
- .tg-cocktail-ingredient-parts {
+ .tg-cocktail-ingredient-volume {
    margin-right: auto;
+ }
+
+ .tg-cocktail-ingredient-parts {
    font-size: 0.8rem;
    font-weight: 300;
    color: var(--tg-text-muted);
@@ -985,7 +1013,7 @@ time.tg-telemetry-val {
 
 .tg-cocktail-ingredient-name {
  margin: 0;
- padding-left: 1.5rem;
+ padding-left: var(--tg-ingredient-name-padding);
  font-size: 0.9rem;
  font-weight: 500;
  color: var(--tg-text-primary);
@@ -998,10 +1026,8 @@ time.tg-telemetry-val {
 @media (max-width: 600px) {
  .tg-cocktail-ingredients {
    padding: 1rem;
- }
-
- .tg-cocktail-ingredient {
-   grid-template-columns: 6.5rem minmax(0, 1fr);
+   --tg-ingredient-amount-width: 6.5rem;
+   --tg-ingredient-name-padding: 1rem;
  }
 
  .tg-cocktail-ingredient-amount {

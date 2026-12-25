@@ -14,12 +14,14 @@ layout: page
 {% for recipe in page.recipes %}
   <section class="tg-cocktail-ingredients" aria-labelledby="ingredients-heading-{{recipe.name}}">
     {% assign recipe_volume = 0.0 %}
+    {% assign recipe_total_parts = 0 %}
     {% for ingredient in recipe.ingredients %}
       {% assign recipe_volume = recipe_volume | plus: ingredient.volume %}
+      {% assign recipe_total_parts = recipe_total_parts | plus: ingredient.parts %}
     {% endfor %}
     <div class="tg-cocktail-ingredients-header">
       <h2 id="ingredients-heading-{{recipe.name}}">Ingredients</h2>
-      <span class="tg-cocktail-volume">{{ recipe_volume | format_volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %} total</span>
+      <span class="tg-cocktail-total-parts">{{ recipe_total_parts }} pt{% unless recipe_total_parts == 1 %}s{% endunless %}</span>
       <div class="tg-cocktail-ratio">
         {% include cocktails/ratio-grid.html source=recipe %}
       </div>
@@ -28,8 +30,8 @@ layout: page
     {% for ingredient in recipe.ingredients %}
       <div class="tg-cocktail-ingredient">
         <dt class="tg-cocktail-ingredient-amount">
-          <span class="tg-cocktail-ingredient-parts">{{ ingredient.parts }} pt{% unless ingredient.parts == 1 %}s{% endunless %}</span>
           <span class="tg-cocktail-ingredient-volume">{{ ingredient.volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %}</span>
+          <span class="tg-cocktail-ingredient-parts">{{ ingredient.parts }} pt{% unless ingredient.parts == 1 %}s{% endunless %}</span>
         </dt>
         <dd class="tg-cocktail-ingredient-name">{{ ingredient.name }}</dd>
       </div>
@@ -37,13 +39,16 @@ layout: page
     {% if base_recipe.garnish %}
       <div class="tg-cocktail-ingredient tg-cocktail-ingredient--garnish">
         <dt class="tg-cocktail-ingredient-amount">
-          <span class="tg-cocktail-ingredient-parts"></span>
           <span class="tg-cocktail-ingredient-volume">Garnish</span>
+          <span class="tg-cocktail-ingredient-parts">-</span>
         </dt>
         <dd class="tg-cocktail-ingredient-name">{{ base_recipe.garnish }}</dd>
       </div>
     {% endif %}
     </dl>
+    <div class="tg-cocktail-ingredients-footer">
+      <span class="tg-cocktail-volume">{{ recipe_volume | format_volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %} total</span>
+    </div>
   </section>
 
   <section class="tg-cocktail-equipment">

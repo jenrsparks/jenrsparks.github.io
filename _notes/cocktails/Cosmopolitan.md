@@ -23,10 +23,10 @@ recipes:
       - name: Cranberry Juice, Unsweetened
         parts: 2
         volume: 0.5
-      - name: Lime Juice
+      - name: Simple Syrup
         volume: 2
         parts: 8
-      - name: Simple Syrup
+      - name: Lime Juice
         volume: 2
         parts: 8
       - name: Cointreau
