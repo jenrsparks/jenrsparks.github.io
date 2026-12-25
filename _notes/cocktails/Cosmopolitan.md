@@ -1,5 +1,6 @@
 ---
 title: Cosmopolitan
+layout: cocktails
 source: Cocktail Codex
 source: Death & Co
 ratio_components:
@@ -18,6 +19,7 @@ ratio_components:
   - name: Citrus Vodka
     volume: 2
     parts: 8
+volume_units: oz
 glass: coupe
 equipment:
   - shaker
@@ -28,15 +30,6 @@ difficulty: easy
 
 - **Parent:** [[Sidecar]]
 - **Recipe Source:** {{ page.source }}
-
-## Ingredients
-
-- 2 oz citrus vodka
-- ¾ oz Cointreau
-- 2 oz fresh lime juice
-- ½ oz pure, unsweetened cranberry juice
-- 2 oz simple syrup 
-- Garnish: lime wheel
 
 ## Instructions
 

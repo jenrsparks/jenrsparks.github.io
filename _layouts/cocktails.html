@@ -1,0 +1,38 @@
+---
+layout: page
+---
+
+{% assign equipment_icon_path = '/assets/images/cocktails/equipment/' %}
+
+<section class="tg-cocktail-ingredients" aria-labelledby="ingredients-heading">
+  <h2 id="ingredients-heading">Ingredients</h2>
+  <dl class="tg-cocktail-ingredient-list">
+  {% for ingredient in page.ratio_components %}
+    <div class="tg-cocktail-ingredient">
+      <dt class="tg-cocktail-ingredient-amount">
+        <span class="tg-cocktail-ingredient-volume">{{ ingredient.volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %}</span>
+        <span class="tg-cocktail-ingredient-parts">{{ ingredient.parts }} part{% unless ingredient.parts == 1 %}s{% endunless %}</span>
+      </dt>
+      <dd class="tg-cocktail-ingredient-name">{{ ingredient.name }}</dd>
+    </div>
+  {% endfor %}
+  </dl>
+</section>
+
+<h2>Equipment Needed</h2>
+<ul>
+{% for tool in page.equipment %}
+  <li>
+    <span class="tg-equipment-item">
+        {% assign light_icon = tool | themed_image_path: equipment_icon_path, "light" %} <img class="tg-context-icon tg-context-icon--light{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}"
+        src="{{ light_icon | relative_url }}" alt="{{ tool | escape }}"
+        title="{{ tool | escape }}">
+        {% assign dark_icon = tool | themed_image_path: equipment_icon_path, "dark" %} <img class="tg-context-icon tg-context-icon--dark{% if include.field.icon_class %} {{ include.field.icon_class }}{% endif %}"
+        src="{{ dark_icon | relative_url }}" alt="{{ tool | escape }}"
+        title="{{ tool | escape }}">
+        <span class="tg-equipment-name">{{ tool }}</span>
+    </span></li>
+    {% endfor %}
+</ul>
+
+{{ content }}

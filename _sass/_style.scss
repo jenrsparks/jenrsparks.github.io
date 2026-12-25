@@ -874,6 +874,7 @@ time.tg-telemetry-val {
 }
 
 .tg-context-icon {
+  display: inline-block;
   width: auto;
   height: 1.25em;
   max-width: none;
@@ -883,6 +884,94 @@ time.tg-telemetry-val {
   &--dark {
     display: none;
   }
+}
+
+.tg-equipment-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.tg-cocktail-ingredients {
+ margin-bottom: 1.25rem;
+ padding: 1rem 1.25rem;
+ border: 1px solid color-mix(in srgb, var(--tg-accent-teal) 45%, var(--tg-border));
+ border-radius: $border-radius;
+ background: var(--tg-bg-canvas);
+
+h2#ingredients-heading { 
+    margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+}
+
+.tg-cocktail-ingredient-list {
+ display: grid;
+//  gap: 0.15rem;
+ margin: 0;
+}
+
+.tg-cocktail-ingredient {
+ display: grid;
+ grid-template-columns: 10rem minmax(0, 1fr);
+ align-items: center;
+ min-height: 1.5rem;
+ margin: 0;
+ padding: 0.25rem 0.5rem;
+
+ &:nth-child(even) {
+   background: var(--tg-bg-subtle);
+ }
+}
+
+.tg-cocktail-ingredient-amount {
+ align-self: stretch;
+ display: flex;
+ align-items: baseline;
+ justify-content: flex-start;
+ padding-right: 1.25rem;
+ border-right: 1px solid var(--tg-accent-teal);
+ font-size: 1rem;
+ font-weight: 700;
+ line-height: 1;
+ color: var(--tg-text-primary);
+ white-space: nowrap;
+
+ .tg-cocktail-ingredient-parts {
+   margin-left: auto;
+   font-size: 0.9rem;
+   font-weight: 400;
+   color: var(--tg-text-muted);
+ }
+}
+
+.tg-cocktail-ingredient-name {
+ margin: 0;
+ padding-left: 1.5rem;
+ font-size: 1.05rem;
+ font-weight: 500;
+ color: var(--tg-text-primary);
+}
+
+@media (max-width: 600px) {
+ .tg-cocktail-ingredients {
+   padding: 1.25rem 1rem;
+ }
+
+ .tg-cocktail-ingredient {
+   grid-template-columns: 6.5rem minmax(0, 1fr);
+ }
+
+ .tg-cocktail-ingredient-amount {
+   padding-right: 0.75rem;
+   font-size: 1.05rem;
+ }
+
+ .tg-cocktail-ingredient-name {
+   padding-left: 1rem;
+ }
 }
 
 .tg-equipment-icon {
