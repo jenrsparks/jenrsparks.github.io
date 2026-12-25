@@ -2,8 +2,8 @@
     --tab-border: var(--tg-border);
     --tab-bg-inactive: var(--tg-bg-subtle);
     --panel-bg: var(--tg-bg-canvas);
-    --tab-ink: var(--tg-text-primary);
-    --tab-ink-active: var(--tg-text-secondary);
+    --tab-ink: var(--tg-text-muted);
+    --tab-ink-active: var(--tg-text-primary);
     --tab-accent: var(--tg-border);
 
     margin: 1.5rem 0;
@@ -29,7 +29,7 @@
     background: var(--tab-bg-inactive);
     color: var(--tab-ink);
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: 0.02em;
     cursor: pointer;
     transition: background-color 140ms ease, color 140ms ease;
@@ -45,6 +45,7 @@
     padding-bottom: calc(0.5rem + 1px);
     background: var(--panel-bg);
     color: var(--tab-ink-active);
+    font-weight: 600;
     z-index: 1;
 }
 

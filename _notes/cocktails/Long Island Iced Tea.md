@@ -11,7 +11,7 @@ equipment:
 parent: Sidecar
 volume_units: oz
 recipes:
-  - name: Base Recipe
+  - name: Base
     servings:
       - name: single
         multiplier: 1

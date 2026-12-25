@@ -1,7 +1,7 @@
 {%- assign base_recipe = nil -%}
 
 {%- for recipe in include.source.recipes -%}
-  {%- if recipe.name == "Base Recipe" -%}
+  {%- if recipe.name == "Base" -%}
     {%- assign base_recipe = recipe -%}
   {%- endif -%}
 {%- endfor -%}

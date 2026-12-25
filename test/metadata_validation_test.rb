@@ -129,7 +129,7 @@ class MetadataValidationTest < Minitest::Test
   def test_recipe_variations_require_unique_names
     assert_empty validate_metadata(
       "recipes" => [
-        { "name" => "Base Recipe", "ingredients" => [{ "name" => "Rum", "parts" => 2, "volume" => 1 }] },
+        { "name" => "Base", "ingredients" => [{ "name" => "Rum", "parts" => 2, "volume" => 1 }] },
         { "name" => "Spiced", "ingredients" => [{ "name" => "Rum", "parts" => 2, "volume" => 1 }] }
       ]
     )
@@ -144,10 +144,10 @@ class MetadataValidationTest < Minitest::Test
   end
 
   def test_recipe_structure_requires_names_ingredients_and_base_or_first_recipe
-    assert_match(/recipes must be a list/, validate_metadata("recipes" => "Base Recipe").join)
+    assert_match(/recipes must be a list/, validate_metadata("recipes" => "Base").join)
     assert_match(/recipe name is required/, validate_metadata("recipes" => [{ "ingredients" => [] }]).join)
     assert_match(/ingredients must be a list/, validate_metadata(
-      "recipes" => [{ "name" => "Base Recipe", "ingredients" => "Rum" }]
+      "recipes" => [{ "name" => "Base", "ingredients" => "Rum" }]
     ).join)
   end
 

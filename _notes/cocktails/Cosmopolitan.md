@@ -11,8 +11,8 @@ equipment:
 method: shaken
 volume_units: oz
 recipes:
-  # "Base Recipe" = Special indicator for the default version; often will be the only kind
-  - name: Base Recipe
+  # "Base" = Special indicator for the default version; often will be the only kind
+  - name: Base
     garnish: Lime wheel
     servings:
       - name: single
@@ -46,12 +46,12 @@ recipes:
       - name: pitcher
         multiplier: 3
     ingredients:
-      - name: Simple Syrup
-        volume: 0.75
-        parts: 3
       - name: Orange Juice
         volume: 0.5
         parts: 2
+      - name: Simple Syrup
+        volume: 0.75
+        parts: 3
       - name: Lime Juice
         volume: 2
         parts: 8

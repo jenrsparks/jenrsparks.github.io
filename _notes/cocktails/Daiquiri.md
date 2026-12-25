@@ -6,7 +6,7 @@ source: Death & Co
 parent: Core Template
 volume_units: oz
 recipes:
-  - name: Base Recipe
+  - name: Base
     garnish: Lime wedge
     servings:
       - name: single
