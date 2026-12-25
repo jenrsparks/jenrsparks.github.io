@@ -13,18 +13,23 @@ layout: page
 {% capture tabs_content %}
 {% for recipe in page.recipes %}
   <section class="tg-cocktail-ingredients" aria-labelledby="ingredients-heading-{{recipe.name}}">
-    <div>
+    {% assign recipe_volume = 0.0 %}
+    {% for ingredient in recipe.ingredients %}
+      {% assign recipe_volume = recipe_volume | plus: ingredient.volume %}
+    {% endfor %}
+    <div class="tg-cocktail-ingredients-header">
       <h2 id="ingredients-heading-{{recipe.name}}">Ingredients</h2>
-      <span class="tg-cocktail-volume">
-        
-      </span>
+      <span class="tg-cocktail-volume">{{ recipe_volume | format_volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %} total</span>
+      <div class="tg-cocktail-ratio">
+        {% include cocktails/ratio-grid.html source=recipe %}
+      </div>
     </div>
     <dl class="tg-cocktail-ingredient-list">
     {% for ingredient in recipe.ingredients %}
       <div class="tg-cocktail-ingredient">
         <dt class="tg-cocktail-ingredient-amount">
-          <span class="tg-cocktail-ingredient-volume">{{ ingredient.volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %}</span>
           <span class="tg-cocktail-ingredient-parts">{{ ingredient.parts }} pt{% unless ingredient.parts == 1 %}s{% endunless %}</span>
+          <span class="tg-cocktail-ingredient-volume">{{ ingredient.volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %}</span>
         </dt>
         <dd class="tg-cocktail-ingredient-name">{{ ingredient.name }}</dd>
       </div>

@@ -1,0 +1,20 @@
+{% assign ratio_total = 0.0 %}
+{% capture ratio_description -%}
+{%- for component in include.source.ingredients -%}
+{{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}{% unless forloop.last %}; {% endunless %}
+{%- endfor -%}
+{%- endcapture %}
+
+{% for component in include.source.ingredients %}
+  {% assign ratio_total = ratio_total | plus: component.parts %}
+{% endfor %}
+
+{% if ratio_total > 0 %}
+<div class="tg-ratio-grid" role="img" aria-label="Ratio components: {{ ratio_description | strip | escape }}">
+  {% for component in include.source.ingredients %}
+    {% assign component_color = forloop.index0 | modulo: 12 %}
+    {% assign component_percentage = component.parts | times: 100.0 | divided_by: ratio_total %}
+    <span class="tg-ratio-unit tg-ratio-unit--{{ component_color }}" style="flex-basis: {{ component_percentage }}%;" title="{{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}" aria-hidden="true"></span>
+  {% endfor %}
+</div>
+{% endif %}

@@ -1,4 +1,10 @@
 fields:
+  - key: parent
+    label: Parent
+    type: link
+  - key: source
+    label: Source
+    type: text
   - key: difficulty
     label: Difficulty
     type: scale
@@ -23,11 +29,3 @@ fields:
   - key: method
     label: Method
     type: text
-  - key: ingredients
-    label: Volume
-    type: sum
-    sum_key: volume
-    unit: oz
-  - key: ingredients
-    label: Ratio
-    type: ratio

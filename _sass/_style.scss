@@ -900,6 +900,38 @@ time.tg-telemetry-val {
 //  background: var(--tg-bg-canvas);
 }
 
+.tg-cocktail-ingredients-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+
+  h2 {
+    flex: 0 0 auto;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.tg-cocktail-volume {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: var(--tg-text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.tg-cocktail-ratio {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  .tg-telemetry-label {
+    display: none;
+  }
+
+  .tg-ratio-grid {
+    margin-top: 0;
+  }
+}
+
 .tg-cocktail-equipment h2,
 .tg-cocktail-ingredients h2 {
   margin: 0 0 0.75rem;
@@ -907,7 +939,7 @@ time.tg-telemetry-val {
   font-weight: 500;
   line-height: 1;
   text-transform: uppercase;
-  color: var(--tg-text-muted);
+  color: var(--tg-text-primary);
 }
 
 .tg-cocktail-ingredient-list {
@@ -943,7 +975,7 @@ time.tg-telemetry-val {
  white-space: nowrap;
 
  .tg-cocktail-ingredient-parts {
-   margin-left: auto;
+   margin-right: auto;
    font-size: 0.8rem;
    font-weight: 300;
    color: var(--tg-text-muted);
