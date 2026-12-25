@@ -896,15 +896,18 @@ time.tg-telemetry-val {
 .tg-cocktail-ingredients {
  margin-bottom: 1.25rem;
  padding: 1rem 1.25rem;
- border: 1px solid color-mix(in srgb, var(--tg-accent-teal) 45%, var(--tg-border));
- border-radius: $border-radius;
- background: var(--tg-bg-canvas);
-
-h2#ingredients-heading { 
-    margin: 0 0 0.75rem;
-  font-size: 1.2rem;
+ border-radius: 0.25rem;
+//  background: var(--tg-bg-canvas);
 }
 
+.tg-cocktail-equipment h2,
+.tg-cocktail-ingredients h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--tg-text-muted);
 }
 
 .tg-cocktail-ingredient-list {
@@ -914,16 +917,17 @@ h2#ingredients-heading {
 }
 
 .tg-cocktail-ingredient {
- display: grid;
- grid-template-columns: 10rem minmax(0, 1fr);
- align-items: center;
- min-height: 1.5rem;
- margin: 0;
- padding: 0.25rem 0.5rem;
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 1.5rem;
+  margin: 0;
+  padding: 0.25rem .5rem;
+  border-bottom: 0.1rem solid color-mix(in srgb, var(--tg-bg-subtle) 75%, transparent);
+}
 
- &:nth-child(even) {
-   background: var(--tg-bg-subtle);
- }
+.tg-cocktail-ingredient:hover {
+  background: var(--tg-bg-subtle);
 }
 
 .tg-cocktail-ingredient-amount {
@@ -931,9 +935,8 @@ h2#ingredients-heading {
  display: flex;
  align-items: baseline;
  justify-content: flex-start;
- padding-right: 1.25rem;
- border-right: 1px solid var(--tg-accent-teal);
- font-size: 1rem;
+ padding-right: 0;
+ font-size: 0.9rem;
  font-weight: 700;
  line-height: 1;
  color: var(--tg-text-primary);
@@ -941,23 +944,28 @@ h2#ingredients-heading {
 
  .tg-cocktail-ingredient-parts {
    margin-left: auto;
-   font-size: 0.9rem;
-   font-weight: 400;
+   font-size: 0.8rem;
+   font-weight: 300;
    color: var(--tg-text-muted);
+   text-align: center;
  }
 }
 
 .tg-cocktail-ingredient-name {
  margin: 0;
  padding-left: 1.5rem;
- font-size: 1.05rem;
+ font-size: 0.9rem;
  font-weight: 500;
  color: var(--tg-text-primary);
 }
 
+.tg-cocktail-ingredient--garnish * {
+  color: var(--tg-text-muted);
+}
+
 @media (max-width: 600px) {
  .tg-cocktail-ingredients {
-   padding: 1.25rem 1rem;
+   padding: 1rem;
  }
 
  .tg-cocktail-ingredient {
@@ -965,7 +973,6 @@ h2#ingredients-heading {
  }
 
  .tg-cocktail-ingredient-amount {
-   padding-right: 0.75rem;
    font-size: 1.05rem;
  }
 

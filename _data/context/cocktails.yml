@@ -1,10 +1,4 @@
 fields:
-  - key: parent
-    label: Parent
-    type: text
-  - key: source
-    label: Source
-    type: text
   - key: difficulty
     label: Difficulty
     type: scale

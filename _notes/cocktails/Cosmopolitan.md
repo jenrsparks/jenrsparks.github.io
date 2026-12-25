@@ -13,6 +13,7 @@ volume_units: oz
 recipes:
   # "Base Recipe" = Special indicator for the default version; often will be the only kind
   - name: Base Recipe
+    garnish: Lime wheel
     servings:
       - name: single
         multiplier: 1

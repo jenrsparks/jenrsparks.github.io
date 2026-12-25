@@ -7,6 +7,7 @@ parent: Core Template
 volume_units: oz
 recipes:
   - name: Base Recipe
+    garnish: Lime wedge
     servings:
       - name: single
         multiplier: 1

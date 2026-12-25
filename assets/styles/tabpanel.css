@@ -1,7 +1,7 @@
 .tg-tabs {
     --tab-border: var(--tg-border);
     --tab-bg-inactive: var(--tg-bg-subtle);
-    --panel-bg: var(--tg-bg-surface);
+    --panel-bg: var(--tg-bg-canvas);
     --tab-ink: var(--tg-text-primary);
     --tab-ink-active: var(--tg-text-secondary);
     --tab-accent: var(--tg-border);
