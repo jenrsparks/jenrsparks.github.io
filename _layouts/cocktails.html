@@ -53,15 +53,17 @@ layout: page
     {% endif %}
     </dl>
     <div class="tg-cocktail-ingredients-footer">
-      <span class="tg-cocktail-volume">{{ recipe_volume | format_volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %} total</span>
+      <span class="tg-cocktail-total-label">TOTAL</span>
+      <span class="tg-cocktail-total-volume">{{ recipe_volume | format_volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %}</span>
     </div>
   </section>
 
-  {% if recipe.instructions %}
+  {% if recipe.instructions or base_recipe.instructions %}
+  {% assign instructions = recipe.instructions | default: base_recipe.instructions %}
     <section class="tg-cocktail-preparation" aria-labelledby="preparation-heading-{{recipe.name}}">
       <h2 id="preparation-heading-{{recipe.name}}">Preparation</h2>
       <ol class="tg-cocktail-preparation-list">
-        {% for instruction in recipe.instructions %}
+        {% for instruction in instructions %}
           <li class="tg-cocktail-preparation-step">
             <span class="tg-cocktail-preparation-number">{{ forloop.index }}</span>
             <span class="tg-cocktail-preparation-text">{{ instruction }}</span>

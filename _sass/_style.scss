@@ -841,7 +841,8 @@ time.tg-telemetry-val {
 .tg-difficulty-step {
   height: 0.35rem;
   border-radius: 999px;
-  background: var(--tg-bg-subtle);
+  background: color-mix(in srgb,var(--tg-text-muted)50%,
+    transparent);
 
   &--1 {
     background: var(--tg-accent-teal);
@@ -927,19 +928,31 @@ time.tg-telemetry-val {
 
 .tg-cocktail-ingredients-footer {
   display: grid;
-  grid-template-columns: var(--tg-ingredient-amount-width) minmax(0, 1fr);
-  align-items: baseline;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  width: calc(var(--tg-ingredient-amount-width) + 1rem);
   margin-top: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  min-height: 1.5rem;
 }
 
-.tg-cocktail-volume {
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: start;
+.tg-cocktail-total-label,
+.tg-cocktail-total-volume {
   white-space: nowrap;
-  color: var(--tg-text-muted);
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tg-text-primary);
+}
+
+.tg-cocktail-total-label {
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.tg-cocktail-total-volume {
+  justify-self: end;
+  text-align: right;
 }
 
 .tg-cocktail-ratio {
@@ -1086,6 +1099,32 @@ time.tg-telemetry-val {
    padding: 1rem;
    --tg-ingredient-amount-width: 6.5rem;
    --tg-ingredient-name-padding: 1rem;
+ }
+
+ .tg-cocktail-ingredients-header {
+   grid-template-columns: 1fr;
+   row-gap: 0.75rem;
+
+   h2,
+   .tg-cocktail-total-parts {
+     grid-row: 1;
+   }
+
+   h2 {
+     grid-column: 1;
+   }
+
+   .tg-cocktail-total-parts {
+     grid-column: 1;
+     justify-self: end;
+   }
+ }
+
+ .tg-cocktail-ratio {
+   grid-column: 1;
+   grid-row: 2;
+   margin-left: 0;
+   width: 100%;
  }
 
  .tg-cocktail-preparation {
