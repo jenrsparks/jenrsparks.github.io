@@ -169,13 +169,13 @@ name and a part count. The `parts` values are summed, and each segment receives
 a percentage of the total width.
 
 ```yaml
-- key: ratio_components
+- key: ingredients
   label: Ratio
   type: ratio
 ```
 
 ```yaml
-ratio_components:
+ingredients:
   - name: White rum
     parts: 8
   - name: Lime juice
@@ -193,7 +193,7 @@ Adds a numeric property across an array of components. Missing component values
 are ignored, and no output is rendered when no values are found.
 
 ```yaml
-- key: ratio_components
+- key: ingredients
   label: Volume
   type: sum
   sum_key: volume
@@ -201,7 +201,7 @@ are ignored, and no output is rendered when no values are found.
 ```
 
 ```yaml
-ratio_components:
+ingredients:
   - name: White rum
     volume: 2
     parts: 8

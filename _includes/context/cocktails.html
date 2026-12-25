@@ -1,1 +1,19 @@
-{% include context/telemetry-strip.html source=page fields=site.data.context.cocktails.fields compact=true %}
+<!-- Adds `base_recipe` for use -->
+{% include cocktails/base-recipe.html source=page %}
+
+{% capture rendered_fields %}
+{% for field in site.data.context.cocktails.fields %}
+  {% assign field_source = page %}
+  {% if field.key == "ingredients" and base_recipe.ingredients %}
+    {% assign field_source = base_recipe.ingredients %}
+  {% endif %}
+  {% include context/telemetry-field.html source=field_source field=field %}
+{% endfor %}
+{% endcapture %}
+{% assign rendered_fields = rendered_fields | strip %}
+{% if rendered_fields != "" %}
+<div class="tg-telemetry-strip tg-telemetry-strip--compact">
+  {{ rendered_fields }}
+</div>
+{% endif %}
+  

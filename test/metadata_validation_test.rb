@@ -126,6 +126,31 @@ class MetadataValidationTest < Minitest::Test
     assert_empty errors, "Invalid front matter:\n#{errors.join("\n")}"
   end
 
+  def test_recipe_variations_require_unique_names
+    assert_empty validate_metadata(
+      "recipes" => [
+        { "name" => "Base Recipe", "ingredients" => [{ "name" => "Rum", "parts" => 2, "volume" => 1 }] },
+        { "name" => "Spiced", "ingredients" => [{ "name" => "Rum", "parts" => 2, "volume" => 1 }] }
+      ]
+    )
+
+    duplicate_names = validate_metadata(
+      "recipes" => [
+        { "name" => "Spiced", "ingredients" => [] },
+        { "name" => "Spiced", "ingredients" => [] }
+      ]
+    )
+    assert_match(/recipe names must be unique/, duplicate_names.join)
+  end
+
+  def test_recipe_structure_requires_names_ingredients_and_base_or_first_recipe
+    assert_match(/recipes must be a list/, validate_metadata("recipes" => "Base Recipe").join)
+    assert_match(/recipe name is required/, validate_metadata("recipes" => [{ "ingredients" => [] }]).join)
+    assert_match(/ingredients must be a list/, validate_metadata(
+      "recipes" => [{ "name" => "Base Recipe", "ingredients" => "Rum" }]
+    ).join)
+  end
+
   private
 
   def validate_metadata(metadata)
@@ -143,7 +168,11 @@ class MetadataValidationTest < Minitest::Test
       end
     end
 
-    return errors unless metadata.key?("equipment")
+    errors += validate_recipes(metadata["recipes"]) if metadata.key?("recipes")
+
+    unless metadata.key?("equipment")
+      return errors
+    end
 
     equipment = metadata["equipment"]
     return errors + ["equipment must be a list of tool names; got #{equipment.inspect}"] unless equipment.is_a?(Array)
@@ -153,6 +182,59 @@ class MetadataValidationTest < Minitest::Test
       next [] if EQUIPMENT_VALUES.include?(slug)
 
       ["equipment item must slugify to a paired icon name (#{EQUIPMENT_VALUES.join(', ')}); got #{name.inspect}"]
+    end
+  end
+
+  def validate_recipes(recipes)
+    return ["recipes must be a list; got #{recipes.inspect}"] unless recipes.is_a?(Array)
+    return ["recipes must contain at least one recipe"] if recipes.empty?
+
+    names = recipes.filter_map { |recipe| recipe["name"] if recipe.is_a?(Hash) }
+    if names.uniq.length != names.length
+      return ["recipe names must be unique; got #{names.join(", ")}"]
+    end
+
+    recipes.flat_map do |recipe|
+      unless recipe.is_a?(Hash)
+        next ["recipe entry must be a mapping; got #{recipe.inspect}"]
+      end
+
+      errors = []
+      name = recipe["name"]
+      errors << "recipe name is required" unless name.is_a?(String) && !name.strip.empty?
+
+      ingredients = recipe["ingredients"]
+      unless ingredients.is_a?(Array)
+        errors << "ingredients must be a list for #{name.inspect}; got #{ingredients.inspect}"
+        next errors
+      end
+
+      ingredients.each do |ingredient|
+        unless ingredient.is_a?(Hash)
+          errors << "ingredient entry must be a mapping in #{name.inspect}; got #{ingredient.inspect}"
+          next
+        end
+
+        ingredient_name = ingredient["name"]
+        errors << "ingredient name is required in #{name.inspect}" unless ingredient_name.is_a?(String) && !ingredient_name.strip.empty?
+        ["parts", "volume"].each do |attribute|
+          next unless ingredient.key?(attribute)
+
+          value = ingredient[attribute]
+          unless value.is_a?(Numeric)
+            errors << "#{attribute} must be numeric in #{name.inspect}; got #{value.inspect}"
+          end
+        end
+      end
+
+      if recipe.key?("servings")
+        servings = recipe["servings"]
+        unless servings.is_a?(Array)
+          errors << "servings must be a list for #{name.inspect}"
+        end
+      end
+
+      errors
     end
   end
 

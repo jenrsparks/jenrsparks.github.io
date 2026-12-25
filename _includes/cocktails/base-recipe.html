@@ -1,0 +1,12 @@
+<!-- Sets base_recipe -->
+{% assign base_recipe = nil %}
+
+{% for recipe in include.source.recipes %}
+  {% if recipe.name == "Base Recipe" %}
+    {% assign base_recipe = recipe %}
+  {% endif %}
+{% endfor %}
+
+{% if base_recipe == nil %}
+  {% assign base_recipe = include.source.recipes | first %}
+{% endif %}

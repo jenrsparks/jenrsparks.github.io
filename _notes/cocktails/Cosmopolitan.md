@@ -1,6 +1,6 @@
 ---
 title: Cosmopolitan
-# layout: cocktails
+layout: cocktails
 source: Cocktail Codex
 parent: [[Sidecar]]
 difficulty: easy

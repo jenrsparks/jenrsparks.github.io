@@ -2,12 +2,14 @@
 layout: page
 ---
 
+<!-- Adds `base_recipe` for use -->
+{% include cocktails/base-recipe.html source=page %}
 {% assign equipment_icon_path = '/assets/images/cocktails/equipment/' %}
 
 <section class="tg-cocktail-ingredients" aria-labelledby="ingredients-heading">
   <h2 id="ingredients-heading">Ingredients</h2>
   <dl class="tg-cocktail-ingredient-list">
-  {% for ingredient in page.ratio_components %}
+  {% for ingredient in base_recipe.ingredients %}
     <div class="tg-cocktail-ingredient">
       <dt class="tg-cocktail-ingredient-amount">
         <span class="tg-cocktail-ingredient-volume">{{ ingredient.volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %}</span>
