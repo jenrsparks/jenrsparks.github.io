@@ -2,7 +2,7 @@
 title: Dark & Stormy
 layout: cocktails
 source: Death & Co
-parent: Moscow Mule
+parent: "[[Moscow Mule]]"
 volume_units: oz
 recipes:
   - name: Base

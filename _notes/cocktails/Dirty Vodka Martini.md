@@ -2,7 +2,7 @@
 title: Dirty Vodka Martini
 layout: cocktails
 source: original
-parent: Vodka Martini
+parent: "[[Vodka Martini]]"
 volume_units: oz
 recipes:
   - name: Base

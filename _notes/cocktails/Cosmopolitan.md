@@ -3,7 +3,7 @@ title: Cosmopolitan
 layout: cocktails
 source: Cocktail Codex
 source_url: https://www.deathandcompanymarket.com/products/cocktail-codex
-parent: Sidecar
+parent: "[[Sidecar]]"
 difficulty: easy
 glass: coupe
 equipment:

@@ -3,7 +3,7 @@ title: Painkiller
 layout: cocktails
 source: The Takeout
 source_link: https://thetakeout.com/the-painkiller-is-your-new-summer-drink-1849017405
-parent: Daiquiri
+parent: "[[Daiquiri]]"
 volume_units: oz
 recipes:
   - name: Base

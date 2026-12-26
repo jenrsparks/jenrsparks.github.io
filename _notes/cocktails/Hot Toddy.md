@@ -2,7 +2,7 @@
 title: Hot Toddy
 layout: cocktails
 source: Original
-parent: Old Fashioned
+parent: "[[Old Fashioned]]"
 volume_units: oz
 recipes:
   - name: Base

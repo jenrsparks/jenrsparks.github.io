@@ -67,6 +67,36 @@ class PageHeaderTest < Minitest::Test
     refute fragment.at_css("a")
   end
 
+  def test_internal_link_field_renders_wiki_link_and_plain_title
+    field = { "key" => "parent", "label" => "Parent", "type" => "link" }
+    ["[[Brandy Alexander|Brandy]]", "Brandy Alexander"].each do |value|
+      fragment = render_telemetry({ "parent" => value }, field)
+      link = fragment.at_css("a.internal-link")
+
+      assert_equal "/cocktails/brandy-alexander", link["href"]
+      assert_equal(value.start_with?("[[") ? "Brandy" : "Brandy Alexander", link.text.strip)
+    end
+  end
+
+  def test_internal_link_field_displays_unresolved_wiki_link_as_text
+    field = { "key" => "parent", "label" => "Parent", "type" => "link" }
+    fragment = render_telemetry({ "parent" => "[[Missing|Unknown]]" }, field)
+
+    assert_equal "Unknown", fragment.at_css(".tg-telemetry-val").text.strip
+    refute fragment.at_css("a")
+  end
+
+  def test_internal_wiki_link_respects_baseurl_and_html_extension
+    @site = Jekyll::Site.new(Jekyll.configuration(
+      "source" => ROOT, "quiet" => true, "baseurl" => "/garden", "use_html_extension" => true
+    ))
+    @site.read
+    field = { "key" => "parent", "label" => "Parent", "type" => "link" }
+    fragment = render_telemetry({ "parent" => "[[Brandy Alexander]]" }, field)
+
+    assert_equal "/garden/cocktails/brandy-alexander.html", fragment.at_css("a.internal-link")["href"]
+  end
+
   private
 
   def render_header(page)
@@ -77,7 +107,7 @@ class PageHeaderTest < Minitest::Test
 
   def render_telemetry(source, field)
     html = @site.liquid_renderer.file("telemetry-test").parse("{% include context/telemetry-field.html source=source field=field %}")
-      .render!({ "source" => source, "field" => field }, registers: { site: @site })
+      .render!({ "source" => source, "field" => field, "site" => @site.site_payload["site"] }, registers: { site: @site })
     Nokogiri::HTML.fragment(html)
   end
 end

@@ -3,7 +3,7 @@ title: Mexican Martini
 layout: cocktails
 source: New York Times Cooking
 source_link: https://cooking.nytimes.com/recipes/1013696-mexican-martini
-parent: Margarita
+parent: "[[Margarita]]"
 volume_units: oz
 recipes:
   - name: Base

@@ -85,12 +85,13 @@
       <div class="tg-difficulty-warning" role="status">Unknown {{ include.field.label | downcase }}: {{ value }}. Use {{ include.field.values | join: ", " }}.</div>
       {% endif %}
     {% when "link" %}
-      {% assign linked_note = site.notes | where: "title", value | first %}
+      {% assign linked_note = value | wiki_link %}
       <div class="tg-telemetry-val">
-        {% if linked_note %}
-          <a class="internal-link" href="{{ linked_note.url | relative_url }}">{{ linked_note.title }}</a>
+        {% if linked_note.url %}
+          {% capture link_url %}{{ linked_note.url }}{% if site.use_html_extension %}.html{% endif %}{% endcapture %}
+          <a class="internal-link" href="{{ link_url | relative_url | escape }}">{{ linked_note.label | escape }}</a>
         {% else %}
-          {{ value }}
+          {{ linked_note.label | escape }}
         {% endif %}
       </div>
     {% when "external-link" %}

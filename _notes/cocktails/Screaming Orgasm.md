@@ -4,7 +4,7 @@ layout: cocktails
 source: Difford's Guide
 source_link: https://www.diffordsguide.com/cocktails/recipe/2747/screaming-orgasm
 
-parent: Brandy Alexander
+parent: "[[Brandy Alexander]]"
 volume_units: oz
 recipes:
   - name: Base

@@ -2,7 +2,7 @@
 title: Margarita
 layout: cocktails
 source: Death & Co
-parent: Sidecar
+parent: "[[Sidecar]]"
 volume_units: oz
 recipes:
   - name: Base

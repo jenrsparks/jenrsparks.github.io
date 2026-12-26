@@ -86,6 +86,20 @@ At the strip level, no wrapper is rendered when every field is empty.
 
 ## Supported field types
 
+### `link`
+
+Displays an internal link to a note or page. Use quoted wiki-link syntax in
+front matter to include the link in backlinks and the relationship graph:
+
+```yaml
+parent: "[[Brandy Alexander]]"
+```
+
+An optional label can be written as `"[[Brandy Alexander|Alexander]]"`.
+Wiki links are recognized in any front-matter field, including nested lists and
+objects. Related Pages lists notes that link to the current note. Plain title
+values still render as links here, but do not create backlinks.
+
 ### `text`
 
 Displays the front-matter value as text.

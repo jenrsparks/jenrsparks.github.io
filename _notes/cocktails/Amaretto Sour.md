@@ -2,7 +2,7 @@
 title: Amaretto Sour
 layout: cocktails
 source: Death & Co
-parent: Daiquiri
+parent: "[[Daiquiri]]"
 volume_units: oz
 recipes:
   - name: Base
@@ -10,6 +10,8 @@ recipes:
     servings:
       - name: single
         multiplier: 1
+      - name: batch
+        multiplier: 6
     ingredients:
       - name: Amaretto
         volume: 2
@@ -19,6 +21,10 @@ recipes:
         parts: 4
       - name: Simple syrup (1:1)
         volume: 0.25
+        parts: 1
+      - name: Angostura bitters
+        volume: 1
+        volume_unit: dash
         parts: 1
     instructions:
       - Shake all the ingredients with ice.

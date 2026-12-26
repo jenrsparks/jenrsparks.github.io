@@ -3,7 +3,7 @@ title: Moose Milk
 layout: cocktails
 source: Atlas Obscura
 source_link: https://www.atlasobscura.com/articles/what-is-moose-milk-canadian-holiday-cocktail
-parent: Brandy Alexander
+parent: "[[Brandy Alexander]]"
 volume_units: oz
 recipes:
   - name: Base

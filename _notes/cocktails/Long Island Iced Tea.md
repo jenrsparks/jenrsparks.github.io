@@ -8,7 +8,7 @@ glass: highball
 equipment:
   - bar spoon
   - pitcher
-parent: Sidecar
+parent: "[[Sidecar]]"
 volume_units: oz
 recipes:
   - name: Base
