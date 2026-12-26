@@ -1,6 +1,7 @@
 require "minitest/autorun"
 require "jekyll"
 require "json"
+require "nokogiri"
 require "tmpdir"
 require_relative "../_plugins/bidirectional_links_generator"
 
@@ -31,7 +32,18 @@ class BidirectionalLinksGeneratorTest < Minitest::Test
     daiquiri = notes.find { |note| note.data["title"] == "Daiquiri" }
     assert_includes daiquiri.data["backlinks"], screaming
     refute_includes screaming.data["backlinks"], screaming
-    assert_includes moose.content, "<a class='internal-link' href='/cocktails/brandy-alexander'>Brandy Alexander</a>"
+    parent_html = site.liquid_renderer.file("parent-link-test")
+      .parse("{% include context/telemetry-field.html source=source field=field %}")
+      .render!(
+        {
+          "source" => moose.data,
+          "field" => { "key" => "parent", "label" => "Parent", "type" => "link" }
+        },
+        registers: { site: site }
+      )
+    parent_link = Nokogiri::HTML.fragment(parent_html).at_css("a.internal-link")
+    assert_equal "/cocktails/brandy-alexander", parent_link["href"]
+    assert_equal "Brandy Alexander", parent_link.text.strip
     [screaming, moose].each do |source|
       edge = { "source" => source.data["title"].bytes.join, "target" => brandy.data["title"].bytes.join }
       assert_equal 1, graph["edges"].count(edge)

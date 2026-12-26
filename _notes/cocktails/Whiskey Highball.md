@@ -2,6 +2,9 @@
 title: Whiskey Highball
 subtitle: A Core Template
 layout: cocktails
+parent: "[[Cocktails]]"
+# A trick to keep links clean but still draw back to the right node
+real_parent: "[[Core Template]]"
 source: Liquor.com
 source_url: https://www.liquor.com/whiskey-highball-cocktail-recipe-5085252
 difficulty: easy

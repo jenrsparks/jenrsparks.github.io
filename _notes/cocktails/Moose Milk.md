@@ -7,9 +7,9 @@ parent: "[[Brandy Alexander]]"
 volume_units: oz
 difficulty: easy
 equipment:
-  - bowl
+  - mixing-glass
   - whisk
-glass: 
+glass: highball
 recipes:
   - name: Base
     servings:

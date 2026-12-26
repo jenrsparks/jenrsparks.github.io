@@ -7,6 +7,7 @@ volume_units: oz
 difficulty: intermediate
 method: shaken
 glass: rocks
+parent: "[[Margarita]]"
 equipment:
   - shaker
   - strainer

@@ -36,7 +36,7 @@ class CocktailInclusionsTest < Minitest::Test
     assert_equal "1 dash", bitters.at_css(".tg-cocktail-ingredient-volume").text.strip
     assert_equal "-", bitters.at_css(".tg-cocktail-ingredient-parts").text.strip
     assert bitters.at_css(".tg-cocktail-ingredient-marker--garnish")
-    assert_equal "13 pts", section.at_css(".tg-cocktail-total-parts").text.strip
+    assert_equal "13 parts", section.at_css(".tg-cocktail-total-parts").text.strip
     assert_equal "3¼ oz", section.at_css(".tg-cocktail-total-volume").text.strip
     refute_includes section.at_css(".tg-ratio-grid")["aria-label"], "Angostura bitters"
     assert_equal 3, section.css(".tg-ratio-grid .tg-ratio-unit").length
@@ -55,7 +55,7 @@ class CocktailInclusionsTest < Minitest::Test
 
     assert_equal ["Spirit", "Salt", "Citrus", "Color", "Spice"], rows.map { |row| row.at_css(".tg-cocktail-ingredient-name").text.strip }
     assert_equal ["2 oz", "salt rim", "1 oz", "0 drops", "-"], rows.map { |row| row.at_css(".tg-cocktail-ingredient-volume").text.strip }
-    assert_equal ["2 pts", "-", "1 pt", "-", "-"], rows.map { |row| row.at_css(".tg-cocktail-ingredient-parts").text.strip }
+    assert_equal ["2 parts", "-", "1 pt", "-", "-"], rows.map { |row| row.at_css(".tg-cocktail-ingredient-parts").text.strip }
     assert_equal "3 oz", section.at_css(".tg-cocktail-total-volume").text.strip
     assert rows[2].at_css(".tg-cocktail-ingredient-marker.tg-ratio-unit--2")
     assert section.at_css(".tg-ratio-grid .tg-ratio-unit--2")
@@ -71,7 +71,7 @@ class CocktailInclusionsTest < Minitest::Test
 
       refute section.at_css(".tg-ratio-grid")
       assert_equal "0 oz", section.at_css(".tg-cocktail-total-volume").text.strip
-      assert_equal "0 pts", section.at_css(".tg-cocktail-total-parts").text.strip
+      assert_equal "0 parts", section.at_css(".tg-cocktail-total-parts").text.strip
     end
   end
 
@@ -101,8 +101,10 @@ class CocktailInclusionsTest < Minitest::Test
     note = @site.collections["notes"].docs.find { |document| document.data["title"] == "Daiquiri" }
     section = render_cocktail(note.data).at_css(".tg-cocktail-ingredients")
 
-    assert_equal "15 pts", section.at_css(".tg-cocktail-total-parts").text.strip
+    assert_equal "15 parts", section.at_css(".tg-cocktail-total-parts").text.strip
     assert_equal "3¾ oz", section.at_css(".tg-cocktail-total-volume").text.strip
+    volumes = section.css(".tg-cocktail-ingredient-volume").map { |volume| volume.text.strip }
+    assert_equal ["2 oz", "1 oz", "¾ oz", ""], volumes
     assert_equal 3, section.css(".tg-ratio-grid .tg-ratio-unit").length
     assert_includes section.text, "Lime wedge"
   end

@@ -3,7 +3,9 @@ title: Daiquiri
 subtitle: A Core Template
 layout: cocktails
 source: Death & Co
-parent: "[[Core Template]]"
+parent: "[[Cocktails]]"
+# A trick to keep links clean but still draw back to the right node
+real_parent: "[[Core Template]]"
 volume_units: oz
 recipes:
   - name: Base

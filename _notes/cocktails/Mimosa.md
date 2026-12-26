@@ -1,6 +1,7 @@
 ---
 title: Mimosa
 layout: cocktails
+parent: "[[Whiskey Highball]]"
 source: thekitchn
 source_url: https://www.thekitchn.com/best-mimosa-recipe-23657701
 difficulty: easy
