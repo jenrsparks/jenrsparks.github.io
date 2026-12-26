@@ -49,14 +49,14 @@ recipes:
       - name: single
         multiplier: 1
     ingredients:
-      - name: Vermouth (optional)
-        volume: 0.125
+      - name: Vermouth
+        volume: 0.1
         parts: 1
       - name: Gin
         volume: 2
-        parts: 16
+        parts: 20
     instructions:
-      - Swirl the vermouth in the glass; discard the excess from the glass if it truly offends you.
+      - Swirl a bit of vermouth in the glass; discard the excess from the glass if it truly offends you.
       - Add gin & ice; stir.
       - Strain into glass.
 ---

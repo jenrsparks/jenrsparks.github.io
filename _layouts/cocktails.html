@@ -62,7 +62,11 @@ layout: page
       </ol>
     </section>
   {% endif %}
-  {%- assign labels = labels | append: recipe.name -%}
+  {% if recipe.name == "Base" %}
+    {%- assign labels = labels | append: "Original" -%}
+  {% else %}
+    {%- assign labels = labels | append: recipe.name -%}
+  {% endif %}
   {% if forloop.last %}
     <!-- last item -->
   {% else %}

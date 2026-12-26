@@ -6,9 +6,11 @@ const vm = require("node:vm");
 
 const script = fs.readFileSync(path.join(__dirname, "../assets/scripts/page-header.js"), "utf8");
 
-function setupHeader(reducedMotion = false) {
+function setupHeader(reducedMotion = false, useIntersectionObserver = true) {
     let compact = false;
-    let onIntersection;
+    let sentinelBottom = 50;
+    const observers = [];
+    const listeners = {};
     const animations = [];
 
     class Element {
@@ -35,7 +37,10 @@ function setupHeader(reducedMotion = false) {
             contains: () => compact,
             toggle: (_className, state) => { compact = state; }
         },
-        previousElementSibling: { matches: () => true },
+        previousElementSibling: {
+            matches: () => true,
+            getBoundingClientRect: () => ({ bottom: sentinelBottom })
+        },
         nextElementSibling: { matches: () => true, style: {} },
         querySelectorAll: (selector) => {
             const selectors = selector.split(",").map((part) => part.trim());
@@ -47,16 +52,23 @@ function setupHeader(reducedMotion = false) {
         getBoundingClientRect: () => ({ height: compact ? 50 : 100 })
     };
     class IntersectionObserver {
-        constructor(callback) { onIntersection = callback; }
+        constructor(callback, options) {
+            this.callback = callback;
+            this.threshold = -Number.parseFloat(options.rootMargin);
+            observers.push(this);
+        }
         observe() {}
     }
     const window = {
-        IntersectionObserver,
         matchMedia: () => ({ matches: reducedMotion }),
-        addEventListener() {},
+        addEventListener: (event, callback) => { listeners[event] = callback; },
+        requestAnimationFrame: (callback) => callback(),
         clearTimeout() {},
         setTimeout() {}
     };
+    if (useIntersectionObserver) {
+        window.IntersectionObserver = IntersectionObserver;
+    }
     const document = {
         documentElement: { style: { setProperty() {} } },
         querySelectorAll: () => [header]
@@ -66,12 +78,28 @@ function setupHeader(reducedMotion = false) {
         getComputedStyle: () => ({ getPropertyValue: () => "0.3s" })
     });
 
+    function setSentinelBottom(bottom) {
+        const previous = sentinelBottom;
+        sentinelBottom = bottom;
+        if (useIntersectionObserver) {
+            observers.forEach((observer) => {
+                if ((previous >= observer.threshold) !== (bottom >= observer.threshold)) {
+                    observer.callback([{
+                        isIntersecting: bottom >= observer.threshold,
+                        boundingClientRect: { bottom }
+                    }]);
+                }
+            });
+        } else {
+            listeners.scroll();
+        }
+    }
+
     return {
         animations,
-        setCompact: (state) => onIntersection([{
-            isIntersecting: !state,
-            boundingClientRect: { bottom: state ? 0 : 1 }
-        }])
+        isCompact: () => compact,
+        setSentinelBottom,
+        setCompact: (state) => setSentinelBottom(state ? -1 : 24)
     };
 }
 
@@ -94,3 +122,25 @@ test("does not animate positions when reduced motion is requested", () => {
     header.setCompact(true);
     assert.equal(header.animations.length, 0);
 });
+
+for (const useIntersectionObserver of [true, false]) {
+    test(`keeps the header stable between scroll thresholds (${useIntersectionObserver ? "observer" : "fallback"})`, () => {
+        const header = setupHeader(false, useIntersectionObserver);
+
+        header.setSentinelBottom(-1);
+        assert.equal(header.isCompact(), true);
+
+        header.setSentinelBottom(1);
+        header.setSentinelBottom(23);
+        assert.equal(header.isCompact(), true);
+
+        header.setSentinelBottom(24);
+        assert.equal(header.isCompact(), false);
+
+        header.setSentinelBottom(10);
+        assert.equal(header.isCompact(), false);
+
+        header.setSentinelBottom(-1);
+        assert.equal(header.isCompact(), true);
+    });
+}

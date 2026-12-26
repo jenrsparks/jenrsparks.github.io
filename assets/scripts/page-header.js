@@ -2,6 +2,7 @@
     "use strict";
 
     const compactClass = "is-compact";
+    const expandThreshold = 24;
     let expandedHeight = null;
     let transitionEndTimer = null;
     let layoutAnimations = [];
@@ -100,19 +101,21 @@
 
         const updateFromScroll = function () {
             const bounds = sentinel.getBoundingClientRect();
-            setCompactState(header, reservedSpace, bounds.bottom <= 0);
+            const compact = header.classList.contains(compactClass);
+            setCompactState(
+                header,
+                reservedSpace,
+                compact ? bounds.bottom < expandThreshold : bounds.bottom <= 0
+            );
         };
 
         if ("IntersectionObserver" in window) {
-            const observer = new IntersectionObserver(function (entries) {
-                const entry = entries[0];
-                setCompactState(
-                    header,
-                    reservedSpace,
-                    !entry.isIntersecting && entry.boundingClientRect.bottom <= 0
-                );
+            [0, expandThreshold].forEach(function (threshold) {
+                const observer = new IntersectionObserver(updateFromScroll, {
+                    rootMargin: `-${threshold}px 0px 0px 0px`
+                });
+                observer.observe(sentinel);
             });
-            observer.observe(sentinel);
         } else {
             let ticking = false;
             window.addEventListener("scroll", function () {

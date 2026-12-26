@@ -38,6 +38,11 @@
       {%- endcapture %}
       {% assign ratio_total = 0.0 %}
       {% for component in value %}
+        {% if component.unit != "" %}
+          <!-- conversion needed -->
+        {% else %}
+          {% assign addition = component.parts %}
+        {% endif %}
         {% assign ratio_total = ratio_total | plus: component.parts %}
       {% endfor %}
       <div class="tg-ratio-grid" role="img" aria-label="Ratio components: {{ ratio_description | strip | escape }}">

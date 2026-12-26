@@ -3,7 +3,7 @@ fields:
     label: Parent
     type: link
   - key: source
-    label: Source
+    label: Inspiration
     type: external-link
     url_key: source_url
   - key: difficulty
