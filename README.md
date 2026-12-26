@@ -47,6 +47,29 @@ JEKYLL_ENV=production bundle exec jekyll build --baseurl ""
 
 GitHub Actions supplies the Pages base path during deployment; the local command uses an empty base URL.
 
+## Cocktail ingredients
+
+Ingredients marked `additive: true` appear in the ingredient list but are
+excluded from the ratio, parts, and total volume. Their parts display as `-`,
+even if a `parts` value is present. For example:
+
+```yaml
+- name: Angostura bitters
+  volume: 1
+  unit: dash
+  additive: true
+- name: Salt
+  unit: salt rim
+  additive: true
+```
+
+An ingredient's `unit` overrides the recipe's `volume_units` when a volume is
+present. Use `unit: ""` to display no unit; with a volume, an omitted or null
+unit falls back to the recipe's unit. Without a volume, a specified unit is
+displayed on its own. Units are shown as written; use `additive: true` for
+amounts that should not be included in the recipe's total volume. The existing
+recipe-level `garnish` field remains separate.
+
 ## License
 
 Source code is available under the [MIT license](LICENSE.md). Please respect it.

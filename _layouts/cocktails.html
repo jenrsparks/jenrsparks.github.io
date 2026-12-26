@@ -15,12 +15,14 @@ layout: page
     {% assign recipe_volume = 0.0 %}
     {% assign recipe_total_parts = 0 %}
     {% for ingredient in recipe.ingredients %}
-      {% assign recipe_volume = recipe_volume | plus: ingredient.volume %}
-      {% assign recipe_total_parts = recipe_total_parts | plus: ingredient.parts %}
+      {% unless ingredient.additive == true %}
+        {% assign recipe_volume = recipe_volume | plus: ingredient.volume %}
+        {% assign recipe_total_parts = recipe_total_parts | plus: ingredient.parts %}
+      {% endunless %}
     {% endfor %}
     <div class="tg-cocktail-ingredients-header">
       <h2 id="ingredients-heading-{{recipe.name}}">Ingredients</h2>
-      <span class="tg-cocktail-total-parts">{{ recipe_total_parts }} pt{% unless recipe_total_parts == 1 %}s{% endunless %}</span>
+      <span class="tg-cocktail-total-parts">{{ recipe_total_parts }} part{% unless recipe_total_parts == 1 %}s{% endunless %}</span>
       <div class="tg-cocktail-ratio">
         {% include cocktails/ratio-grid.html source=recipe %}
       </div>
@@ -28,29 +30,17 @@ layout: page
     <dl class="tg-cocktail-ingredient-list">
     {% for ingredient in recipe.ingredients %}
       {% assign ingredient_color = forloop.index0 | modulo: 12 %}
-      <div class="tg-cocktail-ingredient">
+      <div class="tg-cocktail-ingredient{% if ingredient.additive == true %} tg-cocktail-ingredient--garnish{% endif %}">
         <dt class="tg-cocktail-ingredient-amount">
-          <span class="tg-cocktail-ingredient-volume">{{ ingredient.volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %}</span>
-          <span class="tg-cocktail-ingredient-parts">{{ ingredient.parts }} pt{% unless ingredient.parts == 1 %}s{% endunless %}</span>
+          <span class="tg-cocktail-ingredient-volume">{% if ingredient.volume != nil %}{{ ingredient.volume }}{% if ingredient.unit != nil %}{% assign ingredient_unit = ingredient.unit %}{% else %}{% assign ingredient_unit = page.volume_units %}{% endif %}{% if ingredient_unit != nil and ingredient_unit != empty %} {{ ingredient_unit | escape }}{% endif %}{% elsif ingredient.unit != nil %}{{ ingredient.unit | escape }}{% else %}-{% endif %}</span>
+          <span class="tg-cocktail-ingredient-parts">{% if ingredient.additive == true %}-{% else %}{{ ingredient.parts }} part{% unless ingredient.parts == 1 %}s{% endunless %}{% endif %}</span>
         </dt>
         <dd class="tg-cocktail-ingredient-name">
-          <span class="tg-cocktail-ingredient-marker tg-ratio-unit--{{ ingredient_color }}" aria-hidden="true"></span>
+          <span class="tg-cocktail-ingredient-marker {% if ingredient.additive == true %}tg-cocktail-ingredient-marker--garnish{% else %}tg-ratio-unit--{{ ingredient_color }}{% endif %}" aria-hidden="true"></span>
           <span>{{ ingredient.name }}</span>
         </dd>
       </div>
     {% endfor %}
-    {% if base_recipe.garnish %}
-      <div class="tg-cocktail-ingredient tg-cocktail-ingredient--garnish">
-        <dt class="tg-cocktail-ingredient-amount">
-          <span class="tg-cocktail-ingredient-volume">Garnish</span>
-          <span class="tg-cocktail-ingredient-parts">-</span>
-        </dt>
-        <dd class="tg-cocktail-ingredient-name">
-          <span class="tg-cocktail-ingredient-marker tg-cocktail-ingredient-marker--garnish" aria-hidden="true"></span>
-          <span>{{ base_recipe.garnish }}</span>
-        </dd>
-      </div>
-    {% endif %}
     </dl>
     <div class="tg-cocktail-ingredients-footer">
       <span class="tg-cocktail-total-label">TOTAL</span>

@@ -1,11 +1,9 @@
 ---
 title: Jackies Brandy Alexander
 source:
+parent: "[[Brandy Alexander]]"
 placeholder: true
 ---
-
-- **Parent:** [[Brandy Alexander]]
-- **Recipe Source:** {{ page.source }}
 
 ## Ingredients
 

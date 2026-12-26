@@ -1,6 +1,7 @@
 ---
 title: Brandy Alexander
 source:
+parent: "[[Flip]]"
 placeholder: true
 ---
 

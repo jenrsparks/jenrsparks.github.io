@@ -4,7 +4,7 @@ layout: cocktails
 source: Cocktail Codex
 source_url: https://www.deathandcompanymarket.com/products/cocktail-codex
 parent: "[[Sidecar]]"
-difficulty: easy
+difficulty: intermediate
 glass: coupe
 equipment:
   - shaker
@@ -14,7 +14,6 @@ volume_units: oz
 recipes:
   # "Base" = Special indicator for the default version; often will be the only kind
   - name: Base
-    garnish: Lime wheel
     servings:
       - name: single
         multiplier: 1
@@ -36,6 +35,9 @@ recipes:
       - name: Citrus Vodka
         volume: 2
         parts: 8
+      - name: Lime wheel
+        additive: true
+        unit: ""
     instructions:
       - Shake all the ingredients with ice.
       - Double strain into a chilled coupe.
@@ -62,4 +64,7 @@ recipes:
       - name: Blood Orange Vodka
         volume: 2
         parts: 8
+      - name: Lime wheel
+        additive: true
+        unit: ""
 ---

@@ -7,7 +7,6 @@ parent: "[[Core Template]]"
 volume_units: oz
 recipes:
   - name: Base
-    garnish: Lime wedge
     servings:
       - name: single
         multiplier: 1
@@ -21,6 +20,9 @@ recipes:
       - name: Simple syrup
         volume: 0.75
         parts: 3
+      - name: Lime wedge
+        additive: true
+        unit: ""
     instructions:
       - Shake ingredients with ice.
       - Strain into coup glass.
@@ -28,8 +30,9 @@ recipes:
 glass: coupe
 equipment:
   - shaker
+  - strainer
 method: shaken
-difficulty: easy
+difficulty: intermediate
 ---
 
 ## Variants

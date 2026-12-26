@@ -22,18 +22,11 @@ recipes:
     instructions:
       - Pour over ice.
       - Stir.
+glass: highball
+equipment:
+  - shaker
+  - strainer
+  - bar spoon
+method: shaken
+difficulty: easy
 ---
-
-- **Parent:** [[Moscow Mule]]
-- **Recipe Source:** {{ page.source }}
-
-## Ingredients
-
-- 1 oz ginger syrup
-- 4 oz club soda
-- 1½ oz dark rum
-
-## Instructions
-
-1. Pour over ice.
-2. Stir.

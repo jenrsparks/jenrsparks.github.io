@@ -3,7 +3,7 @@ title: Sidecar
 subtitle: A Core Template
 layout: cocktails
 source: Serious Eats
-difficulty: easy
+difficulty: intermediate
 equipment:
   - Shaker
   - Strainer

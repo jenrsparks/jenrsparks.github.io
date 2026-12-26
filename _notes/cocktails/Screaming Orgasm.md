@@ -2,8 +2,12 @@
 title: Screaming Orgasm
 layout: cocktails
 source: Difford's Guide
-source_link: https://www.diffordsguide.com/cocktails/recipe/2747/screaming-orgasm
-
+source_url: https://www.diffordsguide.com/cocktails/recipe/2747/screaming-orgasm
+difficulty: intermediate
+method: shaken
+equipment:
+  - shaker
+  - strainer
 parent: "[[Brandy Alexander]]"
 volume_units: oz
 recipes:
