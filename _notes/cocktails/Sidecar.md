@@ -28,7 +28,7 @@ recipes:
         volume: 2
     instructions:
       - Combine all ingredients into a shaker; top with ice.
-      - Shake until shaker forms a frost.
+      - Shake until a frost forms and/or you can't bare to hold it anymore.
       - Strain into a coupe glass.
 
 ---

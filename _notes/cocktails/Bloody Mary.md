@@ -2,6 +2,7 @@
 title: Bloody Mary
 layout: cocktails
 source: Original
+parent: "[[Whiskey Highball]]"
 difficulty: easy
 equipment: 
   - mixing glass

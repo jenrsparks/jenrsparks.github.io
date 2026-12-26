@@ -24,6 +24,9 @@ Leaning on the [Cocktail Codex](https://app.thestorygraph.com/books/4d477c60-4b1
 
 - **Defining characteristics:** Sweetener \| Lime Juice \| Rum
 - **Tasting notes:** Sharp, bright, slightly viscous mouthfeel
+
+Daiquiri and most of its decendents are classics I fall back to when I can't decide or just want a bright pickup for my evening.
+
 |||
 
 ### [[Flip|The Flip]]
@@ -40,7 +43,7 @@ As someone who can't have egg, I miss out on a lot of the mouthfeel on this one,
 - **Defining characteristics:** Vermouth \| Bitter \| Gin
 - **Tasting notes:** Bitter, smooth, slick/oily mouthfeel, herbal
 
-I must confess, I don't have much love of gin, so the traditional martini gets away from me knowledge-wise.
+I must confess, I don't have much love of gin, so the traditional martini gets away from me knowledge-wise. That said, the category itself is full of some of my favorites, so it's nothing to skip over, for sure.
 
 |||
 
@@ -49,12 +52,16 @@ I must confess, I don't have much love of gin, so the traditional martini gets a
 - **Defining characteristics:** Sweetener \| Bitters \| Bourbon
 - **Tasting notes:** Sweet, spirit-forward, carmel-like stickiness
 
+The old fashioned family gives you boozy, wintery flavor profiles with thick mouthfeel, warming your chest and your hands at the same time.
+
 |||
 
 ### [[Sidecar|The Sidecar]]
 
 - Defining characteristics: Sweetener \| Lemon Juice \| Curaçao \| Cognac
 - **Tasting notes:** Tart / sour, dry, oaky, citrus
+
+The sidecar opens the door to some of the most playful, citrus-forward drinks in my repitoire.
 
 |||
 
@@ -70,24 +77,19 @@ I must confess, I don't have much love of gin, so the traditional martini gets a
     content=core_template_contents
 %}
 
-## The Collection
+<!-- ## Drinks Pending Recipes -->
 
-The below graph will take you to any of the recipes directly, as well as show you the relationships across them. Go explore!
-
-{% capture category_value %}{{ page.category }}{% endcapture %}
-{% include notes_graph.html category=category_value center_note='Core Template' height_modifier=0.7 %}
-
-## Drinks Pending Recipes
-
+{% comment %}
 {% assign notes = site.notes %}
-<ul>
+<!-- <ul> -->
 {% for note in notes %}
 {% if note.placeholder == true %}
-<li>
+<!-- <li> -->
 <!-- <a class="internal-link" href="{{ site.baseurl }}{{ note.url }}{%- if site.use_html_extension -%}.html{%- endif -%}"> -->
 {{ note.title }}
 <!-- </a> -->
-</li>
+<!-- </li> -->
 {% endif %}
 {% endfor %}
-</ul>
+<!-- </ul> -->
+{% endcomment %}
