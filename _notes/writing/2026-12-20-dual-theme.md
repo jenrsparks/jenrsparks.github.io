@@ -41,10 +41,6 @@ colors:
 
 ---
 
-<script type="text/javascript" src="{{ 'assets/scripts/masonry.js' | relative_url }}" defer></script>
-<script type="text/javascript" src="{{ 'assets/scripts/paint-card.js' | relative_url }}" defer></script>
-<script type="text/javascript" src="{{ 'assets/scripts/tabpanel.js' | relative_url }}" defer></script>
-
 For quite some time, I've been staring at this site, annoyed at how plain and flat it felt. Now that I've begun to find the energy to play with tech outside of my job once more, I decided to roll up my sleeves and finally get to it. As part of trying to sharpen my skills with AI (and frankly, doing more with the little coding time I have), I employed both GitHub Copilot and Google Gemini for this one.
 
 I'm pleased with how it came out: strong, bold colors across both warm and cool ranges; a clear title & navigation bar with an improved interactive gauge icon; a well-structured two column layout that still looks cohesive when I switch to single column layouts for specialized pages; iconography and illustration that stays consistent and scales well. I've even started building custom UI elements like tab sections & cards with consistent design elements.
