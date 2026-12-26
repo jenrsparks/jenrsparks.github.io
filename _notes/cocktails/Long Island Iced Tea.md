@@ -41,11 +41,10 @@ recipes:
       - Pour all liquors, juices, and simple syrup over the ice.
       - Stir.
       - Add the cola.
+variations:
+  - "**Long Beach Iced Tea:** substitute the cola for cranberry juice."
+  - "**Tokyo Iced Tea:** substitute the cola for Midori, a green melon liqueur."
+
 ---
 
 _The premise of a long island iced tea is equal parts hard liquor, cola, sweetener, and acid to cut. I'm sure this started with a recipe somewhere, but it rapidly evolved into our family favorite that fits perfectly in our glass pitcher. We typically make this to share with a group, though I've certainly been known to make myself a single when it's calling._
-
-## Variations
-
-- **Long Beach Iced Tea:** substitute the cola for cranberry juice.
-- **Tokyo Iced Tea:** substitute the cola for Midori, a green melon liqueur.

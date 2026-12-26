@@ -2,6 +2,8 @@
 layout: page
 ---
 
+{{ content }}
+
 <script type="text/javascript" src="{{ 'assets/scripts/tabpanel.js' | relative_url }}" defer></script>
 
 <!-- Adds `base_recipe` for use -->
@@ -93,4 +95,13 @@ tabs=labels
 content=tabs_content
 %}
 
-{{ content }}
+{% if page.variations %}
+  <section>
+    <h2>Variations</h2>
+    <ul>
+    {% for v in page.variations %}
+      <li>{{ v | markdownify }}</li>
+    {% endfor %}
+    </ul>
+  </section>
+{% endif %}
