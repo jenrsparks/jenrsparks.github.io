@@ -14,25 +14,19 @@ recipes:
       - name: Tabasco sauce
         volume: 0.25
         unit: tsp
-        parts: 1
       - name: Black pepper
         volume: 0.25
         unit: tsp
-        parts: 1
       - name: Celery salt
         volume: 0.25
         unit: tsp
-        parts: 1
       - name: Worcestershire sauce
         volume: 2
         unit: tsp
-        parts: 8
       - name: Vodka
         volume: 3
-        parts: 18
       - name: V8 juice
         volume: 12
-        parts: 72
     instructions:
       - Combine all ingredients in a mixing glass.
       - Stir well until chilled.

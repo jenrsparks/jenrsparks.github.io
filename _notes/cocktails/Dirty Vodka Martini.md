@@ -18,13 +18,10 @@ recipes:
     ingredients:
       - name: Vodka
         volume: 2
-        parts: 5
       - name: Olive brine / juice
         volume: 1
-        parts: 2
       - name: Vermouth
         volume: 0.5
-        parts: 1
       - name: Olives
         additive: 2-3
         unit: ""

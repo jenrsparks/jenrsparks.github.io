@@ -22,17 +22,13 @@ recipes:
     ingredients:
       - name: Amaretto
         volume: 2
-        parts: 8
       - name: Fresh lemon juice
         volume: 1
-        parts: 4
       - name: Simple syrup (1:1)
         volume: 0.25
-        parts: 1
       - name: Angostura bitters
         volume: 1
         unit: dash
-        parts: 1
         additive: true
       - name: Brandied cherry
         additive: true

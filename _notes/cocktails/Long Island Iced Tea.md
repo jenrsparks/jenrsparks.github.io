@@ -19,31 +19,22 @@ recipes:
         multiplier: 4
     ingredients:
       - name: Vodka
-        parts: 1
         volume: 0.5
       - name: Gin
-        parts: 1
         volume: 0.5
       - name: Rum
-        parts: 1
         volume: 0.5
       - name: Tequila
-        parts: 1
         volume: 0.5
       - name: Triple sec
-        parts: 1
         volume: 0.5
       - name: Lemon juice
-        parts: 1
         volume: 0.5
       - name: Lime juice
-        parts: 1
         volume: 0.5
       - name: Simple syrup
-        parts: 1
         volume: 0.5
       - name: Cola
-        parts: 8
         volume: 4
     instructions:
       - Fill your glass or pitcher halfway with ice.

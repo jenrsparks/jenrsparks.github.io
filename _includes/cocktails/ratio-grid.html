@@ -3,7 +3,8 @@
 {% capture ratio_description -%}
 {%- for component in include.source.ingredients -%}
 {%- unless component.additive == true -%}
-{{ ratio_separator }}{{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}
+{%- assign component_parts = include.parts[forloop.index0] | default: component.parts -%}
+{{ ratio_separator }}{{ component.name }}: {{ component_parts }} part{% unless component_parts == 1 %}s{% endunless %}
 {%- assign ratio_separator = "; " -%}
 {%- endunless -%}
 {%- endfor -%}
@@ -11,7 +12,8 @@
 
 {% for component in include.source.ingredients %}
   {% unless component.additive == true %}
-    {% assign ratio_total = ratio_total | plus: component.parts %}
+    {% assign component_parts = include.parts[forloop.index0] | default: component.parts %}
+    {% assign ratio_total = ratio_total | plus: component_parts %}
   {% endunless %}
 {% endfor %}
 
@@ -20,8 +22,9 @@
   {% for component in include.source.ingredients %}
     {% unless component.additive == true %}
       {% assign component_color = forloop.index0 | modulo: 12 %}
-      {% assign component_percentage = component.parts | times: 100.0 | divided_by: ratio_total %}
-      <span class="tg-ratio-unit tg-ratio-unit--{{ component_color }}" style="flex-basis: {{ component_percentage }}%;" title="{{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}" aria-hidden="true"></span>
+      {% assign component_parts = include.parts[forloop.index0] | default: component.parts %}
+      {% assign component_percentage = component_parts | times: 100.0 | divided_by: ratio_total %}
+      <span class="tg-ratio-unit tg-ratio-unit--{{ component_color }}" style="flex-basis: {{ component_percentage }}%;" title="{{ component.name }}: {{ component_parts }} part{% unless component_parts == 1 %}s{% endunless %}" aria-hidden="true"></span>
     {% endunless %}
   {% endfor %}
 </div>

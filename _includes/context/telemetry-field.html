@@ -39,25 +39,24 @@
     {% when "sum" %}
       <div class="tg-telemetry-val">{{ sum_total | format_volume }}{% if sum_target_unit %} {{ sum_target_unit | escape }}{% endif %}</div>
     {% when "ratio" %}
+      {% assign calculated_ratio_parts = value | volume_parts: include.volume_units, include.volume_conversions %}
       {% capture ratio_description -%}
       {%- for component in value -%}
-      {{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}{% unless forloop.last %}; {% endunless %}
+      {%- assign component_parts = calculated_ratio_parts[forloop.index0] | default: component.parts -%}
+      {{ component.name }}: {{ component_parts }} part{% unless component_parts == 1 %}s{% endunless %}{% unless forloop.last %}; {% endunless %}
       {%- endfor -%}
       {%- endcapture %}
       {% assign ratio_total = 0.0 %}
       {% for component in value %}
-        {% if component.unit != "" %}
-          <!-- conversion needed -->
-        {% else %}
-          {% assign addition = component.parts %}
-        {% endif %}
-        {% assign ratio_total = ratio_total | plus: component.parts %}
+        {% assign component_parts = calculated_ratio_parts[forloop.index0] | default: component.parts %}
+        {% assign ratio_total = ratio_total | plus: component_parts %}
       {% endfor %}
       <div class="tg-ratio-grid" role="img" aria-label="Ratio components: {{ ratio_description | strip | escape }}">
         {% for component in value %}
         {% assign component_color = forloop.index0 | modulo: 12 %}
-        {% assign component_percentage = component.parts | times: 100.0 | divided_by: ratio_total %}
-        <span class="tg-ratio-unit tg-ratio-unit--{{ component_color }}" style="flex-basis: {{ component_percentage }}%;" title="{{ component.name }}: {{ component.parts }} part{% unless component.parts == 1 %}s{% endunless %}" aria-hidden="true"></span>
+        {% assign component_parts = calculated_ratio_parts[forloop.index0] | default: component.parts %}
+        {% assign component_percentage = component_parts | times: 100.0 | divided_by: ratio_total %}
+        <span class="tg-ratio-unit tg-ratio-unit--{{ component_color }}" style="flex-basis: {{ component_percentage }}%;" title="{{ component.name }}: {{ component_parts }} part{% unless component_parts == 1 %}s{% endunless %}" aria-hidden="true"></span>
         {% endfor %}
       </div>
     {% when "icon" %}

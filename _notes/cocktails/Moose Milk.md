@@ -18,25 +18,18 @@ recipes:
     ingredients:
       - name: Cold coffee
         volume: 2
-        parts: 4
       - name: Half & half
         volume: 2
-        parts: 4
       - name: Vanilla ice cream
         volume: 3
-        parts: 6
       - name: Rum
         volume: 0.5
-        parts: 2
       - name: Whiskey
         volume: 0.5
-        parts: 2
       - name: Vodka
         volume: 0.5
-        parts: 2
       - name: Kahlua
         volume: 0.25
-        parts: 1
       - name: Nutmeg
         additive: true
         unit: "(optional)"

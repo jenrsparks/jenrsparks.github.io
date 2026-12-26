@@ -17,15 +17,12 @@ recipes:
       - name: single
         multiplier: 1
     ingredients:
-      - name: Tequila, reposado
-        volume: 1.5
-        parts: 6
-      - name: Mezcal
-        volume: 0.5
-        parts: 2
       - name: Agave Syrup
         volume: 0.25
-        parts: 1
+      - name: Tequila, reposado
+        volume: 1.5
+      - name: Mezcal
+        volume: 0.5
       - name: Angostura bitters
         volume: 2 
         unit: dashes

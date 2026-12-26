@@ -183,8 +183,9 @@ the accepted values.
 ### `ratio`
 
 Renders a proportional bar from a list of components. Each component supplies a
-name and a part count. The `parts` values are summed, and each segment receives
-a percentage of the total width.
+name and a volume. Volumes are converted to the passed target unit and reduced
+to the smallest whole-number ratio. Existing `parts` values are used as a
+fallback for components without volumes.
 
 ```yaml
 - key: ingredients
@@ -195,15 +196,21 @@ a percentage of the total width.
 ```yaml
 ingredients:
   - name: White rum
+    volume: 2
     parts: 8
   - name: Lime juice
+    volume: 1
     parts: 4
   - name: Simple syrup
+    volume: 0.75
     parts: 3
 ```
 
-The resulting bar is an 8:4:3 ratio. Component names and parts are also exposed
-through the bar's accessible description and individual segment titles.
+The resulting bar is an 8:4:3 ratio. Component names and calculated parts are
+also exposed through the bar's accessible description and individual segment
+titles.
+
+Note that specifying `parts` is optional; volumes alone are enough for the ratio.
 
 ### `sum`
 

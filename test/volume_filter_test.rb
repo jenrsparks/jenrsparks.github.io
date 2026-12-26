@@ -56,4 +56,25 @@ class VolumeFilterTest < Minitest::Test
     assert_in_delta 2.5, convert_volume(2.5, "oz", "oz", CONVERSIONS), 0.000001
     assert_in_delta 2.5, convert_volume(2.5, "dash", "oz", CONVERSIONS), 0.000001
   end
+
+  def test_calculates_reduced_integer_parts_from_mixed_units
+    components = [
+      { "name" => "Seasoning", "volume" => 0.25, "unit" => "tsp" },
+      { "name" => "Spirit", "volume" => 3 },
+      { "name" => "Juice", "volume" => 12 },
+      { "name" => "Garnish", "volume" => 20, "additive" => true }
+    ]
+
+    assert_equal [1, 72, 288, nil], volume_parts(components, "oz", CONVERSIONS)
+  end
+
+  def test_calculates_integer_parts_without_fractional_parts
+    components = [
+      { "volume" => 0.1 },
+      { "volume" => 0.25 },
+      { "volume" => 0.75 }
+    ]
+
+    assert_equal [2, 5, 15], volume_parts(components, "oz", CONVERSIONS)
+  end
 end

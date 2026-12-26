@@ -18,12 +18,10 @@ recipes:
       - name: single
         multiplier: 1
     ingredients:
-      - name: Whiskey
-        volume: 2
-        parts: 4
       - name: Soda Water
         volume: 3
-        parts: 6
+      - name: Whiskey
+        volume: 2
     instructions:
       - Pour whiskey into a glass.
       - Top with soda water.

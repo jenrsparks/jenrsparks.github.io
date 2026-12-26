@@ -19,13 +19,10 @@ recipes:
     ingredients:
       - name: Lemon juice
         volume: 0.75
-        parts: 3
       - name: Grenadine
         volume: 0.75
-        parts: 3
       - name: Applejack
         volume: 2
-        parts: 8
       - name: Peychaud's bitters
         volume: 1
         additive: true

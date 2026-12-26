@@ -15,18 +15,14 @@ recipes:
       - name: single
         multiplier: 1
     ingredients:
-      - name: Blanco tequila
-        volume: 2
-        parts: 8
       - name: Cointreau
         volume: 0.75
-        parts: 3
       - name: Lime juice
         volume: 1
-        parts: 4
       - name: Agave nectar
         volume: 4
-        parts: 16
+      - name: Blanco tequila
+        volume: 2
       - name: Salt
         additive: true
         unit: ""

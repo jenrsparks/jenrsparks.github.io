@@ -24,19 +24,40 @@ module VolumeFilter
   end
 
   def convert_volume(value, source_unit, target_unit, conversions)
-    rational = Rational(value.to_s)
-    source_factor = volume_unit_factor(source_unit, conversions)
-    target_factor = volume_unit_factor(target_unit, conversions)
-
-    return rational.to_f unless source_factor && target_factor
-
-    (rational * source_factor / target_factor).to_f
+    convert_volume_rational(value, source_unit, target_unit, conversions).to_f
   rescue ArgumentError, ZeroDivisionError
     begin
       Float(value)
     rescue ArgumentError, TypeError
       value
     end
+  end
+
+  def volume_parts(components, target_unit, conversions)
+    converted_volumes = Array(components).map do |component|
+      next if component["additive"] == true || component[:additive] == true
+
+      volume = component["volume"] || component[:volume]
+      next if volume.nil?
+
+      unit = if component.key?("unit") || component.key?(:unit)
+               component["unit"] || component[:unit]
+             end
+      unit = target_unit if unit.nil? || unit.to_s.empty?
+      convert_volume_rational(volume, unit, target_unit, conversions)
+    rescue ArgumentError, ZeroDivisionError
+      nil
+    end
+
+    common_denominator = converted_volumes.compact.map(&:denominator).reduce(1, :lcm)
+    integer_values = converted_volumes.map do |volume|
+      next if volume.nil?
+
+      (volume * common_denominator).numerator
+    end
+    divisor = integer_values.compact.map(&:abs).reject(&:zero?).reduce(&:gcd) || 1
+
+    integer_values.map { |volume| volume.nil? ? nil : volume / divisor }
   end
 
   private
@@ -70,6 +91,16 @@ module VolumeFilter
     end
 
     nil
+  end
+
+  def convert_volume_rational(value, source_unit, target_unit, conversions)
+    rational = Rational(value.to_s)
+    source_factor = volume_unit_factor(source_unit, conversions)
+    target_factor = volume_unit_factor(target_unit, conversions)
+
+    return rational unless source_factor && target_factor
+
+    rational * source_factor / target_factor
   end
 
   def normalize_volume_unit(unit)

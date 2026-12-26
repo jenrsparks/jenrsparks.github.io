@@ -23,10 +23,8 @@ recipes:
     ingredients:
       - name: Vermouth
         volume: 2
-        parts: 1
       - name: Gin
         volume: 4
-        parts: 2
       - name: Olives, lemon twist, or cocktail onion
         additive: true
         unit: "(Optional)"
@@ -40,10 +38,8 @@ recipes:
     ingredients:
       - name: Vermouth
         volume: 1
-        parts: 1
       - name: Gin
         volume: 5
-        parts: 5
   - name: Hemingway Dry
     servings:
       - name: single
@@ -51,10 +47,8 @@ recipes:
     ingredients:
       - name: Vermouth
         volume: 0.1
-        parts: 1
       - name: Gin
         volume: 2
-        parts: 20
     instructions:
       - Swirl a bit of vermouth in the glass; discard the excess from the glass if it truly offends you.
       - Add gin & ice; stir.

@@ -22,13 +22,10 @@ recipes:
     ingredients:
       - name: Orange juice
         volume: 1
-        parts: 4
       - name: Grand Marnier
         volume: 0.25
-        parts: 1
       - name: Champagne
         volume: 3
-        parts: 12
     instructions:
       - Pour orange juice and grand marnier into a mixing glass.
       - Add champagne on top.
@@ -42,13 +39,10 @@ recipes:
     ingredients:
       - name: Orange juice
         volume: 1.25
-        parts: 5
       - name: Grand Marnier
         volume: 0.25
-        parts: 1
       - name: Prosecco
         volume: 3
-        parts: 12
     instructions:
       - Pour orange juice and grand marnier into a mixing glass.
       - Add prosecco on top.

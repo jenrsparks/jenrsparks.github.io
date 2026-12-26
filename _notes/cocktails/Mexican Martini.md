@@ -16,21 +16,16 @@ recipes:
       - name: single
         multiplier: 1
     ingredients:
-      - name: Tequila, Reposado
-        volume: 2
-        parts: 2
-      - name: Cointreau
-        volume: 1
-        parts: 1
-      - name: Lime juice
-        volume: 1
-        parts: 1
-      - name: Orange juice
-        volume: 0.75
-        parts: 0.75
       - name: Olive brine
         volume: 0.5
-        parts: 0.5
+      - name: Orange juice
+        volume: 0.75
+      - name: Lime juice
+        volume: 1
+      - name: Cointreau
+        volume: 1
+      - name: Tequila, Reposado
+        volume: 2
       - name: Salt, coarse
         additive: true
         unit: ""

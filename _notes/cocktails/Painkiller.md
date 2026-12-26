@@ -16,18 +16,14 @@ recipes:
       - name: single
         multiplier: 1
     ingredients:
-      - name: Pineapple juice
-        volume: 3
-        parts: 3
-      - name: Orange juice
-        volume: 1
-        parts: 1
-      - name: Dark rum
-        volume: 2
-        parts: 2
       - name: Whole milk or non-dairy milk
         volume: 1
-        parts: 1
+      - name: Orange juice
+        volume: 1
+      - name: Pineapple juice
+        volume: 3
+      - name: Dark rum
+        volume: 2
       - name: Nutmeg
         additive: true
         unit: ""

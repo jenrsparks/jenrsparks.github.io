@@ -20,13 +20,11 @@ recipes:
       - name: single
         multiplier: 1
     ingredients:
-      - name: Whiskey, bourbon or rye
-        volume: 2
-        parts: 4
       - name: Sugar
         volume: 1
-        unit: cube
-        additive: true
+        unit: tsp
+      - name: Whiskey, bourbon or rye
+        volume: 2
       - name: Angostura bitters
         volume: 2
         unit: dashes

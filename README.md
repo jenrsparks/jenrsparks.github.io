@@ -75,6 +75,10 @@ When an ingredient has a supported volume unit, its amount is converted to
 tablespoons, fluid ounces, cups, milliliters, and liters. Unknown units preserve
 their numeric amount rather than pretending they have a known conversion.
 
+Part counts and ratio segments are derived from the converted volumes and
+reduced to the smallest whole-number ratio. Recipes do not need to keep manual
+`parts` values in sync with their volumes; very large part counts are supported.
+
 ## License
 
 Source code is available under the [MIT license](LICENSE.md). Please respect it.

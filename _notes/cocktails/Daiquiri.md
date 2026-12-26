@@ -15,13 +15,10 @@ recipes:
     ingredients:
       - name: White rum
         volume: 2
-        parts: 8
       - name: Lime juice
         volume: 1
-        parts: 4
       - name: Simple syrup
         volume: 0.75
-        parts: 3
       - name: Lime wedge
         additive: true
         unit: ""

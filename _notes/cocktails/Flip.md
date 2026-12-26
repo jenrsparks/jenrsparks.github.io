@@ -22,13 +22,10 @@ recipes:
     ingredients:
       - name: Rich syrup (2:1)
         volume: 0.5
-        parts: 1
       - name: Egg, white + yolk
         volume: 1.5
-        parts: 3
       - name: Spirit
         volume: 2
-        parts: 4
       - name: Nutmeg
         additive: true
         unit: dash (optional)

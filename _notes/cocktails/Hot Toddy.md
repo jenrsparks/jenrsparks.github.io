@@ -12,16 +12,12 @@ recipes:
     ingredients:
       - name: Lemon juice
         volume: 0.25
-        parts: 0.5
       - name: Honey
         volume: 0.5
-        parts: 1
-      - name: Whiskey
-        volume: 1.5
-        parts: 3
       - name: Tea, preferably non-caffeinated
         volume: 8
-        parts: 16
+      - name: Whiskey
+        volume: 1.5
     instructions:
       - Place honey in cup first, then pour the hot tea over it.
       - Add juice and whiskey.

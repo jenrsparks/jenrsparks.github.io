@@ -55,7 +55,7 @@ class CocktailInclusionsTest < Minitest::Test
 
     assert_equal ["Spirit", "Salt", "Citrus", "Color", "Spice"], rows.map { |row| row.at_css(".tg-cocktail-ingredient-name").text.strip }
     assert_equal ["2 oz", "salt rim", "1 oz", "0 drops", "-"], rows.map { |row| row.at_css(".tg-cocktail-ingredient-volume").text.strip }
-    assert_equal ["2 parts", "-", "1 pt", "-", "-"], rows.map { |row| row.at_css(".tg-cocktail-ingredient-parts").text.strip }
+    assert_equal ["2 parts", "-", "1 part", "-", "-"], rows.map { |row| row.at_css(".tg-cocktail-ingredient-parts").text.strip }
     assert_equal "3 oz", section.at_css(".tg-cocktail-total-volume").text.strip
     assert rows[2].at_css(".tg-cocktail-ingredient-marker.tg-ratio-unit--2")
     assert section.at_css(".tg-ratio-grid .tg-ratio-unit--2")
@@ -105,6 +105,7 @@ class CocktailInclusionsTest < Minitest::Test
     assert_equal "3¾ oz", section.at_css(".tg-cocktail-total-volume").text.strip
     volumes = section.css(".tg-cocktail-ingredient-volume").map { |volume| volume.text.strip }
     assert_equal ["2 oz", "1 oz", "¾ oz", ""], volumes
+    assert note.data["recipes"].first["ingredients"].all? { |ingredient| !ingredient.key?("parts") }
     assert_equal 3, section.css(".tg-ratio-grid .tg-ratio-unit").length
     assert_includes section.text, "Lime wedge"
   end
@@ -114,6 +115,15 @@ class CocktailInclusionsTest < Minitest::Test
     section = render_cocktail(note.data).at_css(".tg-cocktail-ingredients")
 
     assert_equal "~15½ oz", section.at_css(".tg-cocktail-total-volume").text.strip
+    assert_equal "371 parts", section.at_css(".tg-cocktail-total-parts").text.strip
+    assert_equal [
+      "Tabasco sauce: 1 part",
+      "Black pepper: 1 part",
+      "Celery salt: 1 part",
+      "Worcestershire sauce: 8 parts",
+      "Vodka: 72 parts",
+      "V8 juice: 288 parts"
+    ], section.css(".tg-ratio-grid .tg-ratio-unit").map { |segment| segment["title"] }
   end
 
   def test_telemetry_sum_converts_mixed_units_and_excludes_additives
@@ -136,6 +146,28 @@ class CocktailInclusionsTest < Minitest::Test
     telemetry = Nokogiri::HTML.fragment(html).at_css(".tg-telemetry-val")
 
     assert_equal "~1⅛ oz", telemetry.text.strip
+  end
+
+  def test_telemetry_ratio_calculates_integer_parts_from_volumes
+    source = { "ingredients" => [
+      { "name" => "Spirit", "volume" => 1, "parts" => 10 },
+      { "name" => "Syrup", "volume" => 3, "unit" => "tsp", "parts" => 1 }
+    ] }
+    field = { "key" => "ingredients", "label" => "Ratio", "type" => "ratio" }
+    html = @site.liquid_renderer.file("ratio-telemetry-test")
+      .parse("{% include context/telemetry-field.html source=source field=field volume_units='oz' volume_conversions=conversions %}")
+      .render!(
+        {
+          "source" => source,
+          "field" => field,
+          "conversions" => @site.data["volume_conversions"]
+        },
+        registers: { site: @site }
+      )
+    grid = Nokogiri::HTML.fragment(html).at_css(".tg-ratio-grid")
+
+    assert_equal "Ratio components: Spirit: 2 parts; Syrup: 1 part", grid["aria-label"]
+    assert_equal ["Spirit: 2 parts", "Syrup: 1 part"], grid.css(".tg-ratio-unit").map { |segment| segment["title"] }
   end
 
   private

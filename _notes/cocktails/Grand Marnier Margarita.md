@@ -17,18 +17,14 @@ recipes:
       - name: single
         multiplier: 1
     ingredients:
-      - name: "tequila, a\u00F1ejo or reposado"
-        parts: 2
-        volume: 2
       - name: "lemon juice"
-        parts: 0.75
         volume: 0.75
       - name: "honey syrup (recipe below)"
-        parts: 0.75
         volume: 0.75
       - name: "grand marnier"
-        parts: 0.5
         volume: 0.5
+      - name: "tequila, a\u00F1ejo or reposado"
+        volume: 2
       - name: Salt
         additive: true
         unit: ""
