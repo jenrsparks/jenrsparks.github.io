@@ -5,6 +5,15 @@ require_relative "../_plugins/volume_filter"
 class VolumeFilterTest < Minitest::Test
   include VolumeFilter
 
+  CONVERSIONS = {
+    "units" => {
+      "tsp" => { "aliases" => ["tsp", "teaspoon", "teaspoons"], "milliliters" => "4.92892159375" },
+      "tbsp" => { "aliases" => ["tbsp", "tablespoon", "tablespoons"], "milliliters" => "14.78676478125" },
+      "oz" => { "aliases" => ["oz", "ounce", "ounces", "fl oz"], "milliliters" => "29.5735295625" },
+      "ml" => { "aliases" => ["ml", "milliliter", "milliliters"], "milliliters" => "1" }
+    }
+  }.freeze
+
   def test_formats_whole_numbers_without_decimal_trailing
     assert_equal "8", format_volume("8.0")
   end
@@ -19,11 +28,32 @@ class VolumeFilterTest < Minitest::Test
     assert_equal "2⅞", format_volume("2.875")
   end
 
-  def test_trims_fallback_decimal_trailing_zeroes
-    assert_equal "1.3", format_volume("1.300")
+  def test_rounds_to_nearest_eighth_and_marks_approximation
+    assert_equal "~1¼", format_volume("1.300")
+    assert_equal "~1⅜", format_volume("1.3125")
+    assert_equal "~15½", format_volume("15.458333333333332")
+  end
+
+  def test_rounds_negative_values_to_nearest_eighth
+    assert_equal "~-½", format_volume("-0.51")
   end
 
   def test_preserves_unrecognized_input
     assert_equal "unknown", format_volume("unknown")
+  end
+
+  def test_converts_mixed_volume_units
+    assert_in_delta 0.5, convert_volume(3, "tsp", "oz", CONVERSIONS), 0.000001
+    assert_in_delta 1.5, convert_volume(3, "tbsp", "oz", CONVERSIONS), 0.000001
+    assert_in_delta 29.5735295625, convert_volume(1, "oz", "ml", CONVERSIONS), 0.000001
+  end
+
+  def test_normalizes_unit_aliases
+    assert_in_delta 1.0, convert_volume(6, "teaspoons", "oz", CONVERSIONS), 0.000001
+  end
+
+  def test_identity_and_unknown_units_preserve_numeric_value
+    assert_in_delta 2.5, convert_volume(2.5, "oz", "oz", CONVERSIONS), 0.000001
+    assert_in_delta 2.5, convert_volume(2.5, "dash", "oz", CONVERSIONS), 0.000001
   end
 end

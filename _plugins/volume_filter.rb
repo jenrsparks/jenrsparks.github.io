@@ -16,24 +16,64 @@ module VolumeFilter
   def format_volume(value)
     rational = Rational(value.to_s)
     eighths = rational * 8
-    return format_decimal(rational) unless eighths.denominator == 1
-
-    total_eighths = eighths.numerator
-    whole = total_eighths.div(8)
-    remainder = total_eighths.remainder(8)
-
-    return whole.to_s if remainder.zero?
-
-    fraction = EIGHTH_FRACTIONS.fetch(remainder)
-    whole.positive? ? "#{whole}#{fraction}" : fraction
+    rounded_eighths = eighths.round
+    prefix = rounded_eighths == eighths ? "" : "~"
+    "#{prefix}#{format_eighths(rounded_eighths)}"
   rescue ArgumentError, ZeroDivisionError
     value.to_s
   end
 
+  def convert_volume(value, source_unit, target_unit, conversions)
+    rational = Rational(value.to_s)
+    source_factor = volume_unit_factor(source_unit, conversions)
+    target_factor = volume_unit_factor(target_unit, conversions)
+
+    return rational.to_f unless source_factor && target_factor
+
+    (rational * source_factor / target_factor).to_f
+  rescue ArgumentError, ZeroDivisionError
+    begin
+      Float(value)
+    rescue ArgumentError, TypeError
+      value
+    end
+  end
+
   private
 
-  def format_decimal(rational)
-    format("%.4f", rational.to_f).sub(/\.?0+\z/, "")
+  def format_eighths(total_eighths)
+    sign = total_eighths.negative? ? "-" : ""
+    total_eighths = total_eighths.abs
+    whole = total_eighths.div(8)
+    remainder = total_eighths.remainder(8)
+
+    return "#{sign}#{whole}" if remainder.zero?
+
+    fraction = EIGHTH_FRACTIONS.fetch(remainder)
+    whole.positive? ? "#{sign}#{whole}#{fraction}" : "#{sign}#{fraction}"
+  end
+
+  def volume_unit_factor(unit, conversions)
+    return nil unless unit && conversions
+
+    normalized_unit = normalize_volume_unit(unit)
+    return nil if normalized_unit.empty?
+
+    units = conversions["units"] || conversions[:units] || {}
+    units.each do |canonical_unit, definition|
+      canonical = canonical_unit.to_s
+      aliases = definition["aliases"] || definition[:aliases] || []
+      milliliters = definition["milliliters"] || definition[:milliliters]
+      return Rational(milliliters.to_s) if
+        normalize_volume_unit(canonical) == normalized_unit ||
+        aliases.any? { |alias_unit| normalize_volume_unit(alias_unit) == normalized_unit }
+    end
+
+    nil
+  end
+
+  def normalize_volume_unit(unit)
+    unit.to_s.downcase.strip.gsub(/[.\s_-]+/, " ").strip
   end
 end
 

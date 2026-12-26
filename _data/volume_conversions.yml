@@ -1,0 +1,43 @@
+units:
+  tsp:
+    aliases:
+      - tsp
+      - teaspoon
+      - teaspoons
+    milliliters: "4.92892159375"
+  tbsp:
+    aliases:
+      - tbsp
+      - tablespoon
+      - tablespoons
+    milliliters: "14.78676478125"
+  oz:
+    aliases:
+      - oz
+      - ounce
+      - ounces
+      - fl oz
+      - fluid ounce
+      - fluid ounces
+    milliliters: "29.5735295625"
+  cup:
+    aliases:
+      - cup
+      - cups
+    milliliters: "236.5882365"
+  ml:
+    aliases:
+      - ml
+      - milliliter
+      - milliliters
+      - millilitre
+      - millilitres
+    milliliters: "1"
+  l:
+    aliases:
+      - l
+      - liter
+      - liters
+      - litre
+      - litres
+    milliliters: "1000"

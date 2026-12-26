@@ -5,13 +5,21 @@
   {% if value and value.size > 0 %}
     {% if include.field.type == "sum" %}
       {% assign sum_total = 0.0 %}
+      {% assign sum_target_unit = include.volume_units | default: include.field.unit %}
       {% assign found_sum_value = false %}
       {% for component in value %}
-        {% assign component_value = component[include.field.sum_key] %}
-        {% if component_value %}
-          {% assign found_sum_value = true %}
-          {% assign sum_total = sum_total | plus: component_value %}
-        {% endif %}
+        {% unless component.additive == true %}
+          {% assign component_value = component[include.field.sum_key] %}
+          {% if component_value %}
+            {% assign component_unit = component.unit %}
+            {% if component_unit == nil or component_unit == empty %}
+              {% assign component_unit = sum_target_unit %}
+            {% endif %}
+            {% assign converted_component_value = component_value | convert_volume: component_unit, sum_target_unit, include.volume_conversions %}
+            {% assign found_sum_value = true %}
+            {% assign sum_total = sum_total | plus: converted_component_value %}
+          {% endif %}
+        {% endunless %}
       {% endfor %}
       {% if found_sum_value and sum_total > 0 %}
         {% assign has_value = true %}
@@ -29,7 +37,7 @@
   <div class="tg-telemetry-label">{{ include.field.label }}</div>
   {% case include.field.type %}
     {% when "sum" %}
-      <div class="tg-telemetry-val">{{ sum_total | format_volume }}{% if include.field.unit %} {{ include.field.unit }}{% endif %}</div>
+      <div class="tg-telemetry-val">{{ sum_total | format_volume }}{% if sum_target_unit %} {{ sum_target_unit | escape }}{% endif %}</div>
     {% when "ratio" %}
       {% capture ratio_description -%}
       {%- for component in value -%}

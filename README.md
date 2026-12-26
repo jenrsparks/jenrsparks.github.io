@@ -70,6 +70,11 @@ displayed on its own. Units are shown as written; use `additive: true` for
 amounts that should not be included in the recipe's total volume. The existing
 recipe-level `garnish` field remains separate.
 
+When an ingredient has a supported volume unit, its amount is converted to
+`volume_units` before the total is calculated. Supported units include teaspoons,
+tablespoons, fluid ounces, cups, milliliters, and liters. Unknown units preserve
+their numeric amount rather than pretending they have a known conversion.
+
 ## License
 
 Source code is available under the [MIT license](LICENSE.md). Please respect it.

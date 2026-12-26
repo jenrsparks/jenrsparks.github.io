@@ -79,6 +79,8 @@ Each field uses a common structure:
 | `sort` | `icon-list` | Sorts values naturally before rendering. |
 | `sum_key` | `sum` | Property on each array item to add together. |
 | `unit` | `sum` | Optional unit appended to the calculated value. |
+| `volume_units` | `sum` | Optional page-level target unit for converting component volumes. |
+| `volume_conversions` | `sum` | Shared unit conversion registry passed by the cocktail context include. |
 
 The field component emits no output when `key` is missing or empty. This means
 front matter can remain sparse while the strip only shows available information.
@@ -221,13 +223,20 @@ ingredients:
   - name: White rum
     volume: 2
     parts: 8
+    unit: oz
   - name: Lime juice
     volume: 1
     parts: 4
+    unit: oz
   - name: Simple syrup
     volume: 0.75
     parts: 3
+    unit: oz
 ```
+
+For mixed-unit sums, set `volume_units` on the page and pass
+`volume_conversions` through the context include. Each component's `unit`
+overrides the target unit for conversion; omitted units use `volume_units`.
 
 This example calculates `2 + 1 + 0.75` and displays `3¾ oz`. Do not add a
 separate front-matter `volume` field for contexts using this renderer.

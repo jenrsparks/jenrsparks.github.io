@@ -6,7 +6,7 @@
   {% if field.key == "ingredients" and base_recipe %}
     {% assign field_source = base_recipe %}
   {% endif %}
-  {% include context/telemetry-field.html source=field_source field=field %}
+  {% include context/telemetry-field.html source=field_source field=field volume_units=page.volume_units volume_conversions=site.data.volume_conversions %}
 {% endfor %}
 {% endcapture %}
 {% assign rendered_fields = rendered_fields | strip %}

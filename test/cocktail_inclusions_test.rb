@@ -109,6 +109,35 @@ class CocktailInclusionsTest < Minitest::Test
     assert_includes section.text, "Lime wedge"
   end
 
+  def test_bloody_mary_mixed_units_are_converted_for_total
+    note = @site.collections["notes"].docs.find { |document| document.data["title"] == "Bloody Mary" }
+    section = render_cocktail(note.data).at_css(".tg-cocktail-ingredients")
+
+    assert_equal "~15½ oz", section.at_css(".tg-cocktail-total-volume").text.strip
+  end
+
+  def test_telemetry_sum_converts_mixed_units_and_excludes_additives
+    source = { "ingredients" => [
+      { "name" => "Spirit", "volume" => 1, "unit" => "oz" },
+      { "name" => "Syrup", "volume" => 1, "unit" => "tsp" },
+      { "name" => "Bitters", "volume" => 10, "unit" => "dash", "additive" => true }
+    ] }
+    field = { "key" => "ingredients", "label" => "Volume", "type" => "sum", "sum_key" => "volume" }
+    html = @site.liquid_renderer.file("sum-test")
+      .parse("{% include context/telemetry-field.html source=source field=field volume_units='oz' volume_conversions=conversions %}")
+      .render!(
+        {
+          "source" => source,
+          "field" => field,
+          "conversions" => @site.data["volume_conversions"]
+        },
+        registers: { site: @site }
+      )
+    telemetry = Nokogiri::HTML.fragment(html).at_css(".tg-telemetry-val")
+
+    assert_equal "~1⅛ oz", telemetry.text.strip
+  end
+
   private
 
   def render_cocktail(page)

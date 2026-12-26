@@ -1,6 +1,6 @@
 {% capture rendered_fields %}
 {% for field in include.fields %}
-{% include context/telemetry-field.html source=include.source field=field %}
+{% include context/telemetry-field.html source=include.source field=field volume_units=include.volume_units volume_conversions=include.volume_conversions %}
 {% endfor %}
 {% endcapture %}
 {% assign rendered_fields = rendered_fields | strip %}

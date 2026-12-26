@@ -16,7 +16,14 @@ layout: page
     {% assign recipe_total_parts = 0 %}
     {% for ingredient in recipe.ingredients %}
       {% unless ingredient.additive == true %}
-        {% assign recipe_volume = recipe_volume | plus: ingredient.volume %}
+        {% if ingredient.volume != nil %}
+          {% assign ingredient_unit = ingredient.unit %}
+          {% if ingredient_unit == nil or ingredient_unit == empty %}
+            {% assign ingredient_unit = page.volume_units %}
+          {% endif %}
+          {% assign converted_volume = ingredient.volume | convert_volume: ingredient_unit, page.volume_units, site.data.volume_conversions %}
+          {% assign recipe_volume = recipe_volume | plus: converted_volume %}
+        {% endif %}
         {% assign recipe_total_parts = recipe_total_parts | plus: ingredient.parts %}
       {% endunless %}
     {% endfor %}
@@ -33,7 +40,7 @@ layout: page
       <div class="tg-cocktail-ingredient{% if ingredient.additive == true %} tg-cocktail-ingredient--garnish{% endif %}">
         <dt class="tg-cocktail-ingredient-amount">
           <span class="tg-cocktail-ingredient-volume">{% if ingredient.volume != nil %}{{ ingredient.volume | format_volume }}{% if ingredient.unit != nil %}{% assign ingredient_unit = ingredient.unit %}{% else %}{% assign ingredient_unit = page.volume_units %}{% endif %}{% if ingredient_unit != nil and ingredient_unit != empty %} {{ ingredient_unit | escape }}{% endif %}{% elsif ingredient.unit != nil %}{{ ingredient.unit | escape }}{% else %}-{% endif %}</span>
-          <span class="tg-cocktail-ingredient-parts">{% if ingredient.additive == true %}-{% elsif ingredient.parts == 1 %}1 pt{% else %}{{ ingredient.parts }} parts{% endif %}</span>
+          <span class="tg-cocktail-ingredient-parts">{% if ingredient.additive == true %}-{% elsif ingredient.parts == 1 %}1 part{% else %}{{ ingredient.parts }} parts{% endif %}</span>
         </dt>
         <dd class="tg-cocktail-ingredient-name">
           <span class="tg-cocktail-ingredient-marker {% if ingredient.additive == true %}tg-cocktail-ingredient-marker--garnish{% else %}tg-ratio-unit--{{ ingredient_color }}{% endif %}" aria-hidden="true"></span>
