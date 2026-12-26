@@ -62,6 +62,11 @@
     border-radius: 0 0 6px 6px;
 }
 
+.tg-tabs--single .tg-tabpanel {
+    border-top: 1px solid var(--tab-border);
+    border-radius: 6px;
+}
+
 .tg-tabpanel[hidden] {
     display: none;
 }

@@ -11,6 +11,13 @@
 {%- assign panel_bgs = include.panel_bgs | split: "|" -%}
 {%- assign group_id = include.id | default: "tabs" -%}
 
+{% if labels.size == 1 %}
+<div class="tg-tabs tg-tabs--single" markdown="0">
+  <div class="tg-tabpanel">
+    {{ panels.first | strip }}
+  </div>
+</div>
+{% else %}
 <div class="tg-tabs" data-tabs markdown="0">
   <div class="tg-tablist" role="tablist" aria-label="{{ include.label | default: 'View mode' }}">
     {%- for label in labels -%}
@@ -35,4 +42,5 @@
   </div>
   {%- endfor -%}
 </div>
+{% endif %}
 {%- assign tabs_content = nil -%}

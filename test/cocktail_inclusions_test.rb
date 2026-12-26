@@ -112,7 +112,8 @@ class CocktailInclusionsTest < Minitest::Test
 
   def test_bloody_mary_mixed_units_are_converted_for_total
     note = @site.collections["notes"].docs.find { |document| document.data["title"] == "Bloody Mary" }
-    section = render_cocktail(note.data).at_css(".tg-cocktail-ingredients")
+    cocktail = render_cocktail(note.data)
+    section = cocktail.at_css(".tg-cocktail-ingredients")
 
     assert_equal "~15½ oz", section.at_css(".tg-cocktail-total-volume").text.strip
     assert_equal "371 parts", section.at_css(".tg-cocktail-total-parts").text.strip
@@ -124,6 +125,23 @@ class CocktailInclusionsTest < Minitest::Test
       "Vodka: 72 parts",
       "V8 juice: 288 parts"
     ], section.css(".tg-ratio-grid .tg-ratio-unit").map { |segment| segment["title"] }
+    assert cocktail.at_css(".tg-tabs--single")
+    assert cocktail.at_css(".tg-tabs--single .tg-tabpanel")
+    refute cocktail.at_css(".tg-tablist")
+    refute cocktail.at_css("[role='tab']")
+    refute cocktail.at_css("[role='tabpanel']")
+  end
+
+  def test_multiple_recipes_render_with_tabs
+    page = { "volume_units" => "oz", "recipes" => [
+      { "name" => "Base", "ingredients" => [{ "name" => "Spirit", "volume" => 1 }] },
+      { "name" => "Variation", "ingredients" => [{ "name" => "Spirit", "volume" => 2 }] }
+    ] }
+    cocktail = render_cocktail(page)
+
+    assert_equal ["Original", "Variation"], cocktail.css("[role='tab']").map { |tab| tab.text.strip }
+    assert_equal 2, cocktail.css("[role='tabpanel']").length
+    assert cocktail.at_css(".tg-tabs")
   end
 
   def test_telemetry_sum_converts_mixed_units_and_excludes_additives
