@@ -1,0 +1,57 @@
+criteria:
+  - title: Number and availability of ingredients
+    tiers:
+      - label: Easy
+        description: 2-4 ingredients, commonly available or easily swapped
+        label_class: tg-difficulty-step--1-text
+      - label: Intermediate
+        description: 5-7 ingredients, or 1-2 less common ingredients
+        label_class: tg-difficulty-step--2-text
+      - label: Advanced
+        description: 8+ ingredients, rare or specialized ingredients that are harder to obtain
+        label_class: tg-difficulty-step--3-text
+      - label: Expert
+        description: Home-prepared or modified ingredients requiring prep ahead of time
+        label_class: tg-difficulty-step--4-text
+  - title: Equipment required
+    tiers:
+      - label: Easy
+        description: No tools needed, or common kitchen equipment
+        label_class: tg-difficulty-step--1-text
+      - label: Intermediate
+        description: Some basic bar tools needed, like a shaker or strainer
+        label_class: tg-difficulty-step--2-text
+      - label: Advanced
+        description: Less common bar tools like a muddler, jigger, or microplaner
+        label_class: tg-difficulty-step--3-text
+      - label: Expert
+        description: Rare or specialized tools
+        label_class: tg-difficulty-step--4-text
+  - title: Special techniques required
+    tiers:
+      - label: Easy
+        description: No special techniques needed
+        label_class: tg-difficulty-step--1-text
+      - label: Intermediate
+        description: Some basic techniques like shaking or stirring
+        label_class: tg-difficulty-step--2-text
+      - label: Advanced
+        description: More complex techniques like muddling or layering
+        label_class: tg-difficulty-step--3-text
+      - label: Expert
+        description: Rare or difficult techniques
+        label_class: tg-difficulty-step--4-text
+  - title: Error tolerance
+    tiers:
+      - label: Easy
+        description: Forgiving ratios and flavors
+        label_class: tg-difficulty-step--1-text
+      - label: Intermediate
+        description: Some care needed; flavor balance is more easily thrown off
+        label_class: tg-difficulty-step--2-text
+      - label: Advanced
+        description: Easy to make mistakes due to complexity or precision needed
+        label_class: tg-difficulty-step--3-text
+      - label: Expert
+        description: Very easy to mess up; needs careful attention
+        label_class: tg-difficulty-step--4-text

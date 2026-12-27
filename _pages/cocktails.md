@@ -25,7 +25,7 @@ Leaning on the [Cocktail Codex](https://app.thestorygraph.com/books/4d477c60-4b1
 - **Defining characteristics:** Sweetener \| Lime Juice \| Rum
 - **Tasting notes:** Sharp, bright, slightly viscous mouthfeel
 
-Daiquiri and most of its decendents are classics I fall back to when I can't decide or just want a bright pickup for my evening.
+The traditional daiquiri and most of its decendents are classics I fall back to when I can't decide or just want a bright pickup for my evening.
 
 |||
 
@@ -93,3 +93,9 @@ The sidecar opens the door to some of the most playful, citrus-forward drinks in
 {% endfor %}
 <!-- </ul> -->
 {% endcomment %}
+
+## Difficulty System
+
+I'm a fan of simplicity to get a big bang for the buck, but sometimes, things just _can't_ be easy all the time. To try to designate that and set expectation, I've flagged each cocktail recipe with a difficulty indicator, based on several criteria:
+
+{% include tiered-list.html criteria=site.data.cocktails.difficulty.criteria %}

@@ -1,0 +1,28 @@
+{% comment %}
+Renders criteria with a shared set of ordered tiers.
+
+Required:
+- criteria: Array of objects with `title` and `tiers`
+- each tier: Object with `label` and `description`
+
+Optional:
+- each criterion or tier: `class` added to its wrapper
+- each tier: `label_class` added to its label
+{% endcomment %}
+<dl class="tg-tiered-list{% if include.class %} {{ include.class | escape }}{% endif %}">
+  {% for criterion in include.criteria %}
+  <div class="tg-tiered-list__criterion{% if criterion.class %} {{ criterion.class | escape }}{% endif %}">
+    <dt class="tg-tiered-list__heading">{{ criterion.title | escape }}</dt>
+    <dd class="tg-tiered-list__definition">
+      <ul class="tg-tiered-list__tiers">
+        {% for tier in criterion.tiers %}
+        <li class="tg-tiered-list__tier{% if tier.class %} {{ tier.class | escape }}{% endif %}">
+          <span class="tg-tiered-list__label{% if tier.label_class %} {{ tier.label_class | escape }}{% endif %}">{{ tier.label | escape }}</span>
+          <span class="tg-tiered-list__description">{{ tier.description | escape }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </dd>
+  </div>
+  {% endfor %}
+</dl>

@@ -848,16 +848,32 @@ time.tg-telemetry-val {
     background: var(--tg-accent-teal);
   }
 
+  &--1-text {
+    color: var(--tg-accent-teal);
+  }
+
   &--2 {
     background: var(--tg-accent-amber);
+  }
+
+  &--2-text {
+    color: var(--tg-accent-amber);
   }
 
   &--3 {
     background: var(--tg-accent-rust);
   }
 
+  &--3-text {
+    color: var(--tg-accent-rust);
+  }
+
   &--4 {
     background: var(--tg-accent-eggplant);
+  }
+
+  &--4-text {
+    color: var(--tg-accent-eggplant);
   }
 }
 
@@ -865,6 +881,66 @@ time.tg-telemetry-val {
   color: var(--tg-accent-rust);
   font-size: 0.72rem;
   line-height: 1.4;
+}
+
+.tg-tiered-list {
+  --tg-tier-label-width: 8rem;
+  margin: 1.25rem 0;
+}
+
+.tg-tiered-list__criterion {
+  padding: 1.15rem 0 1.25rem;
+}
+
+.tg-tiered-list__heading {
+  margin: 0 0 0.65rem;
+  color: var(--tg-text-primary);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.tg-tiered-list__definition {
+  margin: 0;
+}
+
+.tg-tiered-list__tiers {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tg-tiered-list__tier {
+  display: grid;
+  grid-template-columns: var(--tg-tier-label-width) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0 1rem;
+}
+
+.tg-tiered-list__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+.tg-tiered-list__description {
+  min-width: 0;
+  color: var(--tg-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .tg-tiered-list__tier {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
 }
 
 .tg-equipment-icons {

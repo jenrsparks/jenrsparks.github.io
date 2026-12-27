@@ -28,6 +28,25 @@ class CocktailInclusionsTest < Minitest::Test
     refute grid.at_css(".tg-ratio-unit--1")
   end
 
+  def test_tiered_list_renders_criteria_and_custom_label_classes
+    criteria = [{
+      "title" => "Ingredients",
+      "tiers" => [
+        { "label" => "Easy", "description" => "Few items", "label_class" => "is-easy" },
+        { "label" => "Expert", "description" => "Specialized items" }
+      ]
+    }]
+    html = @site.liquid_renderer.file("tiered-list-test")
+      .parse("{% include tiered-list.html criteria=criteria %}")
+      .render!({ "criteria" => criteria }, registers: { site: @site })
+    list = Nokogiri::HTML.fragment(html).at_css(".tg-tiered-list")
+
+    assert_equal "Ingredients", list.at_css(".tg-tiered-list__heading").text.strip
+    assert_equal ["Easy", "Expert"], list.css(".tg-tiered-list__label").map { |label| label.text.strip }
+    assert_equal ["Few items", "Specialized items"], list.css(".tg-tiered-list__description").map { |description| description.text.strip }
+    assert list.at_css(".tg-tiered-list__label.is-easy")
+  end
+
   def test_amaretto_sour_excludes_bitters_from_totals
     note = @site.collections["notes"].docs.find { |document| document.data["title"] == "Amaretto Sour" }
     section = render_cocktail(note.data).at_css(".tg-cocktail-ingredients")
