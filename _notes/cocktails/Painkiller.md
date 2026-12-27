@@ -12,9 +12,7 @@ equipment:
   - strainer
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Whole milk or non-dairy milk
         volume: 1

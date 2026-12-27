@@ -11,9 +11,7 @@ difficulty: intermediate
 volume_units: oz
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Gin
         volume: 0.75

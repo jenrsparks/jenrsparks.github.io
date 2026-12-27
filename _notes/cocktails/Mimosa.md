@@ -14,11 +14,7 @@ equipment:
 volume_units: oz
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
-      - name: batch
-        multiplier: 8
+    servings: 1
     ingredients:
       - name: Orange juice
         volume: 1
@@ -31,11 +27,7 @@ recipes:
       - Add champagne on top.
       - Stir gently.
   - name: Prosecco
-    servings:
-      - name: single
-        multiplier: 1
-      - name: batch
-        multiplier: 8
+    servings: 1
     ingredients:
       - name: Orange juice
         volume: 1.25

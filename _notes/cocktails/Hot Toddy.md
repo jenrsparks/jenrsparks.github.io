@@ -7,9 +7,7 @@ volume_units: oz
 difficulty: easy
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Lemon juice
         volume: 0.25

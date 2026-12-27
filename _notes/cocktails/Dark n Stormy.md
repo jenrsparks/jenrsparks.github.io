@@ -6,9 +6,7 @@ parent: "[[Moscow Mule]]"
 volume_units: oz
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Ginger syrup
         volume: 1

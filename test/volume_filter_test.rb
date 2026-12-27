@@ -57,6 +57,11 @@ class VolumeFilterTest < Minitest::Test
     assert_in_delta 2.5, convert_volume(2.5, "dash", "oz", CONVERSIONS), 0.000001
   end
 
+  def test_scales_from_the_authored_serving_count_without_float_rounding
+    assert_equal "2", format_volume(scale_volume(1.5, 4, 3))
+    assert_equal "~⅝", format_volume(scale_volume(0.5, 4, 3))
+  end
+
   def test_calculates_reduced_integer_parts_from_mixed_units
     components = [
       { "name" => "Seasoning", "volume" => 0.25, "unit" => "tsp" },

@@ -14,11 +14,7 @@ equipment:
 difficulty: intermediate
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
-      - name: batch
-        multiplier: 6
+    servings: 1
     ingredients:
       - name: Amaretto
         volume: 2
@@ -37,10 +33,8 @@ recipes:
       - Shake all the ingredients with ice.
       - Strain into a double old-fashioned glass over 1 large ice cube.
       - Garnish with the cherry on a cocktail pick.
+variations:
+  - Replace lemon juice with 1/2 lemon, 1/2 lime, for a more round and complex flavor.
 ---
 
 _Call me a bad parent if you want, but this was our youngest daughter's first cocktail that she learned to really enjoy. It's a keeper. Pro tip: Don't skimp on good citrus._
-
-## Variants
-
-- Replace lemon juice with 1/2 lemon, 1/2 lime, for a more round and complex flavor.

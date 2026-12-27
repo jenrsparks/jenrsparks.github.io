@@ -79,6 +79,12 @@ Part counts and ratio segments are derived from the converted volumes and
 reduced to the smallest whole-number ratio. Recipes do not need to keep manual
 `parts` values in sync with their volumes; very large part counts are supported.
 
+Set a recipe's `servings` to the positive whole number of servings represented
+by its written ingredient amounts. It defaults to `1` when omitted. The serving
+control starts at the base recipe's value and scales all recipe variations to
+the selected count; each variation uses its own `servings` value as its baseline.
+Numeric additives scale too, but remain excluded from totals and ratios.
+
 ## License
 
 Source code is available under the [MIT license](LICENSE.md). Please respect it.

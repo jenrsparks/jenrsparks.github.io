@@ -13,9 +13,7 @@ equipment:
 glass: rocks
 recipes:
   - name: base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Agave Syrup
         volume: 0.25

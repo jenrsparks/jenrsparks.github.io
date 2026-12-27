@@ -14,9 +14,7 @@ equipment:
 volume_units: oz
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Soda Water
         volume: 3

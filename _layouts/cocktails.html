@@ -5,15 +5,32 @@ layout: page
 {{ content }}
 
 <script type="text/javascript" src="{{ 'assets/scripts/tabpanel.js' | relative_url }}" defer></script>
+<script type="text/javascript" src="{{ 'assets/scripts/recipe-servings.js' | relative_url }}" defer></script>
 
 <!-- Adds `base_recipe` for use -->
 {% include cocktails/base-recipe.html source=page %}
+
+{% assign initial_serving_size = base_recipe.servings | default: 1 %}
+<div class="tg-cocktail-serving-wrapper">
+  <label class="tg-cocktail-serving-label" for="cocktail-servings">Servings</label>
+  <div class="tg-cocktail-serving-control" role="group" aria-label="Recipe serving size">
+    <button type="button" class="tg-cocktail-serving-button" data-serving-decrease aria-label="Decrease serving size">−</button>
+    <div class="tg-cocktail-serving-input">
+      <input id="cocktail-servings" type="number" min="1" max="9007199254740991" step="1" inputmode="numeric"
+        value="{{ initial_serving_size }}" data-serving-input
+        aria-describedby="serving-size-error">
+    </div>
+    <button type="button" class="tg-cocktail-serving-button" data-serving-increase aria-label="Increase serving size">+</button>
+  </div>
+  <p class="tg-cocktail-serving-error" id="serving-size-error" role="status" hidden></p>
+</div>
 
 {% assign labels = "" %}
 <!-- Build each section of color cards-->
 {% capture tabs_content %}
 {% for recipe in page.recipes %}
-  <section class="tg-cocktail-ingredients" aria-labelledby="ingredients-heading-{{recipe.name}}">
+  {% assign recipe_serving_size = recipe.servings | default: 1 %}
+  <section class="tg-cocktail-ingredients" aria-labelledby="ingredients-heading-{{recipe.name}}" data-recipe-serving-size="{{ recipe_serving_size }}">
     {% assign recipe_parts = recipe.ingredients | volume_parts: page.volume_units, site.data.volume_conversions %}
     {% assign recipe_volume = 0.0 %}
     {% assign recipe_total_parts = 0 %}
@@ -42,9 +59,14 @@ layout: page
     {% for ingredient in recipe.ingredients %}
       {% assign ingredient_color = forloop.index0 | modulo: 12 %}
       {% assign ingredient_parts = recipe_parts[forloop.index0] %}
+      {% if ingredient.unit != nil %}
+        {% assign ingredient_unit = ingredient.unit %}
+      {% else %}
+        {% assign ingredient_unit = page.volume_units %}
+      {% endif %}
       <div class="tg-cocktail-ingredient{% if ingredient.additive == true %} tg-cocktail-ingredient--garnish{% endif %}">
         <dt class="tg-cocktail-ingredient-amount">
-          <span class="tg-cocktail-ingredient-volume">{% if ingredient.volume != nil %}{{ ingredient.volume | format_volume }}{% if ingredient.unit != nil %}{% assign ingredient_unit = ingredient.unit %}{% else %}{% assign ingredient_unit = page.volume_units %}{% endif %}{% if ingredient_unit != nil and ingredient_unit != empty %} {{ ingredient_unit | escape }}{% endif %}{% elsif ingredient.unit != nil %}{{ ingredient.unit | escape }}{% else %}-{% endif %}</span>
+          <span class="tg-cocktail-ingredient-volume"{% if ingredient.volume != nil %} data-serving-volume="{{ ingredient.volume }}" data-serving-unit="{{ ingredient_unit | escape }}"{% endif %}>{% if ingredient.volume != nil %}{% assign initial_volume = ingredient.volume | scale_volume: initial_serving_size, recipe_serving_size %}{{ initial_volume | format_volume }}{% if ingredient_unit != nil and ingredient_unit != empty %} {{ ingredient_unit | escape }}{% endif %}{% elsif ingredient.unit != nil %}{{ ingredient.unit | escape }}{% else %}-{% endif %}</span>
           <span class="tg-cocktail-ingredient-parts">{% if ingredient_parts == nil %}-{% elsif ingredient_parts == 1 %}1 part{% else %}{{ ingredient_parts }} parts{% endif %}</span>
         </dt>
         <dd class="tg-cocktail-ingredient-name">
@@ -56,7 +78,8 @@ layout: page
     </dl>
     <div class="tg-cocktail-ingredients-footer">
       <span class="tg-cocktail-total-label">TOTAL</span>
-      <span class="tg-cocktail-total-volume">{{ recipe_volume | format_volume }}{% if page.volume_units %} {{ page.volume_units }}{% endif %}</span>
+      {% assign initial_recipe_volume = recipe_volume | scale_volume: initial_serving_size, recipe_serving_size %}
+      <span class="tg-cocktail-total-volume" data-serving-volume="{{ recipe_volume }}" data-serving-unit="{{ page.volume_units | escape }}">{{ initial_recipe_volume | format_volume }}{% if page.volume_units %} {{ page.volume_units | escape }}{% endif %}</span>
     </div>
   </section>
 

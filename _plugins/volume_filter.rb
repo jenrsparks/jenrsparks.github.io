@@ -33,6 +33,10 @@ module VolumeFilter
     end
   end
 
+  def scale_volume(value, servings, recipe_servings)
+    Rational(value.to_s) * Rational(servings.to_s) / Rational(recipe_servings.to_s)
+  end
+
   def volume_parts(components, target_unit, conversions)
     converted_volumes = Array(components).map do |component|
       next if component["additive"] == true || component[:additive] == true

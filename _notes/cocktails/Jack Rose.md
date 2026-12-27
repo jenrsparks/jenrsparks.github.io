@@ -13,9 +13,7 @@ glass: coupe
 volume_units: oz
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Lemon juice
         volume: 0.75

@@ -12,9 +12,7 @@ equipment:
   - bar spoon
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Vodka
         volume: 2

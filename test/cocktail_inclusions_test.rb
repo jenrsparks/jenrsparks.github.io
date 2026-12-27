@@ -163,6 +163,44 @@ class CocktailInclusionsTest < Minitest::Test
     assert cocktail.at_css(".tg-tabs")
   end
 
+  def test_serving_control_renders_each_recipe_at_the_base_recipe_serving_count
+    page = { "volume_units" => "oz", "recipes" => [
+      {
+        "name" => "Base",
+        "servings" => 4,
+        "ingredients" => [{ "name" => "Spirit", "volume" => 2 }]
+      },
+      {
+        "name" => "Variation",
+        "servings" => 2,
+        "ingredients" => [
+          { "name" => "Juice", "volume" => 0.25 },
+          { "name" => "Salt", "unit" => "salt rim", "additive" => true }
+        ]
+      }
+    ] }
+    cocktail = render_cocktail(page)
+
+    assert_equal "4", cocktail.at_css("[data-serving-input]")["value"]
+    assert_equal ["4", "2"], cocktail.css("[data-recipe-serving-size]").map { |section| section["data-recipe-serving-size"] }
+    amounts = cocktail.css("[data-serving-volume].tg-cocktail-ingredient-volume")
+    assert_equal ["2 oz", "½ oz"], amounts.map { |amount| amount.text.strip }
+    assert_equal ["2", "0.25"], amounts.map { |amount| amount["data-serving-volume"] }
+    assert_equal ["2 oz", "½ oz"], cocktail.css(".tg-cocktail-total-volume").map { |total| total.text.strip }
+    assert_equal "salt rim", cocktail.css(".tg-cocktail-ingredient-volume").last.text.strip
+  end
+
+  def test_serving_control_defaults_to_one_when_servings_are_omitted
+    page = { "volume_units" => "oz", "recipes" => [
+      { "name" => "Base", "ingredients" => [{ "name" => "Spirit", "volume" => 1 }] }
+    ] }
+    cocktail = render_cocktail(page)
+
+    assert_equal "1", cocktail.at_css("[data-serving-input]")["value"]
+    assert_equal "1", cocktail.at_css("[data-recipe-serving-size]")["data-recipe-serving-size"]
+    assert_equal "1 oz", cocktail.at_css(".tg-cocktail-ingredient-volume").text.strip
+  end
+
   def test_telemetry_sum_converts_mixed_units_and_excludes_additives
     source = { "ingredients" => [
       { "name" => "Spirit", "volume" => 1, "unit" => "oz" },

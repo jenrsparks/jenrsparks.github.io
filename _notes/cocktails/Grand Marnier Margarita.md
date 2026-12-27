@@ -13,9 +13,7 @@ equipment:
   - strainer
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: "lemon juice"
         volume: 0.75

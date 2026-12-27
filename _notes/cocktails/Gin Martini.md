@@ -17,9 +17,7 @@ equipment:
 glass: martini
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Vermouth
         volume: 2
@@ -32,18 +30,14 @@ recipes:
       - Add vermouth, gin, & ice; stir.
       - Strain into glass.
   - name: Dry
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Vermouth
         volume: 1
       - name: Gin
         volume: 5
   - name: Hemingway Dry
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Vermouth
         volume: 0.1

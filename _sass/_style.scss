@@ -970,6 +970,95 @@ time.tg-telemetry-val {
   white-space: nowrap;
 }
 
+.tg-cocktail-serving-wrapper {
+  width: min(100%, 10rem);
+  margin: 1.25rem 0 1.25rem auto;
+}
+
+.tg-cocktail-serving-label {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--tg-text-muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.tg-cocktail-serving-control {
+  display: grid;
+  grid-template-columns: minmax(0, 2.75rem) minmax(0, 1fr) minmax(0, 2.75rem);
+  padding: 0.25rem;
+  gap: 0.15rem;
+  border: 1px solid var(--tg-border);
+  border-radius: 0.9rem;
+  background: var(--tg-bg-canvas);
+}
+
+.tg-cocktail-serving-button {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.3rem;
+  border: 1px solid color-mix(in srgb, var(--tg-accent-teal-deep-light) 70%, var(--tg-border));
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--tg-accent-teal-deep-light) 15%, var(--tg-bg-subtle));
+  color: var(--tg-text-primary);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--tg-text-muted) 16%, var(--tg-bg-subtle));
+  }
+
+  &:disabled {
+    border-color: var(--tg-border);
+    background: var(--tg-bg-surface);
+    color: color-mix(in srgb, var(--tg-text-muted) 55%, var(--tg-bg-surface));
+    cursor: not-allowed;
+  }
+}
+
+.tg-cocktail-serving-input {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  padding: 0.25rem;
+  color: var(--tg-text-primary);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1;
+
+  input {
+    min-width: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: center;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+  }
+}
+
+.tg-cocktail-serving-error {
+  margin: 0.35rem 0 0;
+  color: var(--tg-text-secondary);
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+
 .tg-cocktail-ingredients {
  margin-bottom: 1.25rem;
  padding: 1rem 1.25rem;

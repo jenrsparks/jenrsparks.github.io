@@ -12,11 +12,7 @@ parent: "[[Sidecar]]"
 volume_units: oz
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
-      - name: batch
-        multiplier: 4
+    servings: 1
     ingredients:
       - name: Vodka
         volume: 0.5

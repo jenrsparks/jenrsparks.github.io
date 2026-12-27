@@ -9,9 +9,7 @@ real_parent: "[[Core Template]]"
 volume_units: oz
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: White rum
         volume: 2
@@ -32,9 +30,7 @@ equipment:
   - strainer
 method: shaken
 difficulty: intermediate
+variations:
+  - Replace lime juice with 1/2 lemon, 1/2 lime, for a more mellowed flavor.
+  - Add 1/2 oz (2 parts) orange juice for more citrus zing
 ---
-
-## Variants
-
-- Replace lime juice with 1/2 lemon, 1/2 lime, for a more mellowed flavor.
-- Add 1/2 oz (2 parts) orange juice for more citrus zing

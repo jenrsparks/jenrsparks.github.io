@@ -12,9 +12,7 @@ parent: "[[Brandy Alexander]]"
 volume_units: oz
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Milk or non-dairy milk
         volume: 0.5

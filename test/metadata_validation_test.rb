@@ -151,6 +151,16 @@ class MetadataValidationTest < Minitest::Test
     ).join)
   end
 
+  def test_recipe_servings_must_be_a_positive_whole_number
+    [1, 4].each do |servings|
+      assert_empty validate_metadata("recipes" => [{ "name" => "Base", "ingredients" => [], "servings" => servings }])
+    end
+    [0, -1, 1.5, "2", [], 9_007_199_254_740_992].each do |servings|
+      errors = validate_metadata("recipes" => [{ "name" => "Base", "ingredients" => [], "servings" => servings }])
+      assert_match(/servings must be a positive whole number/, errors.join)
+    end
+  end
+
   private
 
   def validate_metadata(metadata)
@@ -229,8 +239,8 @@ class MetadataValidationTest < Minitest::Test
 
       if recipe.key?("servings")
         servings = recipe["servings"]
-        unless servings.is_a?(Array)
-          errors << "servings must be a list for #{name.inspect}"
+        unless servings.is_a?(Integer) && servings.between?(1, 9_007_199_254_740_991)
+          errors << "servings must be a positive whole number up to 9007199254740991 for #{name.inspect}; got #{servings.inspect}"
         end
       end
 

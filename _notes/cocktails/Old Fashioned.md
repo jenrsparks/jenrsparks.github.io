@@ -15,9 +15,7 @@ glass: rocks
 volume_units: oz
 recipes:
   - name: base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Sugar
         volume: 1

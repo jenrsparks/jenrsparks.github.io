@@ -13,9 +13,7 @@ equipment:
 glass: margarita
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Olive brine
         volume: 0.5

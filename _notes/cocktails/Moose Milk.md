@@ -12,9 +12,7 @@ equipment:
 glass: highball
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Cold coffee
         volume: 2

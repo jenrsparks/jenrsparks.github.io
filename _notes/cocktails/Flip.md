@@ -16,9 +16,7 @@ equipment:
 glass: martini
 recipes:
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
+    servings: 1
     ingredients:
       - name: Rich syrup (2:1)
         volume: 0.5

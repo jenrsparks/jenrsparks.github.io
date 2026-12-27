@@ -14,11 +14,7 @@ volume_units: oz
 recipes:
   # "Base" = Special indicator for the default version; often will be the only kind
   - name: Base
-    servings:
-      - name: single
-        multiplier: 1
-      - name: pitcher
-        multiplier: 3
+    servings: 1
     ingredients:
       - name: Cranberry Juice, Unsweetened
         volume: 0.5
@@ -38,11 +34,7 @@ recipes:
       - Double strain into a chilled coupe.
       - Garnish with the lime wheel.
   - name: Blood Orange Cosmopolitan
-    servings:
-      - name: single
-        multiplier: 1
-      - name: pitcher
-        multiplier: 3
+    servings: 1
     ingredients:
       - name: Orange Juice
         volume: 0.5
