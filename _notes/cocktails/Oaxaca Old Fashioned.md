@@ -5,7 +5,7 @@ source: Liquor.com
 source_url: https://www.liquor.com/recipes/oaxacan-old-fashioned/
 parent: "[[Old Fashioned]]"
 volume_units: oz
-difficulty: easy
+difficulty: intermediate
 method: stirred
 equipment: 
     - mixing glass

@@ -4,6 +4,7 @@ layout: cocktails
 source: Original
 parent: "[[Old Fashioned]]"
 volume_units: oz
+difficulty: easy
 recipes:
   - name: Base
     servings:

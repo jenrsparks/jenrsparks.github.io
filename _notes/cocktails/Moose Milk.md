@@ -43,4 +43,3 @@ recipes:
 ---
 
 _I should probably point out that the original recipe from {{ source }} says "and/or" for the liquor, but I really like using all three at the specified ratios, so we just go in. It seems to fit the spirit of the original recipe anyway._
-

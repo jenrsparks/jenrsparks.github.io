@@ -2,13 +2,13 @@ criteria:
   - title: Number and availability of ingredients
     tiers:
       - label: Easy
-        description: 2-4 ingredients, commonly available or easily swapped
+        description: 2-4, commonly available or easily swapped
         label_class: tg-difficulty-step--1-text
       - label: Intermediate
-        description: 5-7 ingredients, or 1-2 less common ingredients
+        description: 5-7, or 1-2 less common ingredients
         label_class: tg-difficulty-step--2-text
       - label: Advanced
-        description: 8+ ingredients, rare or specialized ingredients that are harder to obtain
+        description: 8+, or rare or specialized ingredients that are harder to obtain
         label_class: tg-difficulty-step--3-text
       - label: Expert
         description: Home-prepared or modified ingredients requiring prep ahead of time
@@ -16,10 +16,10 @@ criteria:
   - title: Equipment required
     tiers:
       - label: Easy
-        description: No tools needed, or common kitchen equipment
+        description: None needed, or common kitchen equipment
         label_class: tg-difficulty-step--1-text
       - label: Intermediate
-        description: Some basic bar tools needed, like a shaker or strainer
+        description: Some basic bar tools needed, like a fine-mesh strainer
         label_class: tg-difficulty-step--2-text
       - label: Advanced
         description: Less common bar tools like a muddler, jigger, or microplaner

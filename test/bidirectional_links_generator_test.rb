@@ -54,10 +54,10 @@ class BidirectionalLinksGeneratorTest < Minitest::Test
     site = Jekyll::Site.new(Jekyll.configuration("source" => ROOT, "quiet" => true))
     site.read
     notes = site.collections["notes"].docs
-    jackies = notes.find { |note| note.basename == "Brandy Alexander - Jackies.md" }
+    jackies = notes.find { |note| note.basename == "Brandy Alexander Milkshake.md" }
     jackies.data["title"] = "A different title"
 
-    targets = WikiLinks.targets({ "nested" => ["[[brandy alexander - jackies|A label]]", "[[Missing]]", nil] }, notes)
+    targets = WikiLinks.targets({ "nested" => ["[[brandy alexander milkshake|A label]]", "[[Missing]]", nil] }, notes)
 
     assert_equal [jackies], targets
   end

@@ -25,5 +25,5 @@ equipment:
   - strainer
   - bar spoon
 method: shaken
-difficulty: easy
+difficulty: intermediate
 ---

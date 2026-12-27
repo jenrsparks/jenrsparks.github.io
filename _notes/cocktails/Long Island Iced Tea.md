@@ -3,7 +3,7 @@ title: Long Island Iced Tea
 layout: cocktails
 source: Original
 method: stirred
-difficulty: intermediate
+difficulty: advanced
 glass: highball
 equipment:
   - bar spoon

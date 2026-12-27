@@ -4,11 +4,10 @@ subtitle: A Core Template
 layout: cocktails
 source: Serious Eats
 source_url: https://www.seriouseats.com/traditional-old-fashioned-recipe
-
 parent: "[[Cocktails]]"
 # A trick to keep links clean but still draw back to the right node
 real_parent: "[[Core Template]]"
-
+difficulty: easy
 equipment:
   - mixing glass
   - bar spoon

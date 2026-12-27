@@ -4,7 +4,7 @@ layout: cocktails
 source: Kitchen Swagger
 source_url: https://kitchenswagger.com/honey-lemon-anejo-margarita-recipe
 volume_units: oz
-difficulty: intermediate
+difficulty: advanced
 method: shaken
 glass: rocks
 parent: "[[Margarita]]"

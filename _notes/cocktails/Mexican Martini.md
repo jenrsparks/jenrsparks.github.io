@@ -10,6 +10,7 @@ method: shaken
 equipment:
   - shaker
   - strainer
+glass: margarita
 recipes:
   - name: Base
     servings:
