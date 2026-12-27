@@ -38,7 +38,7 @@
   {%- if forloop.first -%}{%- assign hidden_attr = '' -%}{%- endif -%}
   <div class="tg-tabpanel" id="panel-{{ group_id }}-{{ slug }}" role="tabpanel"
     aria-labelledby="tab-{{ group_id }}-{{ slug }}" {{ hidden_attr }}>
-    {{ panel | strip | markdownify }}
+    {{ panel | strip }}
   </div>
   {%- endfor -%}
 </div>
