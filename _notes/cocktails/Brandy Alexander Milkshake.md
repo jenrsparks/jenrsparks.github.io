@@ -1,5 +1,5 @@
 ---
-title: Jackie's Brandy Alexander (Milkshake)
+title: Jackies Brandy Alexander (Milkshake)
 layout: cocktails
 source: Original
 parent: "[[Brandy Alexander]]"
